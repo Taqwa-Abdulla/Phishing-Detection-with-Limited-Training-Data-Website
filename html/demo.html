@@ -1,0 +1,579 @@
+<!--A way to experience the project (live web/app access, interactive prototype, video demo, or optional GitHub repo).-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <!--Style and Fonts-->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="demo.css">
+    <!--Responsiveness and Animation-->
+    <script src="demo.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden">
+    <!-- Main container and sections -->
+    <main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
+        <!--nav-->
+        <header
+            class="relative z-20 flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 pt-6 sm:pt-9">
+            <nav aria-label="Primary Navigation"
+                class="flex flex-wrap items-center gap-4 sm:gap-8 lg:gap-11 text-[13.5px] sm:text-[15px] font-medium text-[#1c4b82]">
+                <a href="home.html" class="hover:text-[#275df5] transition-colors">Home</a>
+                <a href="about.html" class="hover:text-[#275df5] transition-colors">About us</a>
+                <a href="solution.html" class="hover:text-[#275df5] transition-colors">Solution</a>
+                <a href="features.html" class="hover:text-[#275df5] transition-colors">Features</a>
+                <a href="demo.html" class="active">Demo</a>
+                <a href="contact.html" class="hover:text-[#275df5] transition-colors">Contact Us</a>
+            </nav>
+        </header>
+        <!-- SECTION 1: NOTICES -->
+        <section aria-label="Notices and Instructions" class="container w-full"
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 0 auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            <button type="button" id="mySectionToggleBtn" aria-expanded="true" aria-controls="mySectionBody"
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto cursor-pointer">
+                <i class="bi bi-star-fill" style="color: #ffc107;"></i>
+                <span>Notices &amp; Guide</span>
+                <i class="bi bi-star-fill" style="color: #ffc107;"></i>
+                <svg id="mySectionChevron"
+                    class="banner-chevron w-6 h-6 shrink-0 transition-transform duration-200 text-[#1c4b82]"
+                    viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd"
+                        d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z"
+                        clip-rule="evenodd" />
+                </svg>
+            </button><br><br>
+            <div id="mySectionBody" class="banner-body">
+                <!-- Collapsible Prototype Notice -->
+                <div
+                    class="research-banner mb-4 rounded-2xl border border-[#38bdf8]/40 bg-[#4ea8de]/10 p-4 text-[#1c4b82]">
+                    <button type="button" id="prototypeToggleBtn" class="banner-toggle" aria-expanded="true"
+                        aria-controls="prototypeBody">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            class="bi bi-exclamation-triangle banner-icon" viewBox="0 0 16 16" aria-hidden="true">
+                            <path
+                                d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z" />
+                            <path
+                                d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z" />
+                        </svg>
+                        <span class="banner-title"><strong>Prototype Notice</strong></span>
+                        <svg id="prototypeChevron"
+                            class="banner-chevron w-5 h-5 shrink-0 transition-transform duration-200"
+                            viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <div id="prototypeBody" class="banner-body">
+                        <p class="banner-text text-sm text-[#3a6289] leading-relaxed">
+                            This tool is built for academic research and evaluation purposes only. It is not a
+                            production-ready security product yet, and should not be relied on 100% to take an action.
+                            Because the
+                            feature set reflects earlier phishing patterns and modern attacks evolve quickly, we are
+                            actively working
+                            on
+                            improving feature coverage and detection reliability.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Usage Notice -->
+                <div
+                    class="notice-banner mb-4 rounded-2xl border border-[#1b569e]/20 bg-slate-50 p-4 text-sm text-[#3a6289]">
+                    <button type="button" id="usageToggleBtn" class="banner-toggle" aria-expanded="true"
+                        aria-controls="usageBody">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            class="bi bi-exclamation-diamond banner-icon" viewBox="0 0 16 16" aria-hidden="true">
+                            <path
+                                d="M6.95.435c.58-.58 1.52-.58 2.1 0l6.515 6.516c.58.58.58 1.519 0 2.098L9.05 15.565c-.58.58-1.519.58-2.098 0L.435 9.05a1.48 1.48 0 0 1 0-2.098zm1.4.7a.495.495 0 0 0-.7 0L1.134 7.65a.495.495 0 0 0 0 .7l6.516 6.516a.495.495 0 0 0 .7 0l6.516-6.516a.495.495 0 0 0 0-.7L8.35 1.134z" />
+                            <path
+                                d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z" />
+                        </svg>
+                        <span class="banner-title"><strong>Usage Notice</strong></span>
+                        <svg id="usageChevron" class="banner-chevron w-5 h-5 shrink-0 transition-transform duration-200"
+                            viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <div id="usageBody" class="banner-body">
+                        <p class="banner-text">
+                            <strong class="text-[#1c4b82]">Quick Mode</strong>
+                            is best for fast checks on URLs you already have a strong hunch about.
+                        </p>
+                        <hr class="my-2 border-slate-200">
+                        <p class="banner-text">
+                            <strong class="text-[#1c4b82]">Detailed Mode</strong> is built for experts to review,
+                            adjust,
+                            and document
+                            feature
+                            values.
+                        </p>
+                        <hr class="my-2 border-slate-200">
+                        <p class="banner-text">Neither mode guarantees <strong class="text-[#1c4b82]">100%</strong>
+                            accuracy
+                            because
+                            automated feature
+                            extraction can miss signals, leave unknown values as <code>0</code>, or be affected by how a
+                            URL
+                            behaves
+                            or
+                            responds.</p>
+                    </div>
+                </div>
+
+                <!-- How to use -->
+                <div class="research-banner rounded-2xl border border-[#38bdf8]/40 bg-[#4ea8de]/10 p-4 text-[#1c4b82]">
+                    <button type="button" id="howToUseToggleBtn" class="banner-toggle" aria-expanded="true"
+                        aria-controls="howToUseBody" data-collapsible-target="howToUseBody">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            class="bi bi-magic banner-icon" viewBox="0 0 16 16" aria-hidden="true">
+                            <path
+                                d="M9.5 2.672a.5.5 0 1 0 1 0V.843a.5.5 0 0 0-1 0zm4.5.035A.5.5 0 0 0 13.293 2L12 3.293a.5.5 0 1 0 .707.707zM7.293 4A.5.5 0 1 0 8 3.293L6.707 2A.5.5 0 0 0 6 2.707zm-.621 2.5a.5.5 0 1 0 0-1H4.843a.5.5 0 1 0 0 1zm8.485 0a.5.5 0 1 0 0-1h-1.829a.5.5 0 0 0 0 1zM13.293 10A.5.5 0 1 0 14 9.293L12.707 8a.5.5 0 1 0-.707.707zM9.5 11.157a.5.5 0 0 0 1 0V9.328a.5.5 0 0 0-1 0zm1.854-5.097a.5.5 0 0 0 0-.706l-.708-.708a.5.5 0 0 0-.707 0L8.646 5.94a.5.5 0 0 0 0 .707l.708.708a.5.5 0 0 0 .707 0l1.293-1.293Zm-3 3a.5.5 0 0 0 0-.706l-.708-.708a.5.5 0 0 0-.707 0L.646 13.94a.5.5 0 0 0 0 .707l.708.708a.5.5 0 0 0 .707 0z" />
+                        </svg>
+                        <span class="banner-title"><strong>How to use</strong></span>
+                        <svg id="howToUseChevron"
+                            class="banner-chevron w-5 h-5 shrink-0 transition-transform duration-200"
+                            viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <div id="howToUseBody" class="banner-body" data-collapsible-panel="howToUse">
+                        <hr class="my-2 border-slate-200">
+                        <p class="banner-text text-sm text-[#3a6289] leading-relaxed">
+                            <strong class="text-[#1c4b82]">Quick Mode</strong>
+                        </p>
+                        <ol class="list-decimal pl-5 mt-1 space-y-1 text-sm text-[#3a6289]">
+                            <li>Enter URL in the box.</li>
+                            <li>Click on Scan URL button to start detection.</li>
+                            <li>Under the URL box, your results will show with a small guide to understand it.</li>
+                        </ol>
+
+                        <hr class="my-3 border-slate-200">
+                        <p class="banner-text text-sm text-[#3a6289] leading-relaxed">
+                            <strong class="text-[#1c4b82]">Detailed Mode</strong>
+                        </p>
+                        <ol class="list-decimal pl-5 mt-1 space-y-1 text-sm text-[#3a6289]">
+                            <li>Enter URL in the box.</li>
+                            <li>Click on Extract Features button to extract 30 features from your input.</li>
+                            <li>Under the URL box, your results of the extracted features will show an explanation about
+                                each value.
+                            </li>
+                            <li>If you are an expert, and want to manually change the values, you can click on each
+                                feature
+                                and choose
+                                the value from the drop down menu.</li>
+                            <li>Click on Predict From Features button to start detection.</li>
+                            <li>Under the list of features, your results will show with a small guide to understand it
+                                in
+                                addition to
+                                the percentage of each value of the features with a colorful scale, and Expert Overrides
+                                that shows
+                                number of changed values and the features' changed values (old and new).</li>
+                        </ol>
+                    </div>
+                </div>
+                <!-- Privacy Policy -->
+                <div
+                    class="notice-banner mt-4 mb-4 rounded-2xl border border-[#1b569e]/20 bg-slate-50 p-4 text-sm text-[#3a6289]">
+                    <button type="button" id="privacyToggleBtn" class="banner-toggle" aria-expanded="true"
+                        aria-controls="privacyBody" data-collapsible-target="privacyBody">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            class="bi bi-shield-lock banner-icon" viewBox="0 0 16 16" aria-hidden="true">
+                            <path
+                                d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-.864.513C8.873 15.814 8.32 16 8 16s-.873-.186-.992-.25a7 7 0 0 1-.864-.513 11.8 11.8 0 0 1-2.517-2.454C1.949 10.585.568 7.267 1.164 2.79a1.54 1.54 0 0 1 1.044-1.262c.658-.215 1.777-.57 2.864-.87z" />
+                            <path
+                                d="M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.49.59h-.79a.5.5 0 0 1-.49-.59l.385-1.99a1.5 1.5 0 1 1 2-1.415z" />
+                        </svg>
+                        <span class="banner-title"><strong>Privacy Policy</strong></span>
+                        <svg id="privacyChevron"
+                            class="banner-chevron w-5 h-5 shrink-0 transition-transform duration-200"
+                            viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <div id="privacyBody" class="banner-body" data-collapsible-panel="privacyPolicy">
+                        <hr class="my-2 border-slate-200">
+                        <p class="banner-text text-sm text-[#3a6289] leading-relaxed">
+                            <strong class="text-[#1c4b82]">Submitted URLs &amp; Features</strong>
+                            are processed solely to run URL scanning, extract feature values, and compute model
+                            predictions
+                            in this demo.
+                        </p>
+                        <hr class="my-2 border-slate-200">
+                        <p class="banner-text text-sm text-[#3a6289] leading-relaxed">
+                            <strong class="text-[#1c4b82]">Sensitive Information</strong>
+                            Currently we do not collect any data, process it or use your input.
+                        </p>
+                        <hr class="my-2 border-slate-200">
+                        <p class="banner-text text-sm text-[#3a6289] leading-relaxed">
+                            <strong class="text-[#1c4b82]">Research &amp; Telemetry</strong>
+                            We might in future updates collect URLs, output and your interction with the detector
+                            limited in values you changed for the input, evaluation logs or diagnostic metrics which
+                            may be reviewed to improve feature extraction, model reliability, and further improve
+                            research.
+                            In that case, such infromation is already anonymized as we do not collect any data about
+                            you.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Terms of Use -->
+                <div class="research-banner rounded-2xl border border-[#38bdf8]/40 bg-[#4ea8de]/10 p-4 text-[#1c4b82]">
+                    <button type="button" id="termsToggleBtn" class="banner-toggle" aria-expanded="true"
+                        aria-controls="termsBody" data-collapsible-target="termsBody">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            class="bi bi-file-text banner-icon" viewBox="0 0 16 16" aria-hidden="true">
+                            <path
+                                d="M5 4a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1zm-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5M5 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1z" />
+                            <path
+                                d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1" />
+                        </svg>
+                        <span class="banner-title"><strong>Terms of Use</strong></span>
+                        <svg id="termsChevron" class="banner-chevron w-5 h-5 shrink-0 transition-transform duration-200"
+                            viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <div id="termsBody" class="banner-body" data-collapsible-panel="termsOfUse">
+                        <hr class="my-2 border-slate-200">
+                        <ol class="list-decimal pl-5 mt-1 space-y-1 text-sm text-[#3a6289]">
+                            <li>Use this demo responsibly for authorized testing and security analysis only.</li>
+                            <li>Do not use the tool to probe, attack, overload, or access systems without proper
+                                authorization.</li>
+                            <li>Results are provided <strong class="text-[#1c4b82]">&ldquo;as is&rdquo;</strong> for
+                                informational support and should be verified independently before taking security
+                                action.
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section
+            class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-star"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767-3.686 1.894.694-3.957a.56.56 0 0 0-.163-.505L1.71 6.745l4.052-.576a.53.53 0 0 0 .393-.288L8 2.223l1.847 3.658a.53.53 0 0 0 .393.288l4.052.575-2.906 2.77a.56.56 0 0 0-.163.506l.694 3.957-3.686-1.894a.5.5 0 0 0-.461 0z" />
+                </svg>
+                <span>Two Modes, One Goal!</span>
+            </h3><br><br>
+            <p
+                class="flex items-center gap-2.5 font-serif heading-condensed hero-title text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                    class="bi bi-1-circle" viewBox="0 0 16 16">
+                    <path
+                        d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M9.283 4.002V12H7.971V5.338h-.065L6.072 6.656V5.385l1.899-1.383z" />
+                </svg><span>Quick mode: Fast, no manual adjustments and simple output.</span>
+            </p>
+            <br>
+            <p
+                class="flex items-center gap-2.5 font-serif heading-condensed hero-title text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-2-circle" viewBox="0 0 16 16">
+                    <path
+                        d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M6.646 6.24v.07H5.375v-.064c0-1.213.879-2.402 2.637-2.402 1.582 0 2.613.949 2.613 2.215 0 1.002-.6 1.667-1.287 2.43l-.096.107-1.974 2.22v.077h3.498V12H5.422v-.832l2.97-3.293c.434-.475.903-1.008.903-1.705 0-.744-.557-1.236-1.313-1.236-.843 0-1.336.615-1.336 1.306" />
+                </svg><span>Detailed mode: Fast, allow expertise decision via manual adjustments to enhance detection
+                    with simple output and explanation of it.</span>
+            </p>
+        </section>
+        <section class="w-full max-w-xl mx-auto"
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-info-circle" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                    <path
+                        d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
+                </svg>
+                <span>About the Tool</span>
+            </h3><br><br>
+            <p
+                class="flex items-center gap-2.5 font-serif heading-condensed hero-title text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                The Phishing URL Detector is an interactive demo tool that lets users switch between Quick Mode for
+                direct URL
+                scanning and Detailed Mode to extract 30 URL, domain, HTML/DOM, and behavioural features
+                (-1, 0, or 1)
+                via a feature extractor, manually adjust feature values in an interactive editor, and run predictions
+                while viewing confidence scores, phishing probabilities, a feature distribution report, and any expert
+                overrides.
+            </p>
+            <br>
+            <hr><br>
+            <div class="research-banner mb-4 rounded-2xl border border-[#38bdf8]/40 bg-[#4ea8de]/10 p-4 text-[#1c4b82]">
+                <video src="demo1.mp4" class="w-full h-auto rounded-xl" autoplay loop muted playsinline
+                    controlsList="nodownload noplaybackrate" disablePictureInPicture
+                    oncontextmenu="return false;"></video>
+            </div>
+            <hr><br>
+            <div class="mx-auto max-w-xl text-justify">
+                <p
+                    class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                    “Artificial intelligence is powerful—but so is common sense.”,“If your security strategy doesn’t
+                    include people, it will fail.”<br><br>
+                    <cite
+                        class="font-serif block text-center not-italic text-base sm:text-2xl font-medium text-[#1b569e]">
+                        ― Mikko Hypponen, Chief Research Officer, WithSecure (formerly F-Secure);Theresa Payton, Former
+                        White House CIO and CEO of Fortalice Solutions</cite>
+                </p>
+            </div>
+        </section>
+        <!--Videos and pic gallary of the tool-->
+        <section
+            class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-image"
+                    viewBox="0 0 16 16">
+                    <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
+                    <path
+                        d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z" />
+                </svg>
+                <span>Prototype Gallary</span><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                    fill="currentColor" class="bi bi-collection-play" viewBox="0 0 16 16">
+                    <path
+                        d="M2 3a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 0-1h-11A.5.5 0 0 0 2 3m2-2a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 0-1h-7A.5.5 0 0 0 4 1m2.765 5.576A.5.5 0 0 0 6 7v5a.5.5 0 0 0 .765.424l4-2.5a.5.5 0 0 0 0-.848z" />
+                    <path
+                        d="M1.5 14.5A1.5 1.5 0 0 1 0 13V6a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 16 6v7a1.5 1.5 0 0 1-1.5 1.5zm13-1a.5.5 0 0 0 .5-.5V6a.5.5 0 0 0-.5-.5h-13A.5.5 0 0 0 1 6v7a.5.5 0 0 0 .5.5z" />
+                </svg>
+            </h3><br><br>
+            <div id="prototypeCarousel"
+                class="demo-carousel relative overflow-hidden rounded-2xl border border-[#38bdf8]/40 bg-[#4ea8de]/10 p-3 sm:p-4 text-[#1c4b82]">
+                <div id="carouselStage"
+                    class="demo-carousel-stage relative w-full overflow-hidden rounded-xl bg-slate-900/5">
+                    <!-- Slides are rendered here by JS -->
+                </div>
+
+                <!-- Left / Right Arrows -->
+                <button type="button" id="carouselPrevBtn" aria-label="Previous slide"
+                    class="demo-carousel-arrow demo-carousel-prev absolute left-5 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#1c4b82] shadow-md hover:bg-white transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                        viewBox="0 0 16 16" aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z" />
+                    </svg>
+                </button>
+
+                <button type="button" id="carouselNextBtn" aria-label="Next slide"
+                    class="demo-carousel-arrow demo-carousel-next absolute right-5 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#1c4b82] shadow-md hover:bg-white transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                        viewBox="0 0 16 16" aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+                    </svg>
+                </button>
+
+                <!-- Optional Slide Indicators -->
+                <div id="carouselDots" class="mt-3 flex items-center justify-center gap-2"
+                    aria-label="Slide indicators"></div>
+            </div>
+        </section>
+        <section
+            class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-file-earmark-lock2-fill" viewBox="0 0 16 16">
+                    <path d="M7 7a1 1 0 0 1 2 0v1H7z" />
+                    <path
+                        d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M10 7v1.076c.54.166 1 .597 1 1.224v2.4c0 .816-.781 1.3-1.5 1.3h-3c-.719 0-1.5-.484-1.5-1.3V9.3c0-.627.46-1.058 1-1.224V7a2 2 0 1 1 4 0" />
+                </svg>
+                <span>How it works</span>
+            </h3><br><br>
+            <p
+                class="flex items-center gap-2.5 font-serif heading-condensed hero-title text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <span>On the client side, the code includes practical guardrails such as trimming and validating URLs
+                    (blocking non-HTTP/HTTPS schemes and enforcing a maximum length), applying a short request cooldown
+                    and fetch timeout, restricting feature keys and tri-state values (-1, 0, 1), and escaping dynamic
+                    values with escapeHtml before rendering results into the DOM.
+                    The live feature extractor was built specifically for this demo rather than being part of the core
+                    trained
+                    model itself, allowing users to test real URLs directly in the browser. When a URL is submitted, it
+                    normalizes
+                    the address, fetches the page with a timeout and redirect tracking, and inspects URL/domain traits,
+                    behavioural URL/redirect signals, and HTML/DOM clues via BeautifulSoup to map each of the 30
+                    features to
+                    -1, 0, or 1 leaving external historical features at 0 unless overridden by a user.</span>
+            </p>
+            <br>
+            <hr><br>
+            <p
+                class="flex items-center gap-2.5 font-serif heading-condensed hero-title text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <span>The live feature extractor was built specifically for this demo rather than being part of the core
+                    trained model
+                    itself, to allow users to test real URLs rather than changing feature values. When a URL is
+                    submitted, it normalizes
+                    the
+                    address, fetches the page with a timeout and redirect tracking, and inspects URL/domain traits,
+                    behavioural
+                    URL/redirect signals, and HTML/DOM clues via BeautifulSoup to map each of the 30 features to -1, 0,
+                    or 1
+                    leaving
+                    external historical features at 0 unless overridden by a user. This is to make it easier for an
+                    expert and a non-expert to try the demo.</span>
+            </p>
+            <br>
+            <hr><br>
+            <p
+                class="flex items-center gap-2.5 font-serif heading-condensed hero-title text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                    class="bi bi-check2-square" viewBox="0 0 16 16">
+                    <path
+                        d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z" />
+                    <path
+                        d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0" />
+                </svg><span>Tool Model selection: Picking the model based on evaluation metrics and statistical tests,
+                    alogside
+                    reviewing
+                    its organizational feasibility and cybersecurity reliance. The Purpose of
+                    this research is to find the models that can detect phishing under data constrains and the demo is
+                    to
+                    present our findings practically.</span>
+            </p>
+        </section>
+        <section
+            class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-incognito" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="m4.736 1.968-.892 3.269-.014.058C2.113 5.568 1 6.006 1 6.5 1 7.328 4.134 8 8 8s7-.672 7-1.5c0-.494-1.113-.932-2.83-1.205l-.014-.058-.892-3.27c-.146-.533-.698-.849-1.239-.734C9.411 1.363 8.62 1.5 8 1.5s-1.411-.136-2.025-.267c-.541-.115-1.093.2-1.239.735m.015 3.867a.25.25 0 0 1 .274-.224c.9.092 1.91.143 2.975.143a30 30 0 0 0 2.975-.143.25.25 0 0 1 .05.498c-.918.093-1.944.145-3.025.145s-2.107-.052-3.025-.145a.25.25 0 0 1-.224-.274M3.5 10h2a.5.5 0 0 1 .5.5v1a1.5 1.5 0 0 1-3 0v-1a.5.5 0 0 1 .5-.5m-1.5.5q.001-.264.085-.5H2a.5.5 0 0 1 0-1h3.5a1.5 1.5 0 0 1 1.488 1.312 3.5 3.5 0 0 1 2.024 0A1.5 1.5 0 0 1 10.5 9H14a.5.5 0 0 1 0 1h-.085q.084.236.085.5v1a2.5 2.5 0 0 1-5 0v-.14l-.21-.07a2.5 2.5 0 0 0-1.58 0l-.21.07v.14a2.5 2.5 0 0 1-5 0zm8.5-.5h2a.5.5 0 0 1 .5.5v1a1.5 1.5 0 0 1-3 0v-1a.5.5 0 0 1 .5-.5" />
+                </svg>
+                <span>Tool Demo</span>
+            </h3><br><br>
+            <div class="relative z-30 mt-6 sm:mt-8 pointer-events-auto">
+                <button id="signUpBtn" type="button"
+                    class="bg-[#1b569e] hover:bg-[#14437d] active:scale-95 text-white text-[14px] font-medium px-8 py-2.5 rounded-full shadow-md transition-all cursor-pointer">
+                    <a href="#">Start Detection</a>
+                </button>
+            </div>
+        </section>
+        <section
+            class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-check-circle" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                    <path
+                        d="m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05" />
+                </svg>
+                <span>Advantages & Disadvantages</span><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                    fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                    <path
+                        d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
+                </svg>
+            </h3>
+            <p
+                class="flex items-center gap-2.5 font-serif heading-condensed hero-title text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                    class="bi bi-shield-exclamation" viewBox="0 0 16 16">
+                    <path
+                        d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56" />
+                    <path
+                        d="M7.001 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.553.553 0 0 1-1.1 0z" />
+                </svg> <span></span>
+            </p>
+
+        </section>
+        <section
+            class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-question-square" viewBox="0 0 16 16">
+                    <path
+                        d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
+                    <path
+                        d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286m1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94" />
+                </svg>
+                <span>Q & A</span>
+            </h3><br><br>
+            <p
+                class="flex items-center gap-2.5 font-serif heading-condensed hero-title text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <span>either type Q1 A1 etc or use chatbot to do the simple Q&A </span>
+            </p>
+        </section>
+        <section
+            class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-question-square" viewBox="0 0 16 16">
+                    <path
+                        d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
+                    <path
+                        d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286m1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94" />
+                </svg>
+                <span>Your feedback is valued, please send us your thoughts! We love to hear your opionon and help us
+                    improve it</span>
+            </h3>
+            <hr>
+            <div class="relative z-30 mt-6 sm:mt-8 pointer-events-auto">
+                <button id="signUpBtn" type="button"
+                    class="bg-[#1b569e] hover:bg-[#14437d] active:scale-95 text-white text-[14px] font-medium px-8 py-2.5 rounded-full shadow-md transition-all cursor-pointer">
+                    <a href="contact.html#contact">Feedback</a>
+                </button>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="w-full bg-[#f0f4fd] text-[#1c4b82] py-12 px-5 sm:px-10 lg:px-14 border-t border-[#d8e2f3]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+            <!-- Brand & Tagline -->
+            <div class="text-center md:text-left">
+                <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Data
+                    Training</h3>
+                <p class="text-sm text-[#3b638c] mt-1">Train Less. Catch More! Smart AI for Smarter Defense.</p>
+            </div>
+
+            <!-- Quick Navigation Links -->
+            <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium text-[#3b638c]">
+                <a href="home.html" class="hover:text-[#2563eb] transition-colors">Home</a>
+                <a href="#" class="hover:text-[#2563eb] transition-colors">About Us</a>
+                <a href="solution.html" class="hover:text-[#2563eb] transition-colors">Solution</a>
+                <a href="features.html" class="hover:text-[#2563eb] transition-colors">Features</a>
+                <a href="demo.html" class="hover:text-[#2563eb] transition-colors">Demo</a>
+                <a href="contact.html" class="hover:text-[#2563eb] transition-colors">Contact Us</a>
+            </nav>
+        </div>
+        <!-- Copyright Bar -->
+        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-xs text-[#64748b]">
+            &copy; 2026 Taqwa Abdulla & Qunoot Abdulla - University Of Bahrain. All rights reserved.
+        </div>
+    </footer>
+</body>
+
+</html>

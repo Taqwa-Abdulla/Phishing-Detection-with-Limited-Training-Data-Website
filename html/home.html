@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <!--Style and Fonts-->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="home.css">
+  <!--Responsiveness and Animation-->
+  <script src="home.js" defer></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+</head>
+
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden">
+  <!-- Main container and sections -->
+  <main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
+    <!--nav-->
+    <header
+      class="relative z-20 flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 pt-6 sm:pt-9">
+      <nav aria-label="Primary Navigation"
+        class="flex flex-wrap items-center gap-4 sm:gap-8 lg:gap-11 text-[13.5px] sm:text-[15px] font-medium text-[#1c4b82]">
+        <a href="#" class="active">Home</a>
+        <a href="about.html" class="hover:text-[#275df5] transition-colors">About us</a>
+        <a href="solution.html" class="hover:text-[#275df5] transition-colors">Solution</a>
+        <a href="features.html" class="hover:text-[#275df5] transition-colors">Features</a>
+        <a href="demo.html" class="hover:text-[#275df5] transition-colors">Demo</a>
+        <a href="contact.html" class="hover:text-[#275df5] transition-colors">Contact Us</a>
+      </nav>
+    </header>
+    <section class="w-full max-w-xl mx-auto "
+      style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+      <!--Background-->
+      <div id="canvasContainer" class="landing-card relative overflow-hidden w-full">
+        <svg class="wave-desktop absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1060 662"
+          preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="royalWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4ea8de" />
+              <stop offset="55%" stop-color="#3a86ef" />
+              <stop offset="100%" stop-color="#2b6cb0" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#royalWaveGrad)" d="M 664,0
+              L 1060,0
+              L 1060,662
+              L 332,662
+              C 356,635 385,606 402,589
+              C 414,577 424,583 431,592
+              C 439,601 448,598 463,583
+              C 482,564 510,536 525,522
+              C 535,512 544,519 551,526
+              C 559,534 570,528 588,510
+              C 612,486 645,452 672,425
+              L 682,210
+              C 672,188 656,162 666,142
+              C 676,122 695,112 688,92
+              C 681,72 642,48 644,28
+              C 645,15 656,6 664,0 Z" />
+        </svg>
+        <svg class="wave-mobile absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 800"
+          preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="royalWaveGradMobile" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2c66fa" />
+              <stop offset="55%" stop-color="#2355eb" />
+              <stop offset="100%" stop-color="#1b46d4" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#royalWaveGradMobile)" d="M 0,340
+              C 55,322 92,354 145,342
+              C 198,330 232,298 286,310
+              C 335,321 368,302 400,288
+              L 400,800
+              L 0,800 Z" />
+        </svg>
+        <!--Text-->
+        <h1
+          class="heading-condensed hero-title font-bold leading-[2.04] text-[#1c4b82] tracking-tight pointer-events-auto">
+          Phishing Detection<br>With Limited Data <br>Training
+        </h1> <br>
+        <!--Branding-->
+        <p
+          class="font-serif heading-condensed hero-title text-base sm:text-3xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+          An empirical machine learning study on <br>identifying malicious URLs.
+        </p>
+        <hr><br>
+        <div>
+          <p
+            class="font-serif heading-condensed hero-title mt-3.5 sm:mt-5 max-w-[365px] text-left text-base sm:text-2xl font-medium leading-snug text-[#1c4b82] tracking-tight pointer-events-auto">
+            “Cybersecurity is a continuous cycle of protection, detection, response, and recovery.”
+            <cite class="font-serif block mt-4 text-left not-italic text-base sm:text-2xl font-medium text-[#1b569e]">
+              – Chris Painter, Ace Cloud Hosting
+            </cite>
+          </p>
+
+          <p class="hero-copy mt-4 sm:mt-5 leading-relaxed text-[#3a6289] max-w-[365px] pointer-events-auto">
+            Train Less. Catch More! Smart AI for Smarter Defense.
+          </p>
+          <div class="relative z-30 mt-6 sm:mt-8 pointer-events-auto">
+            <button id="signUpBtn" type="button"
+              class="bg-[#1b569e] hover:bg-[#14437d] active:scale-95 text-white text-[14px] font-medium px-8 py-2.5 rounded-full shadow-md transition-all cursor-pointer">
+              Solution
+            </button>
+          </div>
+
+          <!--Illustration-->
+          <div id="stageViewport" class="stage-viewport">
+            <div id="illustrationStage" class="stage-scaler">
+              <!--Smartphone -->
+              <div class="illustration-item" style="left: 67.2%; top: 13.8%; z-index: 12;">
+                <div class="css-phone anim-target anim-phone">
+                  <div class="css-phone-screen">
+                    <div class="css-phone-notch">
+                      <div class="css-phone-camera"></div>
+                    </div>
+                    <div class="css-phone-status">
+                      <div class="css-battery"></div>
+                      <div class="css-signal">
+                        <span></span><span></span><span></span><span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!--Document Sheet 1-->
+              <div class="illustration-item" style="left: 63.8%; top: 19.6%; z-index: 14;">
+                <div class="css-doc css-doc-back anim-target anim-doc-back">
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line short"></div>
+                </div>
+              </div>
+
+              <!--Document Sheet 2-->
+              <div class="illustration-item" style="left: 56.2%; top: 18.2%; z-index: 15;">
+                <div class="css-doc css-doc-front anim-target anim-doc-front">
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line"></div>
+                  <div class="css-doc-line short"></div>
+                </div>
+              </div>
+
+              <!-- Hook -->
+              <div class="illustration-item" style="left: 48.6%; top: -1%; z-index: 25;">
+                <svg class="anim-target anim-hook" width="96" height="275" viewBox="0 0 96 275" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 6 0 C 12 72, 24 128, 46 168" stroke="#16358c" stroke-width="3.5" stroke-linecap="round" />
+                  <circle cx="48" cy="175" r="7.5" stroke="#1b43b8" stroke-width="5" fill="#ffffff" />
+                  <path d="M 48 183 L 48 193 C 35 198, 34 236, 56 242 C 77 248, 86 226, 82 204" stroke="#1b43b8"
+                    stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M 75 213 L 82 200 L 89 211" fill="#1b43b8" />
+                </svg>
+              </div>
+
+              <!--Email Envelope-->
+              <div class="illustration-item" style="left: 51.8%; top: 36.2%; z-index: 20;">
+                <div class="css-envelope anim-target anim-envelope">
+                  <div class="css-envelope-left"></div>
+                  <div class="css-envelope-right"></div>
+                  <div class="css-envelope-bottom"></div>
+                  <div class="css-envelope-flap"></div>
+                  <div class="css-wax-seal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M12 2C7.8 2 4.5 5.1 4.5 9c0 2.3 1.1 4.3 2.8 5.6V17c0 .6.4 1 1 1h7.4c.6 0 1-.4 1-1v-2.4c1.7-1.3 2.8-3.3 2.8-5.6 0-3.9-3.3-7-7.5-7zm-2.6 8.5c-.9 0-1.6-.7-1.6-1.6s.7-1.6 1.6-1.6 1.6.7 1.6 1.6-.7 1.6-1.6 1.6zm5.2 0c-.9 0-1.6-.7-1.6-1.6s.7-1.6 1.6-1.6 1.6.7 1.6 1.6-.7 1.6-1.6 1.6z" />
+                      <path d="M5.2 19.2l13.6 3.6M18.8 19.2L5.2 22.8" stroke="#ffffff" stroke-width="2"
+                        stroke-linecap="round" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <!--Credit Card -->
+              <div class="illustration-item" style="left: 74.8%; top: 31.8%; z-index: 22;">
+                <div class="css-credit-card anim-target anim-card">
+                  <div class="css-card-stripe"></div>
+                  <div class="css-card-lines">
+                    <div class="css-card-line-1"></div>
+                    <div class="css-card-line-2"></div>
+                  </div>
+                  <div class="css-card-circles">
+                    <div class="css-card-circle-red"></div>
+                    <div class="css-card-circle-orange"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Photo Card -->
+              <div class="illustration-item" style="left: 75.2%; top: 65.8%; z-index: 22;">
+                <div class="css-photo-card anim-target anim-photo">
+                  <div class="css-photo-inner">
+                    <div class="css-photo-sun"></div>
+                    <div class="css-photo-mountain-1"></div>
+                    <div class="css-photo-mountain-2"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 8. Dollar Bills-->
+              <div class="illustration-item" style="left: 59.1%; top: 63.4%; z-index: 18;">
+                <div class="css-dollar-bill anim-target anim-bill-1">
+                  <div class="css-dollar-badge">$</div>
+                </div>
+              </div>
+
+              <div class="illustration-item" style="left: 62.6%; top: 68.5%; z-index: 19;">
+                <div class="css-dollar-bill anim-target anim-bill-2">
+                  <div class="css-dollar-badge">$</div>
+                </div>
+              </div>
+
+              <div class="illustration-item" style="left: 73.8%; top: 55.8%; z-index: 21;">
+                <div class="css-dollar-bill anim-target anim-bill-3">
+                  <div class="css-dollar-badge">$</div>
+                </div>
+              </div>
+
+              <div class="illustration-item" style="left: 79.4%; top: 51.2%; z-index: 23;">
+                <div class="css-gold-coin anim-target anim-coin-1">$</div>
+              </div>
+
+              <div class="illustration-item" style="left: 70.1%; top: 72.6%; z-index: 23;">
+                <div class="css-gold-coin anim-target anim-coin-2">$</div>
+              </div>
+
+              <!--Padlock-->
+              <div class="illustration-item" style="left: 45.2%; top: 64.5%; z-index: 24;">
+                <div class="css-padlock anim-target anim-padlock">
+                  <div class="css-padlock-shackle"></div>
+                  <div class="css-padlock-body">
+                    <div class="css-padlock-keyhole"></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+    </section>
+    <!--Company Intro-->
+    <section class="w-full max-w-xl mx-auto "
+      style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+      <h3
+        class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+          class="bi bi-exclamation-circle shrink-0" viewBox="0 0 16 16">
+          <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+          <path
+            d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z" />
+        </svg>
+        <span>Problem</span>
+      </h3>
+      <p
+        class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+        Phishing URL detection under severe data constraints remains a real-world challenge for resource-limited
+        organizations.
+        In practice, many organizations can access only 1000–10,000 internal URLs due to privacy, cost, and operational
+        restrictions.
+        By contrast, most state-of-the-art detection models require more than 100,000 labeled samples. This mismatch
+        creates a
+        significant gap between research grade models and deployable solutions, ultimately weakening an organization’s
+        cyber
+        resilience. </p> <br>
+      <hr><br>
+      <div class="mx-auto max-w-xl text-justify">
+        <p
+          class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+          Phishing attacks continue to grow in volume and
+          complexity, scalability becomes a critical factor. Future methods must prioritize lightweight,
+          computationally efficient models to ensure applicability in real-world scenarios.<br><br>
+          <cite
+            class="font-serif block text-center not-italic text-base sm:text-2xl font-medium text-[#1b569e]">Abdolrazzagh-Nezhad
+            and Langarib (2025)</cite>
+      </div>
+    </section>
+    <!--Consequenses of the problem-->
+    <!--Company Intro-->
+    <section class="w-full max-w-xl mx-auto "
+      style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+      <h3
+        class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+          class="bi bi-shield-exclamation" viewBox="0 0 16 16">
+          <path
+            d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56" />
+          <path
+            d="M7.001 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.553.553 0 0 1-1.1 0z" />
+        </svg>
+        <span>Consequences</span>
+      </h3>
+      <p
+        class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+        Statistics conveyed that affected companies experienced data loss (60%), compromised accounts or credentials
+        (52%),
+        ransomware infections (47%), malware infections (29%), and financial losses (18%) (Tanti, 2024).</p> <br>
+      <hr><br>
+      <div class="mx-auto max-w-xl text-justify">
+        <p
+          class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+          Phishing attacks continue to grow in volume and
+          Those findings indicated that costs are high and it is essential to stop or reduce the consequences.<br><br>
+      </div>
+    </section>
+    <!--product overview-->
+    <section class="w-full max-w-xl mx-auto "
+      style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+      <h3
+        class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-shield-check"
+          viewBox="0 0 16 16">
+          <path
+            d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56" />
+          <path
+            d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0" />
+        </svg>
+        <span>Solution</span>
+      </h3>
+      <p
+        class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+        This research aims to bridge the gap by systematically evaluating which machine-learning techniques perform the
+        best
+        for phishing detection with minimal labeled data. The outcome will provide
+        evidence-based guidance for practitioners, making advanced threat detection feasible without requiring massive
+        datasets. </p> <br>
+      <hr><br>
+      <div class="mx-auto max-w-xl text-justify">
+        <p
+          class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+          Cybersecurity policies, procedures, technology, and training can mitigate those impacts, and $8.97 per record
+          can be saved by
+          companies with the aid of artificial intelligence (AI) solutions.<br><br>
+          <cite class="font-serif block text-center not-italic text-base sm:text-2xl font-medium text-[#1b569e]">Tanti
+            (2024)</cite>
+      </div>
+    </section>
+    <!--key features-->
+    <section class="w-full max-w-xl mx-auto "
+      style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+      <h3
+        class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-star-fill"
+          viewBox="0 0 16 16">
+          <path
+            d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+        </svg>
+        <span>Key Features</span>
+      </h3><br><br>
+      <p
+        class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+          class="bi bi-shield-plus inline align-middle mr-2" viewBox="0 0 16 16">
+          <path
+            d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56" />
+          <path
+            d="M8 4.5a.5.5 0 0 1 .5.5v1.5H10a.5.5 0 0 1 0 1H8.5V9a.5.5 0 0 1-1 0V7.5H6a.5.5 0 0 1 0-1h1.5V5a.5.5 0 0 1 .5-.5" />
+        </svg> Detecting phishing URLs with data constrains.
+      </p> <br> <br>
+      <p
+        class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+          class="bi bi-shield-lock inline align-middle mr-2" viewBox="0 0 16 16">
+          <path
+            d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56" />
+          <path
+            d="M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99a1.5 1.5 0 1 1 2-1.415" />
+        </svg> Preventing malicious behaviours, and reducing damage by allowing fast actions and decisions against
+        Phishing attacks.
+      </p> <br>
+      <hr><br>
+      <div class="mx-auto max-w-xl text-justify">
+        <p
+          class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+          “Effective cybersecurity is not a product, but a process.” <br><br>
+          <cite class="font-serif block text-center not-italic text-base sm:text-2xl font-medium text-[#1b569e]">–Jim
+            Langevin</cite>
+      </div>
+    </section>
+    <!--illustration 2) -->
+    <section class="w-full max-w-xl mx-auto "
+      style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+      <section class="v2-root-scope v2-hero-canvas relative w-full pt-20 md:pt-28">
+        <!-- Background Shapes -->
+        <div class="v2-blob-top-left"></div>
+        <div class="v2-blob-right"></div>
+
+        <div class="v2-illustration-stage">
+          <!-- Confetti Accents -->
+          <span class="v2-confetti v2-c-ring" style="top: 155px; left: 135px;"></span>
+          <span class="v2-confetti v2-c-dot" style="top: 162px; left: 285px;"></span>
+          <span class="v2-confetti v2-c-x" style="top: 150px; left: 365px;">&times;</span>
+          <span class="v2-confetti v2-c-ring" style="top: 128px; left: 502px;"></span>
+          <span class="v2-confetti v2-c-x" style="top: 325px; left: 105px;">&times;</span>
+          <span class="v2-confetti v2-c-ring" style="top: 482px; left: 118px;"></span>
+          <span class="v2-confetti v2-c-dot" style="top: 562px; left: 185px;"></span>
+          <span class="v2-confetti v2-c-x" style="top: 235px; left: 678px;">&times;</span>
+          <span class="v2-confetti v2-c-ring" style="top: 365px; left: 682px;"></span>
+          <span class="v2-confetti v2-c-x" style="top: 468px; left: 672px;">&times;</span>
+          <span class="v2-confetti v2-c-ring" style="top: 538px; left: 632px;"></span>
+          <span class="v2-confetti v2-c-dot" style="top: 568px; left: 590px;"></span>
+
+          <!--'@' Symbol -->
+          <div class="v2-fishing-rig v2-rig-at">
+            <div class="v2-line"></div>
+            <div class="v2-hook"></div>
+            <div class="v2-at-symbol">@</div>
+          </div>
+
+          <!-- Credit Card -->
+          <div class="v2-fishing-rig v2-rig-card">
+            <div class="v2-line"></div>
+            <div class="v2-hook"></div>
+            <div class="v2-credit-card">
+              <div class="v2-card-stripe"></div>
+              <div class="v2-card-digits">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="v2-card-circles"></div>
+            </div>
+          </div>
+
+          <!-- User Profile Card -->
+          <div class="v2-fishing-rig v2-rig-profile">
+            <div class="v2-line"></div>
+            <div class="v2-hook"></div>
+            <div class="v2-profile-card">
+              <div class="v2-avatar-circle"></div>
+              <div class="v2-profile-line"></div>
+              <div class="v2-profile-line short"></div>
+              <div class="v2-profile-btn"></div>
+            </div>
+          </div>
+
+          <!-- Banknotes-->
+          <div class="v2-fishing-rig v2-rig-money">
+            <div class="v2-line"></div>
+            <div class="v2-hook"></div>
+            <div class="v2-money-stack">
+              <div class="v2-bill v2-bill-back"></div>
+              <div class="v2-bill">
+                <div class="v2-bill-circle">$</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Envelope-->
+          <div class="v2-fishing-rig v2-rig-envelope">
+            <div class="v2-line"></div>
+            <div class="v2-hook"></div>
+            <div class="v2-envelope"></div>
+          </div>
+
+          <!-- Laptop & Shadow -->
+          <div class="v2-laptop">
+            <div class="v2-laptop-lid">
+              <div class="v2-laptop-webcam"></div>
+              <div class="v2-laptop-screen"></div>
+            </div>
+            <div class="v2-laptop-base"></div>
+          </div>
+          <div class="v2-laptop-shadow"></div>
+        </div>
+
+        <!-- Text -->
+        <div class="v2-content-area">
+          <h2 class="font-serif v2-subtitle">Instant Defense, Minimal Data</h2>
+          <h1 class="font-serif v2-main-title">Adaptive Phishing Detection for Data-Scarce Environments</h1>
+          <div class="v2-divider"></div>
+          <p class="font-serif v2-description">
+            Defending Against Phishing<br>
+            with High-Efficiency<br>
+            Learning.
+          </p>
+          <a href="solution.html" class="v2-cta-button">READ MORE</a>
+        </div>
+      </section>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="w-full bg-[#f0f4fd] text-[#1c4b82] py-12 px-5 sm:px-10 lg:px-14 border-t border-[#d8e2f3]">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+      <!-- Brand & Tagline -->
+      <div class="text-center md:text-left">
+        <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Data Training</h3>
+        <p class="text-sm text-[#3b638c] mt-1">Train Less. Catch More! Smart AI for Smarter Defense.</p>
+      </div>
+
+      <!-- Quick Navigation Links -->
+      <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium text-[#3b638c]">
+        <a href="#" class="hover:text-[#2563eb] transition-colors">Home</a>
+        <a href="about.html" class="hover:text-[#2563eb] transition-colors">About Us</a>
+        <a href="solution.html" class="hover:text-[#2563eb] transition-colors">Solution</a>
+        <a href="features.html" class="hover:text-[#2563eb] transition-colors">Features</a>
+        <a href="demo.html" class="hover:text-[#2563eb] transition-colors">Demo</a>
+        <a href="contact.html" class="hover:text-[#2563eb] transition-colors">Contact Us</a>
+      </nav>
+    </div>
+    <!-- Copyright Bar -->
+    <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-xs text-[#64748b]">
+      &copy; 2026 Taqwa Abdulla & Qunoot Abdulla - University Of Bahrain. All rights reserved.
+    </div>
+  </footer>
+</body>
+
+</html>

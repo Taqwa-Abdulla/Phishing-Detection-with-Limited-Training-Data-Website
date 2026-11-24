@@ -1,0 +1,72 @@
+.banner-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.banner-icon {
+  flex-shrink: 0;
+}
+
+.banner-title {
+  flex: 1 1 auto;
+}
+
+.banner-chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.banner-chevron.is-flipped {
+  transform: rotate(180deg);
+}
+
+.banner-body {
+  margin-top: 0.5rem;
+}
+
+.banner-body.is-collapsed {
+  display: none;
+}
+.demo-carousel-slide {
+  display: none;
+  width: 100%;
+}
+
+.demo-carousel-slide.is-active {
+  display: block;
+}
+
+.demo-carousel-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.carousel-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  border: 0;
+  background: rgba(28, 75, 130, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-dot.is-active {
+  background: #1b569e;
+  transform: scale(1.2);
+}

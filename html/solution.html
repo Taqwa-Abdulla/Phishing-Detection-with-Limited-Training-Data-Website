@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solution</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <!--Style and Fonts-->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="solution.css">
+    <!--Responsiveness and Animation-->
+    <script src="home.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous" />
+</head>
+<!-- Main container and sections -->
+<main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
+    <!--nav-->
+    <header
+        class="relative z-20 flex w-full flex-wrap items-center justify-start gap-y-3 px-5 sm:px-10 lg:px-14 pt-6 sm:pt-9">
+        <nav aria-label="Primary Navigation"
+            class="mr-auto flex flex-wrap items-center gap-4 sm:gap-8 lg:gap-11 text-[13.5px] sm:text-[15px] font-medium text-[#1c4b82]">
+            <a href="home.html" class="hover:text-[#275df5] transition-colors">Home</a>
+            <a href="about.html" class="hover:text-[#275df5] transition-colors">About us</a>
+            <a href="#" class="active">Solution</a>
+            <a href="features.html" class="hover:text-[#275df5] transition-colors">Features</a>
+            <a href="demo.html" class="hover:text-[#275df5] transition-colors">Demo</a>
+            <a href="contact.html" class="hover:text-[#275df5] transition-colors">Contact Us</a>
+        </nav>
+    </header>
+
+    <section
+        class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+        <section class="hero-section-1">
+            <!-- Top Right Cyan Abstract Shape -->
+            <svg class="bg-shape-top" viewBox="0 0 800 500" preserveAspectRatio="none">
+                <path
+                    d="M 30 0 C 45 140, 120 165, 220 145 C 340 120, 410 175, 445 265 C 485 365, 620 420, 800 410 L 800 0 Z"
+                    fill="#18b8f5" />
+            </svg>
+            <!-- Bottom Left Cyan Abstract Shape -->
+            <svg class="bg-shape-bottom" viewBox="0 0 350 350" preserveAspectRatio="none">
+                <path d="M 0 50 C 90 60, 110 150, 155 225 C 195 290, 260 325, 310 350 L 0 350 Z" fill="#18b8f5" />
+            </svg>
+            <div class="container">
+                <section class="hero-text text-justify">
+                    <h1 class="inline-flex items-baseline gap-2.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-search-heart shrink-0 self-center w-[0.85em] h-[0.85em]" viewBox="0 0 16 16">
+                            <path d="M6.5 4.482c1.664-1.673 5.825 1.254 0 5.018-5.825-3.764-1.664-6.69 0-5.018" />
+                            <path
+                                d="M13 6.5a6.47 6.47 0 0 1-1.258 3.844q.06.044.115.098l3.85 3.85a1 1 0 0 1-1.414 1.415l-3.85-3.85a1 1 0 0 1-.1-.115h.002A6.5 6.5 0 1 1 13 6.5M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11" />
+                        </svg>
+                        <span>Research</span>
+                    </h1>
+
+                    <h2 class="inline-flex items-baseline gap-2.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-stars shrink-0 self-center w-[0.85em] h-[0.85em]" viewBox="0 0 16 16">
+                            <path
+                                d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z" />
+                        </svg>
+                        <span>Methodology</span>
+                    </h2>
+
+                    <p class="font-serif text-justify">
+                        Experimenting six models and three cases of class
+                        distribution (Balanced, Moderate, Severe), divided
+                        into a total of twelve subcases (four per case) that
+                        range in sample size to evaluate the sample efficiency
+                        of the models under varying data scarcity regimes, yielding
+                        a total of seventy-two experimental configurations to
+                        allow mapping performance scaling curves as training
+                        data is progressively restricted.
+                    </p>
+                </section>
+
+                <section class="illustration-stage-1" aria-label="Tablet phishing illustration">
+                    <div class="floor-shadow"></div>
+
+                    <svg class="leaf leaf-left" viewBox="0 0 120 200">
+                        <path d="M60 195 C10 150, 5 70, 60 5 C115 70, 110 150, 60 195 Z" fill="#cbd5e1" />
+                        <path d="M60 195 L60 20 M60 140 L30 115 M60 110 L90 85 M60 80 L32 55 M60 55 L85 35"
+                            stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                    </svg>
+
+                    <svg class="leaf leaf-right" viewBox="0 0 120 200">
+                        <path d="M60 195 C10 150, 5 70, 60 5 C115 70, 110 150, 60 195 Z" fill="#cbd5e1" />
+                        <path d="M60 195 L60 20 M60 140 L30 115 M60 110 L90 85 M60 80 L32 55 M60 55 L85 35"
+                            stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                    </svg>
+
+                    <div class="tablet">
+                        <div class="tablet-top">
+                            <div class="tablet-sensor"></div>
+                            <div class="tablet-camera"></div>
+                        </div>
+                        <div class="tablet-screen">
+                            <div class="screen-lines">
+                                <div class="screen-line"></div>
+                                <div class="screen-line medium"></div>
+                                <div class="screen-line short"></div>
+                            </div>
+                            <button class="tablet-start-btn" type="button">START</button>
+                        </div>
+                        <div class="tablet-bottom">
+                            <div class="home-btn"></div>
+                        </div>
+                    </div>
+
+                    <div class="phishing-rig-1">
+                        <div class="credit-card-1">
+                            <div class="card-top-1">
+                                <div class="card-chip-1"></div>
+                                <svg class="card-contactless" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round">
+                                    <path d="M8.5 14.5a5 5 0 0 1 0-5" />
+                                    <path d="M11.5 16.5a8.5 8.5 0 0 1 0-9" />
+                                    <path d="M14.5 18.5a12 12 0 0 1 0-13" />
+                                </svg>
+                            </div>
+                            <div class="card-number-1">0001 5600 0006 7746</div>
+                            <div class="card-bottom-1">
+                                <div class="card-lines-1">
+                                    <div class="card-line-1 w-[55px]"></div>
+                                    <div class="card-line-1 w-[35px]"></div>
+                                </div>
+                                <div class="card-expiry">01/2023</div>
+                                <div class="card-circles-1">
+                                    <div class="circle-red"></div>
+                                    <div class="circle-yellow"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <svg class="hook-svg-1" viewBox="0 0 150 360" fill="none">
+                            <line x1="128" y1="0" x2="128" y2="145" stroke="#ffffff" stroke-width="3" />
+                            <circle cx="128" cy="155" r="10" stroke="#0e1742" stroke-width="6" fill="#18b8f5" />
+                            <path d="M 128 165 L 128 245 C 128 315, 25 315, 25 245 L 25 215 L 40 232" stroke="#0e1742"
+                                stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+
+                    <div class="envelope-wrapper">
+                        <svg viewBox="0 0 150 150" fill="none">
+                            <path d="M15 55 L75 15 L135 55 L135 130 L15 130 Z" fill="#1d4ed8" />
+                            <rect x="28" y="30" width="94" height="85" rx="4" fill="#ffffff" />
+                            <rect x="38" y="42" width="18" height="18" rx="2" fill="#facc15" />
+                            <rect x="64" y="44" width="46" height="5" rx="2.5" fill="#93c5fd" />
+                            <rect x="64" y="54" width="36" height="5" rx="2.5" fill="#93c5fd" />
+                            <rect x="38" y="68" width="72" height="5" rx="2.5" fill="#cbd5e1" />
+                            <path d="M15 55 L75 95 L135 55 L135 130 L15 130 Z" fill="#3b82f6" />
+                            <path d="M15 130 L75 88 L135 130 Z" fill="#2563eb" />
+                        </svg>
+                    </div>
+
+                    <div class="shield-wrapper">
+                        <svg viewBox="0 0 180 200" fill="none">
+                            <path d="M90 10 L165 38 V95 C165 145 132 178 90 192 C48 178 15 145 15 95 V38 L90 10 Z"
+                                fill="#facc15" />
+                            <path d="M90 22 L153 45 V95 C153 138 125 167 90 180 C55 167 27 138 27 95 V45 L90 22 Z"
+                                fill="#7c69ef" />
+                            <path d="M90 22 L153 45 V95 C153 138 125 167 90 180 V22 Z" fill="#6351d4" />
+                            <path d="M68 92 V74 C68 61 78 52 90 52 C102 52 112 61 112 74 V92" stroke="#1e293b"
+                                stroke-width="10" stroke-linecap="round" />
+                            <rect x="58" y="88" width="64" height="52" rx="10" fill="#facc15" />
+                            <circle cx="90" cy="109" r="6" fill="#1e293b" />
+                            <path d="M87 112 L93 112 L95 125 L85 125 Z" fill="#1e293b" />
+                        </svg>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </section>
+    <!--Models-->
+    <section class="w-full max-w-xl mx-auto "
+        style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+        <h3
+            class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+            Standalone Models
+        </h3>
+        <p
+            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+            a) Support Vector Machine (SVM) classified as kernel-based or margin models.
+        </p> <br>
+        <p
+            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+            b) XGBoost gradient-boosted ensemble classified as ensemble & boosting models </p> <br>
+        <p
+            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+            c) Prototypical Network (few-shot learning) classified as deep learning models, specifically distance &
+            instance-based learning in the embedding space.
+        </p> <br>
+    </section>
+    <section class="w-full max-w-xl mx-auto "
+        style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+        <h3
+            class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+            Hybrid, stacked & novel ensemble models from combining the three standalone methods in three different ways:
+        </h3>
+        <p
+            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+            d) Sequential (cascade generalization).
+        </p> <br>
+        <p
+            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+            e) Parallel (soft voting).</p> <br>
+        <p
+            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+            f) Confidence-routed (confidence thresholds).
+            Models
+        </p> <br>
+    </section>
+    <section
+        class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+        <section class="hero-section-2" id="section2">
+            <div class="container-2">
+                <section class="hero-text-2">
+                    <h1 class="hero-title-2">
+                        <span class="mobile">Check Out Our</span>
+                        <span class="phishing">Beta Web-Based Tool </span>
+                    </h1>
+                    <p class="hero-desc-2">
+                        Based On Our Research Results For Free!
+                    </p>
+                    <a href="demo.html" class="btn-coral">Detect</a>
+                </section>
+
+                <section class="scene-2" aria-label="Mobile phishing hanging illustration">
+                    <span class="deco plus p1"></span>
+                    <span class="deco plus p2"></span>
+                    <span class="deco plus p3"></span>
+                    <span class="deco plus p4"></span>
+                    <span class="deco plus p5"></span>
+
+                    <span class="deco circle c1"></span>
+                    <span class="deco circle c2"></span>
+                    <span class="deco circle c3"></span>
+                    <span class="deco circle c4"></span>
+                    <span class="deco circle c5"></span>
+
+                    <!-- 1. Snagged Credit Card -->
+                    <div class="card-group-2">
+                        <div class="hook-rig card-hook-back">
+                            <svg class="hook-svg" viewBox="0 0 80 110">
+                                <path d="M36 60 L32 68 C24 84, 6 76, 12 56 L17 42" fill="none" stroke="#687076"
+                                    stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="hook-rig card-hook-front">
+                            <div class="fishing-line"></div>
+                            <svg class="hook-svg" viewBox="0 0 80 110">
+                                <circle cx="58" cy="14" r="8" fill="none" stroke="#7d868c" stroke-width="5" />
+                                <path d="M55 21 L34 64" fill="none" stroke="#7d868c" stroke-width="6.5"
+                                    stroke-linecap="round" />
+                                <path d="M16 44 L6 46 L19 25 L26 47 L18 44" fill="none" stroke="#7d868c"
+                                    stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="credit-card-2">
+                            <div class="card-circles-2">
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="card-numbers-2">0000 0000 0000 0000</div>
+                            <div class="card-chip-2"></div>
+                            <div class="card-lines-2">
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Snagged Smartphone -->
+                    <div class="phone-group-2">
+                        <div class="hook-rig phone-hook-back">
+                            <svg class="hook-svg" viewBox="0 0 80 110">
+                                <path d="M36 60 L32 68 C24 84, 6 76, 12 56 L17 42" fill="none" stroke="#687076"
+                                    stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="hook-rig phone-hook-front">
+                            <div class="fishing-line"></div>
+                            <svg class="hook-svg" viewBox="0 0 80 110">
+                                <circle cx="58" cy="14" r="8" fill="none" stroke="#7d868c" stroke-width="5" />
+                                <path d="M55 21 L34 64" fill="none" stroke="#7d868c" stroke-width="6.5"
+                                    stroke-linecap="round" />
+                                <path d="M16 44 L6 46 L19 25 L26 47 L18 44" fill="none" stroke="#7d868c"
+                                    stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="smartphone-2">
+                            <div class="phone-speaker"></div>
+                            <div class="phone-screen">
+                                <div class="browser-bar">
+                                    <div class="browser-status">
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                    <div class="browser-url">
+                                        <div class="url-input"></div>
+                                        <div class="url-dots">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="screen-body">
+                                    <div class="avatar-ring">
+                                        <div class="avatar-inner">
+                                            <div class="avatar-head"></div>
+                                            <div class="avatar-shoulders"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="password-dots">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <div class="checkout-btn">CHECKOUT</div>
+                                </div>
+                            </div>
+
+                            <div class="phone-nav">
+                                <span class="nav-tri"></span>
+                                <span class="nav-cir"></span>
+                                <span class="nav-sq"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Snagged Padlock -->
+                    <div class="lock-group-2">
+                        <div class="hook-rig lock-hook-back">
+                            <svg class="hook-svg" viewBox="0 0 80 110">
+                                <path d="M36 60 L32 68 C24 84, 6 76, 12 56 L17 42" fill="none" stroke="#687076"
+                                    stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="hook-rig lock-hook-front">
+                            <div class="fishing-line"></div>
+                            <svg class="hook-svg" viewBox="0 0 80 110">
+                                <circle cx="58" cy="14" r="8" fill="none" stroke="#7d868c" stroke-width="5" />
+                                <path d="M55 21 L34 64" fill="none" stroke="#7d868c" stroke-width="6.5"
+                                    stroke-linecap="round" />
+                                <path d="M16 44 L6 46 L19 25 L26 47 L18 44" fill="none" stroke="#7d868c"
+                                    stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+
+                        <div class="padlock">
+                            <div class="shackle"></div>
+                            <div class="lock-body">
+                                <div class="keyhole-circle">
+                                    <div class="keyhole"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-[#f0f4fd] text-[#1c4b82] py-12 px-5 sm:px-10 lg:px-14 border-t border-[#d8e2f3]">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+        <!-- Brand & Tagline -->
+        <div class="text-center md:text-left">
+            <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Data Training
+            </h3>
+            <p class="text-sm text-[#3b638c] mt-1">Train Less. Catch More! Smart AI for Smarter Defense.</p>
+        </div>
+
+        <!-- Quick Navigation Links -->
+        <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium text-[#3b638c]">
+            <a href="home.html" class="hover:text-[#2563eb] transition-colors">Home</a>
+            <a href="about.html" class="hover:text-[#2563eb] transition-colors">About Us</a>
+            <a href="#" class="hover:text-[#2563eb] transition-colors">Solution</a>
+            <a href="features.html" class="hover:text-[#2563eb] transition-colors">Features</a>
+            <a href="demo.html" class="hover:text-[#2563eb] transition-colors">Demo</a>
+            <a href="contact.html" class="hover:text-[#2563eb] transition-colors">Contact Us</a>
+        </nav>
+    </div>
+    <!-- Copyright Bar -->
+    <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-xs text-[#64748b]">
+        &copy; 2026 Taqwa Abdulla & Qunoot Abdulla - University Of Bahrain. All rights reserved.
+    </div>
+</footer>
+</body>
+
+</html>

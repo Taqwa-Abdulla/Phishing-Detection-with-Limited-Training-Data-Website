@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <!--Style and Fonts-->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="about.css">
+    <!--Responsiveness and Animation-->
+    <script src="home.js" defer></script>
+</head>
+
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden">
+    <!-- Main container and sections -->
+    <main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
+        <!--nav-->
+        <header
+            class="relative z-20 flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 pt-6 sm:pt-9">
+            <nav aria-label="Primary Navigation"
+                class="flex flex-wrap items-center gap-4 sm:gap-8 lg:gap-11 text-[13.5px] sm:text-[15px] font-medium text-[#1c4b82]">
+                <a href="home.html" class="hover:text-[#275df5] transition-colors">Home</a>
+                <a href="#" class="active">About us</a>
+                <a href="solution.html" class="hover:text-[#275df5] transition-colors">Solution</a>
+                <a href="features.html" class="hover:text-[#275df5] transition-colors">Features</a>
+                <a href="demo.html" class="hover:text-[#275df5] transition-colors">Demo</a>
+                <a href="contact.html" class="hover:text-[#275df5] transition-colors">Contact Us</a>
+            </nav>
+        </header>
+        <section id="team" class="w-full max-w-xl mx-auto "
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            <!--members-->
+            <h1
+                class="heading-condensed hero-title font-bold leading-[1.04] text-[#1c4b82] tracking-tight pointer-events-auto">
+                Team Members
+            </h1><br>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Member Card -->
+                <article
+                    class="group bg-white rounded-2xl border border-indigo-600/80 p-6 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all duration-300">
+                    <!-- Circular Pic + Full Name & Major -->
+                    <div class="flex items-center gap-5">
+                        <div class="relative shrink-0">
+                            <img src="taqwa.jpg" alt="Taqwa Abdulla"
+                                class="w-20 h-20 rounded-full object-cover ring-4 ring-indigo-50 group-hover:ring-indigo-500 transition-all duration-300" />
+                        </div>
+
+                        <div class="min-w-0">
+                            <h3 class="text-xl font-bold text-slate-900 truncate">
+                                Taqwa Sayed Mahdi Khalil Ali Abdulla
+                            </h3>
+                            <p class="text-sm font-medium text-indigo-600 mt-0.5">
+                                Computer Science - 202208441
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Divider -->
+                    <hr class="my-5 border-slate-100" />
+
+                    <!-- Bottom Part: About This Person -->
+                    <div>
+                        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                            About
+                        </h4>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            A computer scientest.
+                    </div>
+                    <hr class="my-5 border-slate-100" />
+                    <div>
+                        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                            Get in touch!
+                        </h4>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            Socials goes here...
+                        </p>
+                    </div>
+                </article>
+
+                <article
+                    class="group bg-white rounded-2xl border border-indigo-600/80 p-6 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all duration-300">
+                    <!-- Circular Pic + Full Name & Major -->
+                    <div class="flex items-center gap-5">
+                        <div class="relative shrink-0">
+                            <img src="qunoot.jpg" alt="Qunoot Abdulla"
+                                class="w-20 h-20 rounded-full object-cover ring-4 ring-indigo-50 group-hover:ring-indigo-500 transition-all duration-300" />
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-xl font-bold text-slate-900 truncate">
+                                Qunoot Sayed Mahdi Khalil Ali Abdulla
+                            </h3>
+                            <p class="text-sm font-medium text-indigo-600 mt-0.5">
+                                Computer Science - 202209102
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Divider -->
+                    <hr class="my-5 border-slate-100" />
+
+                    <!-- Bottom Part: About This Person -->
+                    <div>
+                        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                            About
+                        </h4>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            A computer scientest.
+                    </div>
+                    <hr class="my-5 border-slate-100" />
+                    <div>
+                        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                            Get in touch!
+                        </h4>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            Socials goes here...
+                        </p>
+                    </div>
+                </article>
+        </section>
+        <!--Mission & Visison and illustration-->
+        <div class="hero-canvas">
+            <div class="blob-top-right"></div>
+            <div class="blob-left"></div>
+
+            <div class="content-wrapper">
+                <div class="illustration-area">
+                    <div class="circuit-box cb-1"></div>
+                    <div class="circuit-box cb-2"></div>
+                    <div class="circuit-box cb-3"></div>
+                    <div class="circuit-box cb-4"></div>
+
+                    <span class="deco-x x-1">×</span>
+                    <span class="deco-x x-2">×</span>
+                    <span class="deco-x x-3">×</span>
+                    <span class="deco-x x-4">×</span>
+                    <span class="deco-x x-5">×</span>
+                    <span class="deco-x x-6">×</span>
+                    <span class="deco-x x-7">×</span>
+                    <span class="deco-x x-8">×</span>
+
+                    <span class="deco-dot d-1"></span>
+                    <span class="deco-dot d-2"></span>
+                    <span class="deco-dot d-3"></span>
+                    <span class="deco-dot d-4"></span>
+                    <span class="deco-dot d-5"></span>
+                    <span class="deco-dot d-6"></span>
+
+                    <div class="fishing-line-left"></div>
+                    <div class="hook-left-front"></div>
+
+                    <div class="fishing-line-right"></div>
+                    <div class="hook-right-front"></div>
+
+                    <div class="laptop-shadow"></div>
+                    <div class="laptop">
+                        <div class="laptop-lid">
+                            <div class="laptop-camera"></div>
+                            <div class="laptop-screen"></div>
+                        </div>
+                        <div class="laptop-base">
+                            <div class="laptop-notch"></div>
+                        </div>
+                    </div>
+
+                    <div class="credit-card-container">
+                        <div class="card-half card-left">
+                            <div class="card-numbers">|||| |||| |||| ||||</div>
+                        </div>
+                        <div class="card-half card-right">
+                            <div class="card-numbers">|||| |||| |||| ||||</div>
+                            <div class="card-chip"></div>
+                        </div>
+                    </div>
+
+                    <div class="password-box">
+                        <div class="password-field">*****</div>
+                        <div class="password-bar"></div>
+                    </div>
+
+                    <div class="icon-at">@</div>
+                    <div class="icon-globe"></div>
+
+                    <div class="icon-lock">
+                        <div class="lock-shackle"></div>
+                        <div class="lock-keyhole"></div>
+                    </div>
+
+                    <div class="icon-wifi">
+                        <div class="wifi-arc arc-1"></div>
+                        <div class="wifi-arc arc-2"></div>
+                        <div class="wifi-arc arc-3"></div>
+                        <div class="wifi-dot"></div>
+                    </div>
+
+                    <div class="icon-envelope">
+                        <div class="env-half env-left"></div>
+                        <div class="env-half env-right"></div>
+                    </div>
+                </div>
+
+                <!--Text-->
+                <div class="text-area">
+                    <div class="title-top">Mission</div>
+                    <div class="divider"></div>
+                    <p class="description">To detect phishing links with data limitations.</p>
+                    <h1 class="title-main">Vision</h1>
+                    <div class="divider"></div>
+                    <p class="description">
+                        Effective and fast detection to prevent malicious actions attempts before they compromise your
+                        organization.
+                    </p>
+                    <a href="solution.html" class="btn-read-more">READ MORE</a>
+                </div>
+            </div>
+        </div>
+        <!--Objectives and illustration-->
+        <section class="hero-banner" id="solution">
+            <div class="bg-wave">
+                <div class="bg-ring ring-1"></div>
+                <div class="bg-ring ring-2"></div>
+                <div class="bg-ring ring-3"></div>
+            </div>
+
+            <div class="illustration-stage">
+                <div class="padlock-group">
+                    <div class="burst-lines">
+                        <span class="burst-line b1"></span>
+                        <span class="burst-line b2"></span>
+                        <span class="burst-line b3"></span>
+                    </div>
+                    <div class="shackle"></div>
+                    <div class="lock-body">
+                        <div class="keyhole"></div>
+                    </div>
+                </div>
+
+                <div class="credit-card">
+                    <div class="card-top">
+                        <div class="emv-chip"></div>
+                        <div class="card-circles">
+                            <span class="c-circle c-cyan"></span>
+                            <span class="c-circle c-pink"></span>
+                            <span class="c-circle c-purple"></span>
+                        </div>
+                    </div>
+                    <div class="card-number-row">
+                        <span class="num-block"></span>
+                        <span class="num-block"></span>
+                        <span class="num-block"></span>
+                        <span class="num-block"></span>
+                    </div>
+                    <div class="card-bottom-row">
+                        <span class="detail-bar"></span>
+                        <span class="detail-bar short"></span>
+                    </div>
+                </div>
+
+                <div class="phone-wrapper">
+                    <div class="phone-shadow"></div>
+                    <div class="side-btn mute"></div>
+                    <div class="side-btn vol-up"></div>
+                    <div class="side-btn vol-down"></div>
+
+                    <div class="fishing-assembly">
+                        <div class="rod-shaft">
+                            <span class="eyelet e1"></span>
+                            <span class="eyelet e2"></span>
+                            <span class="eyelet e3"></span>
+                        </div>
+
+                        <svg class="slack-line" viewBox="0 0 240 110" fill="none">
+                            <path d="M230 12 Q 185 45, 148 48 Q 95 78, 62 88" stroke="#3659b5" stroke-width="1.5"
+                                fill="none" />
+                        </svg>
+
+                        <div class="drop-line-group">
+                            <div class="vertical-thread"></div>
+                            <div class="hook-swivel"></div>
+                            <div class="hook-stem"></div>
+                            <div class="hook-curve"></div>
+                        </div>
+                    </div>
+
+                    <div class="phone-body">
+                        <div class="phone-notch">
+                            <div class="speaker"></div>
+                            <div class="camera"></div>
+                        </div>
+
+                        <div class="phone-screen">
+                            <div class="envelope-group">
+                                <div class="envelope-top-flap"></div>
+                                <div class="envelope-back"></div>
+
+                                <div class="letter">
+                                    <div class="letter-line"></div>
+                                    <div class="letter-line"></div>
+                                    <div class="letter-line"></div>
+                                    <div class="letter-line short"></div>
+                                </div>
+
+                                <div class="envelope-front-left"></div>
+                                <div class="envelope-front-right"></div>
+                                <div class="envelope-front-bottom"></div>
+                            </div>
+
+                            <div class="login-fields">
+                                <div class="field-user"></div>
+                                <div class="field-pass">
+                                    <span class="pass-dot"></span>
+                                    <span class="pass-dot"></span>
+                                    <span class="pass-dot"></span>
+                                    <span class="pass-dot"></span>
+                                    <span class="pass-dot"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-right">
+                <div class="slide-content" id="slideContent">
+                    <h2 id="slideEyebrow"
+                        class="heading-condensed hero-title font-normal leading-tight text-[#1c4b82] tracking-tight">
+                        Objectives
+                    </h2>
+                    <h1 class="headline">
+                        <span class="headline-thin" id="headlineThin">To </span>
+                        <span class="headline-bold" id="headlineBold">Investigate</span>
+                    </h1>
+                    <p class="slide-description font-normal text-sm sm:text-base leading-relaxed text-[#1c4b82]/90"
+                        id="slideDescription">
+                        Optimal machine learning techniques that can address phishing URL detection challenges with
+                        limited data.
+                    </p>
+                </div>
+                <a href="solution.html" class="cta-btn inline-block mt-5 sm:mt-6 pointer-events-auto" id="ctaButton">
+                    LEARN MORE
+                </a>
+            </div>
+
+            <div class="pagination-dots pointer-events-auto" role="tablist" aria-label="Slide navigation">
+                <button class="dot active" data-index="0" aria-label="Slide 1" aria-selected="true"></button>
+                <button class="dot" data-index="1" aria-label="Slide 2" aria-selected="false"></button>
+                <button class="dot" data-index="2" aria-label="Slide 3" aria-selected="false"></button>
+                <button class="dot" data-index="3" aria-label="Slide 4" aria-selected="false"></button>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="w-full bg-[#f0f4fd] text-[#1c4b82] py-12 px-5 sm:px-10 lg:px-14 border-t border-[#d8e2f3]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+            <!-- Brand & Tagline -->
+            <div class="text-center md:text-left">
+                <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Data
+                    Training</h3>
+                <p class="text-sm text-[#3b638c] mt-1">Train Less. Catch More! Smart AI for Smarter Defense.</p>
+            </div>
+
+            <!-- Quick Navigation Links -->
+            <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium text-[#3b638c]">
+                <a href="home.html" class="hover:text-[#2563eb] transition-colors">Home</a>
+                <a href="#" class="hover:text-[#2563eb] transition-colors">About Us</a>
+                <a href="solution.html" class="hover:text-[#2563eb] transition-colors">Solution</a>
+                <a href="features.html" class="hover:text-[#2563eb] transition-colors">Features</a>
+                <a href="demo.html" class="hover:text-[#2563eb] transition-colors">Demo</a>
+                <a href="contact.html" class="hover:text-[#2563eb] transition-colors">Contact Us</a>
+            </nav>
+        </div>
+        <!-- Copyright Bar -->
+        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-xs text-[#64748b]">
+            &copy; 2026 Taqwa Abdulla & Qunoot Abdulla - University Of Bahrain. All rights reserved.
+        </div>
+    </footer>
+</body>
+
+</html>

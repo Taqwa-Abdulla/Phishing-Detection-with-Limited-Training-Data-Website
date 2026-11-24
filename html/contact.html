@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact US</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <!--Style and Fonts-->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="contact.css">
+    <!--Responsiveness and Animation-->
+    <script src="contact.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous" />
+</head>
+
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden">
+    <!-- Main container and sections -->
+    <main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
+        <!--nav-->
+        <header
+            class="relative z-20 flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 pt-6 sm:pt-9">
+            <nav aria-label="Primary Navigation"
+                class="flex flex-wrap items-center gap-4 sm:gap-8 lg:gap-11 text-[13.5px] sm:text-[15px] font-medium text-[#1c4b82]">
+                <a href="home.html" class="hover:text-[#275df5] transition-colors">Home</a>
+                <a href="about.html" class="hover:text-[#275df5] transition-colors">About us</a>
+                <a href="solution.html" class="hover:text-[#275df5] transition-colors">Solution</a>
+                <a href="features.html" class="hover:text-[#275df5] transition-colors">Features</a>
+                <a href="demo.html" class="hover:text-[#275df5] transition-colors">Demo</a>
+                <a href="contact.html" class="active">Contact Us</a>
+            </nav>
+        </header>
+        <section class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+            <div class="msg3d-card-grid">
+               <div class="msg3d-welcome-content">
+                    <span class="msg3d-welcome-tag"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                            fill="currentColor" class="bi bi-envelope-paper-heart" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1.133l.941.502A2 2 0 0 1 16 5.4V14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5.4a2 2 0 0 1 1.059-1.765L2 3.133zm0 2.267-.47.25A1 1 0 0 0 1 5.4v.817l1 .6zm1 3.15 3.75 2.25L8 8.917l1.25.75L13 7.417V2a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1zm11-.6 1-.6V5.4a1 1 0 0 0-.53-.882L14 4.267zM8 2.982C9.664 1.309 13.825 4.236 8 8 2.175 4.236 6.336 1.31 8 2.982m7 4.401-4.778 2.867L15 13.117zm-.035 6.88L8 10.082l-6.965 4.18A1 1 0 0 0 2 15h12a1 1 0 0 0 .965-.738ZM1 13.116l4.778-2.867L1 7.383v5.734Z" />
+                        </svg></span>
+                    <h2 class="msg3d-welcome-heading">Let’s start a <span>meaningful connection</span></h2>
+                    <p class="font-serif text-slate-600 leading-relaxed">
+                        Drop an <span class="cta-wrapper inline-block align-middle ml-1">
+                            <a href="#contact" class="inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 transition">email</a>
+                        </span> and we will reach out to you!
+                        <br />
+                        Feel free to reach us on
+                        <span class="cta-wrapper inline-block align-middle mx-1">
+                            <a href="#linkedin" target="_blank" rel="noopener noreferrer" class="inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 transition">LinkedIn</a>
+                        </span>
+                        for business, or communicate with us in other ways here:
+                        <span class="cta-wrapper inline-block align-middle ml-1">
+                            <a href="about.html#team" class="inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 transition">Connect with Us</a>
+                        </span>
+                    </p>
+                </div>
+
+                <div id="msg3d-artwork">
+                    <svg id="msg3d-svg" viewBox="0 0 540 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="msg3d-screen-grad" x1="10%" y1="0%" x2="90%" y2="100%">
+                                <stop offset="0%" stop-color="#69b8ff" />
+                                <stop offset="55%" stop-color="#4ea3f8" />
+                                <stop offset="100%" stop-color="#3887e5" />
+                            </linearGradient>
+
+                            <linearGradient id="msg3d-phone-body-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#485061" />
+                                <stop offset="50%" stop-color="#2c313d" />
+                                <stop offset="100%" stop-color="#1b1f27" />
+                            </linearGradient>
+
+                            <linearGradient id="msg3d-pink-tube" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff93bc" />
+                                <stop offset="55%" stop-color="#f25c94" />
+                                <stop offset="100%" stop-color="#c9356e" />
+                            </linearGradient>
+
+                            <linearGradient id="msg3d-yellow-tube" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffe77a" />
+                                <stop offset="55%" stop-color="#f8b928" />
+                                <stop offset="100%" stop-color="#d4880c" />
+                            </linearGradient>
+
+                            <linearGradient id="msg3d-green-tube" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#b5ee5d" />
+                                <stop offset="60%" stop-color="#7bc424" />
+                                <stop offset="100%" stop-color="#539410" />
+                            </linearGradient>
+
+                            <linearGradient id="msg3d-blue-tube" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#7cc2ff" />
+                                <stop offset="55%" stop-color="#3d8ef0" />
+                                <stop offset="100%" stop-color="#2162bf" />
+                            </linearGradient>
+
+                            <linearGradient id="msg3d-bubble-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff" />
+                                <stop offset="100%" stop-color="#e5edf7" />
+                            </linearGradient>
+
+                            <radialGradient id="msg3d-heart-grad" cx="35%" cy="28%" r="72%">
+                                <stop offset="0%" stop-color="#ff9ec4" />
+                                <stop offset="55%" stop-color="#ef568f" />
+                                <stop offset="100%" stop-color="#be2b63" />
+                            </radialGradient>
+
+                            <filter id="msg3d-soft-shadow" x="-25%" y="-25%" width="150%" height="150%">
+                                <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#0f172a"
+                                    flood-opacity="0.13" />
+                            </filter>
+
+                            <filter id="msg3d-bubble-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#0f172a"
+                                    flood-opacity="0.18" />
+                            </filter>
+                        </defs>
+
+                        <!-- Back Curved 3D Ribbons -->
+                        <g id="msg3d-ribbons-group" fill="none" stroke-linecap="round" stroke-linejoin="round"
+                            filter="url(#msg3d-soft-shadow)">
+                            <path id="msg3d-ribbon-pink" d="M 118 34 C 86 140, 122 228, 206 260"
+                                stroke="url(#msg3d-pink-tube)" stroke-width="26" />
+                            <path id="msg3d-ribbon-yellow" d="M 166 52 C 134 142, 158 206, 232 234"
+                                stroke="url(#msg3d-yellow-tube)" stroke-width="24" />
+                            <path id="msg3d-ribbon-blue" d="M 314 34 C 322 104, 354 152, 404 180"
+                                stroke="url(#msg3d-blue-tube)" stroke-width="22" />
+                            <path id="msg3d-ribbon-green" d="M 354 52 C 360 112, 338 160, 302 192"
+                                stroke="url(#msg3d-green-tube)" stroke-width="20" />
+                        </g>
+
+                        <!-- Yellow Squiggles -->
+                        <g id="msg3d-squiggles-group" fill="none" stroke="url(#msg3d-yellow-tube)" stroke-width="10"
+                            stroke-linecap="round" stroke-linejoin="round" filter="url(#msg3d-soft-shadow)">
+                            <path id="msg3d-squiggle-left" class="msg3d-float-item msg3d-float-up"
+                                d="M 128 180 L 154 198 L 126 218 L 156 238 L 136 256" />
+                            <path id="msg3d-squiggle-right" class="msg3d-float-item msg3d-float-sway"
+                                d="M 404 202 L 428 218 L 402 236 L 430 254 L 412 272" />
+                        </g>
+
+                        <!-- Pink 3D Hearts -->
+                        <g id="msg3d-hearts-group" filter="url(#msg3d-soft-shadow)">
+                            <g id="msg3d-heart-left" class="msg3d-float-item msg3d-float-up">
+                                <path
+                                    d="M 150 118 C 150 104, 169 99, 178 111 C 187 99, 206 104, 206 118 C 206 136, 178 150, 178 150 C 178 150, 150 136, 150 118 Z"
+                                    fill="url(#msg3d-heart-grad)" transform="rotate(-16 178 124)" />
+                            </g>
+                            <g id="msg3d-heart-top" class="msg3d-float-item msg3d-float-down">
+                                <path
+                                    d="M 234 52 C 234 42, 247 39, 253 47 C 259 39, 272 42, 272 52 C 272 64, 253 74, 253 74 C 253 74, 234 64, 234 52 Z"
+                                    fill="url(#msg3d-heart-grad)" transform="rotate(12 253 56)" />
+                            </g>
+                            <g id="msg3d-heart-right" class="msg3d-float-item msg3d-float-sway">
+                                <path
+                                    d="M 366 68 C 366 59, 378 56, 383 63 C 388 56, 400 59, 400 68 C 400 79, 383 88, 383 88 C 383 88, 366 79, 366 68 Z"
+                                    fill="url(#msg3d-heart-grad)" transform="rotate(20 383 72)" />
+                            </g>
+                        </g>
+
+                        <!-- Light Blue Hashtag (#) -->
+                        <g id="msg3d-hashtag" class="msg3d-float-item msg3d-float-down"
+                            filter="url(#msg3d-soft-shadow)">
+                            <g transform="translate(362, 134) rotate(14)" stroke="#7cc2ff" stroke-width="11"
+                                stroke-linecap="round">
+                                <line x1="15" y1="0" x2="9" y2="50" />
+                                <line x1="35" y1="0" x2="29" y2="50" />
+                                <line x1="0" y1="17" x2="46" y2="17" />
+                                <line x1="-2" y1="33" x2="44" y2="33" />
+                            </g>
+                        </g>
+
+                        <!-- Tilted Smartphone -->
+                        <g id="msg3d-phone-assembly" filter="url(#msg3d-bubble-shadow)">
+                            <g id="msg3d-phone-body" transform="translate(292, 230) rotate(18) translate(-90, -158)">
+                                <rect x="0" y="0" width="180" height="316" rx="26" fill="url(#msg3d-phone-body-grad)"
+                                    stroke="#5b657a" stroke-width="2.5" />
+                                <rect id="msg3d-phone-screen" x="10" y="10" width="160" height="296" rx="20"
+                                    fill="url(#msg3d-screen-grad)" />
+                                <rect x="68" y="22" width="44" height="8" rx="4" fill="#468ce6" />
+
+                                <!-- On-Screen Keyboard Panel -->
+                                <g id="msg3d-keyboard" transform="translate(10, 186)">
+                                    <rect x="0" y="0" width="160" height="120" rx="15" fill="#6b7280" />
+                                    <rect x="11" y="11" width="109" height="17" rx="8.5" fill="#f8fafc" />
+                                    <circle id="msg3d-send-btn" cx="138" cy="19.5" r="9.5" fill="#facc15" />
+
+                                    <g fill="#4b5563">
+                                        <rect x="11" y="36" width="11.5" height="15" rx="3" />
+                                        <rect x="25.5" y="36" width="11.5" height="15" rx="3" />
+                                        <rect x="40" y="36" width="11.5" height="15" rx="3" />
+                                        <rect x="54.5" y="36" width="11.5" height="15" rx="3" />
+                                        <rect x="69" y="36" width="11.5" height="15" rx="3" />
+                                        <rect x="83.5" y="36" width="11.5" height="15" rx="3" />
+                                        <rect x="98" y="36" width="11.5" height="15" rx="3" />
+                                        <rect x="112.5" y="36" width="11.5" height="15" rx="3" />
+                                        <rect x="127" y="36" width="22" height="15" rx="3" />
+
+                                        <rect x="11" y="56" width="13.5" height="15" rx="3" />
+                                        <rect x="27.5" y="56" width="13.5" height="15" rx="3" />
+                                        <rect x="44" y="56" width="13.5" height="15" rx="3" />
+                                        <rect x="60.5" y="56" width="13.5" height="15" rx="3" />
+                                        <rect x="77" y="56" width="13.5" height="15" rx="3" />
+                                        <rect x="93.5" y="56" width="13.5" height="15" rx="3" />
+                                        <rect x="110" y="56" width="13.5" height="15" rx="3" />
+                                        <rect x="126.5" y="56" width="22.5" height="15" rx="3" />
+
+                                        <rect x="11" y="76" width="25" height="16" rx="3" />
+                                        <rect x="40" y="76" width="80" height="16" rx="3" />
+                                        <rect x="124" y="76" width="25" height="16" rx="3" />
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+
+                        <!-- Floating Chat Bubble 1 (Upper Right) -->
+                        <g id="msg3d-bubble-upper" class="msg3d-float-item msg3d-float-up"
+                            filter="url(#msg3d-bubble-shadow)">
+                            <g transform="translate(274, 88) rotate(16)">
+                                <rect x="0" y="5" width="124" height="54" rx="15" fill="#cbd5e1" />
+                                <rect x="0" y="0" width="124" height="54" rx="15" fill="url(#msg3d-bubble-grad)" />
+                                <rect x="15" y="16" width="58" height="6.5" rx="3.25" fill="#4f8ef7" />
+                                <rect x="15" y="30" width="42" height="6.5" rx="3.25" fill="#7aa9fa" />
+                                <circle cx="98" cy="27" r="14.5" fill="#4b88f2" />
+                                <circle cx="98" cy="23.5" r="4.6" fill="#eef5ff" />
+                                <path d="M 90.5 35.5 C 91.5 30.5, 104.5 30.5, 105.5 35.5" fill="#eef5ff" />
+                            </g>
+                        </g>
+
+                        <!-- Floating Chat Bubble 2 (Lower Left) -->
+                        <g id="msg3d-bubble-lower" class="msg3d-float-item msg3d-float-down"
+                            filter="url(#msg3d-bubble-shadow)">
+                            <g transform="translate(178, 190) rotate(14)">
+                                <rect x="0" y="5" width="126" height="54" rx="15" fill="#cbd5e1" />
+                                <rect x="0" y="0" width="126" height="54" rx="15" fill="url(#msg3d-bubble-grad)" />
+                                <circle cx="26.5" cy="27" r="14.5" fill="#3c78e6" />
+                                <circle cx="26.5" cy="23.5" r="4.6" fill="#eef5ff" />
+                                <path d="M 19 35.5 C 20 30.5, 33 30.5, 34 35.5" fill="#eef5ff" />
+                                <rect x="49" y="16" width="58" height="6.5" rx="3.25" fill="#4f8ef7" />
+                                <rect x="49" y="30" width="42" height="6.5" rx="3.25" fill="#7aa9fa" />
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="max-w-xl mx-auto p-6 bg-white rounded-2xl shadow-md border border-slate-200">
+            <h2 class="text-2xl font-bold text-slate-900 mb-2">Contact the Research Team</h2>
+            <p class="text-sm text-slate-600 mb-6">
+                Have questions about our methodology, dataset, or live demo? Send us a message or email
+                <a href="mailto:info@yourdomain.me" class="text-blue-600 underline">info@yourdomain.me</a> directly.
+            </p>
+            <form id="contactForm" class="space-y-4">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Dr. Jane Smith"
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Your Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="evaluator@university.edu"
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                </div>
+
+                <div>
+                    <label for="message" class="block text-sm font-medium text-slate-700 mb-1">Message</label>
+                    <textarea id="message" name="message" rows="4" required
+                        placeholder="Write your message or feedback..."
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-2.5 px-5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition cursor-pointer">
+                    Compose Email
+                </button>
+
+                <p id="formNote" class="text-xs text-slate-500 text-center">
+                    Thank You for reaching to us! <span
+                        class="font-medium text-slate-700"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-emoji-laughing" viewBox="0 0 16 16">
+  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+  <path d="M12.331 9.5a1 1 0 0 1 0 1A5 5 0 0 1 8 13a5 5 0 0 1-4.33-2.5A1 1 0 0 1 4.535 9h6.93a1 1 0 0 1 .866.5M7 6.5c0 .828-.448 0-1 0s-1 .828-1 0S5.448 5 6 5s1 .672 1 1.5m4 0c0 .828-.448 0-1 0s-1 .828-1 0S9.448 5 10 5s1 .672 1 1.5"/>
+</svg></span>.
+                </p>
+            </form>
+        </section>
+        <section id="linkedin" class="w-full max-w-xl mx-auto "
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-linkedin" viewBox="0 0 16 16">
+                    <path
+                        d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
+                </svg>
+                <span>LinkedIn</span>
+            </h3><br>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Member Card -->
+                <article
+                    class="group bg-white rounded-2xl border border-[#5b2c6f]/80 p-6 shadow-sm hover:shadow-md hover:border-[#5b2c6f] transition-all duration-300">
+                    <!-- Circular Pic + Full Name & Major -->
+                    <div class="flex items-center gap-5">
+                        <div class="relative shrink-0">
+                            <img src="taqwa.jpg" alt="Taqwa Abdulla"
+                                class="w-20 h-20 rounded-full object-cover ring-4 ring-[#5b2c6f]/15 group-hover:ring-[#5b2c6f] transition-all duration-300">
+                        </div>
+
+                        <div class="min-w-0">
+                            <h3 class="text-xl font-bold text-slate-900 truncate">
+                                Taqwa<br>Abdulla
+                            </h3>
+                            <p class="text-sm font-medium text-indigo-600 mt-0.5">
+                                B.Sc. in<br> Computer Science
+                            </p>
+                        </div>
+                        <div class="cta-wrapper">
+                            <a href="https://www.linkedin.com/in/taqwa-abdulla-8318a8396" class="btn-learn"
+                                target="_blank">Connect with Taqwa</a>
+                        </div>
+                    </div>
+                </article>
+                <article
+                    class="group bg-white rounded-2xl border border-[#5b2c6f]/80 p-6 shadow-sm hover:shadow-md hover:border-[#5b2c6f] transition-all duration-300">
+                    <!-- Circular Pic + Full Name & Major -->
+                    <div class="flex items-center gap-5">
+                        <div class="relative shrink-0">
+                            <img src="qunoot.jpg" alt="Taqwa Abdulla"
+                                class="w-20 h-20 rounded-full object-cover ring-4 ring-[#5b2c6f]/15 group-hover:ring-[#5b2c6f] transition-all duration-300">
+                        </div>
+
+                        <div class="min-w-0">
+                            <h3 class="text-xl font-bold text-slate-900 truncate">
+                                Qunoot<br>Abdulla
+                            </h3>
+                            <p class="text-sm font-medium text-indigo-600 mt-0.5">
+                                B.Sc. in<br> Computer Science
+                            </p>
+                        </div>
+                        <div class="cta-wrapper">
+                            <a href="" class="btn-learn">Connect with Qunoot</a>
+                        </div>
+                    </div>
+                </article>
+
+        </section>
+        <!-- Footer -->
+        <footer class="w-full bg-[#f0f4fd] text-[#1c4b82] py-12 px-5 sm:px-10 lg:px-14 border-t border-[#d8e2f3]">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+                <!-- Brand & Tagline -->
+                <div class="text-center md:text-left">
+                    <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Data
+                        Training</h3>
+                    <p class="text-sm text-[#3b638c] mt-1">Train Less. Catch More! Smart AI for Smarter Defense.</p>
+                </div>
+
+                <!-- Quick Navigation Links -->
+                <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium text-[#3b638c]">
+                    <a href="home.html" class="hover:text-[#2563eb] transition-colors">Home</a>
+                    <a href="about.html" class="hover:text-[#2563eb] transition-colors">About Us</a>
+                    <a href="solution.html" class="hover:text-[#2563eb] transition-colors">Solution</a>
+                    <a href="features.html" class="hover:text-[#2563eb] transition-colors">Features</a>
+                    <a href="demo.html" class="hover:text-[#2563eb] transition-colors">Demo</a>
+                    <a href="contact.html" class="hover:text-[#2563eb] transition-colors">Contact Us</a>
+                </nav>
+            </div>
+            <!-- Copyright Bar -->
+            <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-xs text-[#64748b]">
+                &copy; 2026 Taqwa Abdulla & Qunoot Abdulla - University Of Bahrain. All rights reserved.
+            </div>
+        </footer>
+    </main>
+</body>
+
+</html>

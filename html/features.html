@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Features</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <!--Style and Fonts-->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="features.css">
+    <!--Responsiveness and Animation-->
+    <script src="home.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous" />
+</head>
+
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden">
+    <!-- Main container and sections -->
+    <main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
+        <!-- nav -->
+        <header
+            class="relative z-20 flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 pt-6 sm:pt-9">
+            <nav aria-label="Primary Navigation"
+                class="flex flex-wrap items-center gap-4 sm:gap-8 lg:gap-11 text-[13.5px] sm:text-[15px] font-medium text-[#1c4b82]">
+                <a href="home.html" class="hover:text-[#275df5] transition-colors">Home</a>
+                <a href="about.html" class="hover:text-[#275df5] transition-colors">About us</a>
+                <a href="solution.html" class="hover:text-[#275df5] transition-colors">Solution</a>
+                <a href="#" class="active">Features</a>
+                <a href="demo.html" class="hover:text-[#275df5] transition-colors">Demo</a>
+                <a href="contact.html" class="hover:text-[#275df5] transition-colors">Contact Us</a>
+            </nav>
+        </header>
+        <!-- Top Hero: Two Laptops + Fishing Rod Illustration -->
+        <section class="w-full mx-auto hero-card"
+            style="position: relative; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            <div class="laptop-hero-layout"
+                style="display: grid; grid-template-columns: minmax(280px, 1fr) minmax(320px, 640px); align-items: center; gap: 20px;">
+                <div class="hero-text">
+                    <h1>
+                        <span class="thin">Can your Organization </span>
+                        <span class="bold">spot a phishing attempt?</span>
+                    </h1>
+                    <p>
+                        Is your cyber team ready to detect phishing and reponse to it?
+                    </p>
+                    <div class="mx-auto max-w-xl text-justify">
+                        <p
+                            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                            “Effective incident response relies on two things: information and organization.” <br><br>
+                            <cite
+                                class="font-serif block text-center not-italic text-base sm:text-2xl font-medium text-[#1b569e]">—
+                                Robert Davis</cite>
+                        </p>
+                    </div>
+                    <a href="demo.html" class="btn-cta">Detect</a>
+                </div>
+
+                <div class="illustration-stage-scale" style="justify-content: flex-end;">
+                    <div class="illustration-stage" aria-label="Phishing Illustration">
+                        <div class="banknotes-group">
+                            <div class="banknote note-1"></div>
+                            <div class="banknote note-2"></div>
+                        </div>
+
+                        <!-- Left Laptop (Victim with User Avatar) -->
+                        <div class="laptop laptop-left">
+                            <div class="laptop-lid">
+                                <div class="laptop-screen">
+                                    <div class="user-profile-badge" aria-label="User Profile"></div>
+                                </div>
+                            </div>
+                            <div class="laptop-base"></div>
+                        </div>
+
+                        <!-- Right Laptop (Hacker) -->
+                        <div class="laptop laptop-right">
+                            <div class="laptop-lid">
+                                <div class="laptop-screen">
+                                    <div class="hacker">
+                                        <div class="hacker-hat-crown">!</div>
+                                        <div class="hacker-hat-brim"></div>
+                                        <div class="hacker-glasses">
+                                            <div class="lens"></div>
+                                            <div class="lens"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="laptop-base"></div>
+                        </div>
+
+                        <!-- Fishing Rod, Guides & Scalloped Line -->
+                        <div class="fishing-rig">
+                            <div class="rod-curve"></div>
+                            <div class="line-guide guide-1"></div>
+                            <div class="line-guide guide-2"></div>
+                            <div class="line-guide guide-3"></div>
+                            <div class="line-guide guide-4"></div>
+                            <div class="slack-loop loop-1"></div>
+                            <div class="slack-loop loop-2"></div>
+                            <div class="slack-loop loop-3"></div>
+                            <div class="slack-loop loop-4"></div>
+                            <div class="fishing-reel"></div>
+                            <div class="fishing-line"></div>
+                            <div class="hook-top">
+                                <div class="hook-ring"></div>
+                                <div class="hook-shank"></div>
+                            </div>
+                            <div class="hook-barb"></div>
+                        </div>
+
+                        <!-- Snagged Credit Card -->
+                        <div class="credit-card">
+                            <div class="card-circles">
+                                <span></span><span></span>
+                            </div>
+                            <div class="card-chip"></div>
+                            <div class="card-lines">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="card-sublines">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+
+                        <!-- Unlocked Padlock -->
+                        <div class="padlock-group">
+                            <div class="burst-lines">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="padlock-shackle"></div>
+                            <div class="padlock-body">
+                                <div class="keyhole"></div>
+                            </div>
+                        </div>
+
+                        <!-- Stacked Gold Coins -->
+                        <div class="coin-stack">
+                            <div class="coin"></div>
+                            <div class="coin"></div>
+                            <div class="coin"></div>
+                            <div class="coin"></div>
+                            <div class="coin"></div>
+                            <div class="coin"></div>
+                            <div class="coin"></div>
+                            <div class="coin"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="w-full max-w-xl mx-auto"
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-patch-plus shrink-0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M8 5.5a.5.5 0 0 1 .5.5v1.5H10a.5.5 0 0 1 0 1H8.5V10a.5.5 0 0 1-1 0V8.5H6a.5.5 0 0 1 0-1h1.5V6a.5.5 0 0 1 .5-.5" />
+                    <path
+                        d="m10.273 2.513-.921-.944.715-.698.622.637.89-.011a2.89 2.89 0 0 1 2.924 2.924l-.01.89.636.622a2.89 2.89 0 0 1 0 4.134l-.637.622.011.89a2.89 2.89 0 0 1-2.924 2.924l-.89-.01-.622.636a2.89 2.89 0 0 1-4.134 0l-.622-.637-.89.011a2.89 2.89 0 0 1-2.924-2.924l.01-.89-.636-.622a2.89 2.89 0 0 1 0-4.134l.637-.622-.011-.89a2.89 2.89 0 0 1 2.924-2.924l.89.01.622-.636a2.89 2.89 0 0 1 4.134 0l-.715.698a1.89 1.89 0 0 0-2.704 0l-.92.944-1.32-.016a1.89 1.89 0 0 0-1.911 1.912l.016 1.318-.944.921a1.89 1.89 0 0 0 0 2.704l.944.92-.016 1.32a1.89 1.89 0 0 0 1.912 1.911l1.318-.016.921.944a1.89 1.89 0 0 0 2.704 0l.92-.944 1.32.016a1.89 1.89 0 0 0 1.911-1.912l-.016-1.318.944-.921a1.89 1.89 0 0 0 0-2.704l-.944-.92.016-1.32a1.89 1.89 0 0 0-1.912-1.911z" />
+                </svg>
+                <span>Benefits</span>
+            </h3><br><br>
+            <p
+                class="flex items-center gap-2.5 font-serif heading-condensed hero-title text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                    class="bi bi-database-down shrink-0" viewBox="0 0 16 16">
+                    <path
+                        d="M12.5 9a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7m.354 5.854 1.5-1.5a.5.5 0 0 0-.708-.708l-.646.647V10.5a.5.5 0 0 0-1 0v2.793l-.646-.647a.5.5 0 0 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0" />
+                    <path
+                        d="M12.096 6.223A5 5 0 0 0 13 5.698V7c0 .289-.213.654-.753 1.007a4.5 4.5 0 0 1 1.753.25V4c0-1.007-.875-1.755-1.904-2.223C11.022 1.289 9.573 1 8 1s-3.022.289-4.096.777C2.875 2.245 2 2.993 2 4v9c0 1.007.875 1.755 1.904 2.223C4.978 15.71 6.427 16 8 16c.536 0 1.058-.034 1.555-.097a4.5 4.5 0 0 1-.813-.927Q8.378 15 8 15c-1.464 0-2.766-.27-3.682-.687C3.356 13.875 3 13.373 3 13v-1.302c.271.202.58.378.904.525C4.978 12.71 6.427 13 8 13h.027a4.6 4.6 0 0 1 0-1H8c-1.464 0-2.766-.27-3.682-.687C3.356 10.875 3 10.373 3 10V8.698c.271.202.58.378.904.525C4.978 9.71 6.427 10 8 10q.393 0 .774-.024a4.5 4.5 0 0 1 1.102-1.132C9.298 8.944 8.666 9 8 9c-1.464 0-2.766-.27-3.682-.687C3.356 7.875 3 7.373 3 7V5.698c.271.202.58.378.904.525C4.978 6.711 6.427 7 8 7s3.022-.289 4.096-.777M3 4c0-.374.356-.875 1.318-1.313C5.234 2.271 6.536 2 8 2s2.766.27 3.682.687C12.644 3.125 13 3.627 13 4c0 .374-.356.875-1.318 1.313C10.766 5.729 9.464 6 8 6s-2.766-.27-3.682-.687C3.356 4.875 3 4.373 3 4" />
+                </svg> <span>Enabling detection with limited training data for data scarcity environments.</span>
+            </p>
+            <br>
+            <p
+                class="flex items-center gap-2.5 font-serif heading-condensed hero-title text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                    class="bi bi-stopwatch shrink-0" viewBox="0 0 16 16">
+                    <path d="M8.5 5.6a.5.5 0 1 0-1 0v2.9h-3a.5.5 0 0 0 0 1H8a.5.5 0 0 0 .5-.5z" />
+                    <path
+                        d="M6.5 1A.5.5 0 0 1 7 .5h2a.5.5 0 0 1 0 1v.57c1.36.196 2.594.78 3.584 1.64l.012-.013.354-.354-.354-.353a.5.5 0 0 1 .707-.708l1.414 1.415a.5.5 0 1 1-.707.707l-.353-.354-.354.354-.013.012A7 7 0 1 1 7 2.071V1.5a.5.5 0 0 1-.5-.5M8 3a6 6 0 1 0 .001 12A6 6 0 0 0 8 3" />
+                </svg> Faster real time decisions.
+            </p><br>
+            <hr><br>
+            <div class="mx-auto max-w-xl text-justify">
+                <p
+                    class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                    “Security used to be an inconvenience; now it’s essential.”<br><br>
+                    <cite
+                        class="font-serif block text-center not-italic text-base sm:text-2xl font-medium text-[#1b569e]">―
+                        Martina Navratilova, Tennis Legend and Tech Advocate</cite>
+                </p>
+            </div>
+        </section>
+
+        <!-- Technical Capabilities -->
+        <section class="w-full max-w-xl mx-auto"
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-lock shrink-0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M8 0a4 4 0 0 1 4 4v2.05a2.5 2.5 0 0 1 2 2.45v5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 13.5v-5a2.5 2.5 0 0 1 2-2.45V4a4 4 0 0 1 4-4M4.5 7A1.5 1.5 0 0 0 3 8.5v5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 11.5 7zM8 1a3 3 0 0 0-3 3v2h6V4a3 3 0 0 0-3-3" />
+                </svg>
+                <span>Technical Capabilities</span>
+            </h3>
+
+            <p
+                class="mt-4 font-serif heading-condensed hero-title text-left text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                Balanced protection: Handling 93% of your uncertainty, where the remaining 7% is up to your team
+                expertise, enabling safer decisions where AI
+                and human expertise work together to defend your company digital environment with less data usage for
+                detection.
+            </p>
+
+            <ul
+                class="mt-4 space-y-3 pl-6 list-disc font-serif heading-condensed hero-title text-left text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <li>
+                    Better balance: Identify positive cases accurately and finding most of the actual positives.
+                </li>
+                <li>
+                    Fewer errors: Reduces both false positives and false negatives relative to the dataset size.
+                </li>
+                <li>
+                    Robustness in imbalanced data: Detecting the minority class without being overly noisy.
+                </li>
+                <li>
+                    Reliability: Predictions are consistently correct and well‑aligned with the true labels.
+                </li>
+            </ul>
+
+            <hr class="my-6">
+
+            <div class="mx-auto max-w-xl">
+                <p
+                    class="font-serif heading-condensed hero-title text-center text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                    “If you think tech will solve your security problems, you don’t understand either.”<br><br>
+                    <cite
+                        class="font-serif block text-center not-italic text-base sm:text-2xl font-medium text-[#1b569e]">―
+                        Bruce Schneier, Cryptographer and Security Technologist</cite>
+                </p>
+            </div>
+        </section>
+
+        <!-- Target Audience -->
+        <section class="w-full max-w-xl mx-auto"
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-2xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-bullseye shrink-0" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                    <path d="M8 13A5 5 0 1 1 8 3a5 5 0 0 1 0 10m0 1A6 6 0 1 0 8 2a6 6 0 0 0 0 12" />
+                    <path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8" />
+                    <path d="M9.5 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
+                </svg>
+                <span>Target Audience</span>
+            </h3>
+
+            <ul
+                class="mt-4 space-y-3 pl-6 list-disc font-serif heading-condensed hero-title text-left text-lg sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <li>Academic Audience: Cybersecurity Researchers</li>
+                <li>Tool Audience: Small and Medium-sized Enterprises (SMEs)</li>
+            </ul>
+
+            <hr class="my-6">
+
+            <div class="mx-auto max-w-xl">
+                <p
+                    class="font-serif heading-condensed hero-title text-center text-lg sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                    “In a connected world, cybersecurity is a shared responsibility.”<br><br>
+                    <cite
+                        class="font-serif block text-center not-italic text-lg sm:text-2xl font-medium text-[#1b569e]">―
+                        Newton Lee, Computer Scientist and Author</cite>
+                </p>
+            </div>
+        </section>
+        <!-- Competitive Edge -->
+        <section class="w-full max-w-xl mx-auto"
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            <h3
+                class="inline-flex items-center gap-2.5 heading-condensed text-2xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-shield-shaded shrink-0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M8 14.933a1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56" />
+                </svg>
+                <span>Competitive Edge</span>
+            </h3>
+
+            <p
+                class="mt-4 font-serif heading-condensed hero-title text-left text-lg sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                High Accuracy Without Big Data.
+            </p>
+
+            <ol
+                class="mt-3 space-y-3 pl-6 list-decimal font-serif heading-condensed hero-title text-left text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                <li>Data-Efficient AI (90%–95% F1-Score): Delivering high reliability using minimal training data—making
+                    it lightweight, fast, and easy to adapt to specific or regional threats.</li>
+                <li>Decision Support: Employees and small IT teams often receive suspicious links and aren't sure if
+                    they
+                    are safe. Our tool acts as an intelligent verification assistant.</li>
+                <li>Active-Learning-Ready Design: Built from Day 1 with the exact input workflow needed to log human
+                    feedback once connected to a database.</li>
+            </ol>
+
+            <hr class="my-6">
+
+            <div class="mx-auto max-w-xl">
+                <p
+                    class="font-serif heading-condensed hero-title text-center text-lg sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                    “Focus on key controls, not piling on endless layers. Simplicity improves resilience.”<br><br>
+                    <cite
+                        class="font-serif block text-center not-italic text-lg sm:text-2xl font-medium text-[#1b569e]">―
+                        Dr. Chris Pierson, CEO, BlackCloak & Former Chief Privacy Officer, Royal Bank of Scotland</cite>
+                </p>
+            </div>
+        </section>
+
+        <!-- Bottom Section: Tablet + 4 Hooks Illustration & Copy -->
+        <section id="learn-more" class="w-full mx-auto lavender-card"
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            <div class="lavender-hero-layout">
+                <!-- Left Side: Pure CSS Graphic -->
+                <div class="illustration-wrapper">
+                    <!-- Decorative Accents -->
+                    <span class="accent-plus plus-1">+</span>
+                    <span class="accent-plus plus-2">+</span>
+                    <span class="accent-circle circle-1"></span>
+                    <span class="accent-circle circle-2"></span>
+
+                    <!-- Tablet -->
+                    <div class="phone">
+                        <div class="phone-camera"></div>
+                        <div class="phone-screen"></div>
+                    </div>
+
+                    <!-- Unlocked Padlock -->
+                    <div class="padlock">
+                        <div class="padlock-shackle"></div>
+                        <div class="keyhole"></div>
+                    </div>
+
+                    <!-- Hook 1: Credit Card -->
+                    <div class="fishing-rig rig-card">
+                        <div class="line"></div>
+                        <div class="hook-eye"></div>
+                        <div class="hook-j"></div>
+                        <div class="hook-tip"></div>
+                        <div class="credit-card">
+                            <div class="cc-stripe"></div>
+                            <div class="cc-chip"></div>
+                            <div class="cc-circles">
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="cc-lines">
+                                <div class="cc-line-row"><span></span><span></span></div>
+                                <div class="cc-line-row"><span></span><span></span><span></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hook 2: User Profile Card -->
+                    <div class="fishing-rig rig-profile">
+                        <div class="line"></div>
+                        <div class="hook-eye"></div>
+                        <div class="hook-j"></div>
+                        <div class="hook-tip"></div>
+                        <div class="profile-card">
+                            <div class="avatar">
+                                <div class="avatar-head"></div>
+                                <div class="avatar-body"></div>
+                            </div>
+                            <div class="yellow-bars">
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="text-lines">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hook 3: Email Envelope -->
+                    <div class="fishing-rig rig-mail">
+                        <div class="line"></div>
+                        <div class="hook-eye"></div>
+                        <div class="hook-j"></div>
+                        <div class="hook-tip"></div>
+                        <div class="envelope">
+                            <div class="envelope-flap-back"></div>
+                            <div class="envelope-paper"></div>
+                            <div class="envelope-front"></div>
+                        </div>
+                    </div>
+
+                    <!-- Hook 4: Password Field -->
+                    <div class="fishing-rig rig-pass">
+                        <div class="line"></div>
+                        <div class="hook-eye"></div>
+                        <div class="hook-j"></div>
+                        <div class="hook-tip"></div>
+                        <div class="password-box">
+                            <div class="pass-label"></div>
+                            <div class="pass-dots">*****</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Animated Copy & CTA -->
+                <div class="content-right">
+                    <h1 class="title-main">
+                        Is your Organization
+                        <span>secure?</span>
+                    </h1>
+                    <div class="divider"></div>
+                    <p class="description">
+                        Check out our AI tool to help you decide your next steps for your organization.
+                    </p>
+                    <div class="mx-auto max-w-xl text-justify">
+                        <p
+                            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                            “We need to do whatever we can to defend ourselves against hacking.”<br><br>
+                            <cite
+                                class="font-serif block text-center not-italic text-base sm:text-2xl font-medium text-[#1b569e]">—
+                                Soren Skou</cite>
+                    </div> <br>
+                    <div class="cta-wrapper">
+                        <a href="demo.html" class="btn-learn">Analyze</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="w-full bg-[#f0f4fd] text-[#1c4b82] py-12 px-5 sm:px-10 lg:px-14 border-t border-[#d8e2f3]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+            <!-- Brand & Tagline -->
+            <div class="text-center md:text-left">
+                <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Data
+                    Training</h3>
+                <p class="text-sm text-[#3b638c] mt-1">Train Less. Catch More! Smart AI for Smarter Defense.</p>
+            </div>
+
+            <!-- Quick Navigation Links -->
+            <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium text-[#3b638c]">
+                <a href="home.html" class="hover:text-[#2563eb] transition-colors">Home</a>
+                <a href="about.html" class="hover:text-[#2563eb] transition-colors">About Us</a>
+                <a href="solution.html" class="hover:text-[#2563eb] transition-colors">Solution</a>
+                <a href="features.html" class="hover:text-[#2563eb] transition-colors">Features</a>
+                <a href="demo.html" class="hover:text-[#2563eb] transition-colors">Demo</a>
+                <a href="contact.html" class="hover:text-[#2563eb] transition-colors">Contact Us</a>
+            </nav>
+        </div>
+        <!-- Copyright Bar -->
+        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-xs text-[#64748b]">
+            &copy; 2026 Taqwa Abdulla & Qunoot Abdulla - University Of Bahrain. All rights reserved.
+        </div>
+    </footer>
+</body>
+
+</html>
