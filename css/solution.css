@@ -36,18 +36,6 @@
     }
 
     /* Unified Global Navigation */
-    .navbar {
-      background-color: var(--navy);
-      height: 76px;
-      padding: 0 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
 
     .logo {
       display: flex;
@@ -70,29 +58,6 @@
 
     .logo strong {
       font-weight: 800;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 40px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: #ffffff;
-      text-decoration: none;
-      font-family: 'Oswald', sans-serif;
-      font-size: 1rem;
-      letter-spacing: 0.8px;
-      padding-bottom: 4px;
-      position: relative;
-      transition: opacity 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--cyan);
     }
 
     .btn-coral {
@@ -613,7 +578,178 @@
         height: 460px;
       }
     }
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--cyan);
+nav[aria-label="Primary Navigation"] {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+nav[aria-label="Primary Navigation"] a.active {
+  color: #275df5;
+  font-weight: 700;
+  border-bottom: 2px solid #275df5;
+  padding-bottom: 2px;
+}
+.section-top-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.section-top-toggle .section-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.section-top-toggle .banner-chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.section-top-toggle .banner-chevron.is-flipped {
+  transform: rotate(180deg);
+}
+
+.banner-body.is-collapsed {
+  display: none;
+}
+.calc-cycle-box {
+  transition: opacity 220ms ease;
+}
+
+.calc-cycle-box.is-fading {
+  opacity: 0;
+}
+/*SVM*/
+.svm-stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+}
+
+.svm-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+}
+/*xgboost*/
+.xgb-stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+}
+
+.xgb-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+}
+/*Proto N*/
+.proto-stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+}
+
+.proto-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+}
+/*Seq Cas*/
+.cascade-stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+}
+
+.cascade-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+}
+/*Parallel voting*/
+.voting-stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+}
+
+.voting-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+}
+/*confidence*/
+.routing-stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+}
+
+.routing-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
 }

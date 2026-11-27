@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact US</title>
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/png" href="../media/logo.jpg">
     <!--Style and Fonts-->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,9 +13,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="../css/contact.css">
     <!--Responsiveness and Animation-->
-    <script src="contact.js" defer></script>
+    <script src="../javascript/contact.js" defer></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         crossorigin="anonymous" />
 </head>
@@ -25,10 +25,10 @@
     <main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
         <!--nav-->
         <header
-            class="relative z-20 flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 pt-6 sm:pt-9">
+            class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5">
             <nav aria-label="Primary Navigation"
-                class="flex flex-wrap items-center gap-4 sm:gap-8 lg:gap-11 text-[13.5px] sm:text-[15px] font-medium text-[#1c4b82]">
-                <a href="home.html" class="hover:text-[#275df5] transition-colors">Home</a>
+                class="flex flex-wrap items-center gap-5 sm:gap-9 lg:gap-14 text-base sm:text-lg lg:text-xl font-medium text-[#1c4b82]">
+                <a href="home.html" class="hover:text-[#275df5] transition-colors" aria-current="page">Home</a>
                 <a href="about.html" class="hover:text-[#275df5] transition-colors">About us</a>
                 <a href="solution.html" class="hover:text-[#275df5] transition-colors">Solution</a>
                 <a href="features.html" class="hover:text-[#275df5] transition-colors">Features</a>
@@ -36,9 +36,10 @@
                 <a href="contact.html" class="active">Contact Us</a>
             </nav>
         </header>
-        <section class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+        <section
+            class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
             <div class="msg3d-card-grid">
-               <div class="msg3d-welcome-content">
+                <div class="msg3d-welcome-content">
                     <span class="msg3d-welcome-tag"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
                             fill="currentColor" class="bi bi-envelope-paper-heart" viewBox="0 0 16 16">
                             <path fill-rule="evenodd"
@@ -47,16 +48,20 @@
                     <h2 class="msg3d-welcome-heading">Let’s start a <span>meaningful connection</span></h2>
                     <p class="font-serif text-slate-600 leading-relaxed">
                         Drop an <span class="cta-wrapper inline-block align-middle ml-1">
-                            <a href="#contact" class="inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 transition">email</a>
+                            <a href="#contact"
+                                class="inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 transition">email</a>
                         </span> and we will reach out to you!
                         <br />
                         Feel free to reach us on
                         <span class="cta-wrapper inline-block align-middle mx-1">
-                            <a href="#linkedin" target="_blank" rel="noopener noreferrer" class="inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 transition">LinkedIn</a>
+                            <a href="#linkedin" target="_blank" rel="noopener noreferrer"
+                                class="inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 transition">LinkedIn</a>
                         </span>
                         for business, or communicate with us in other ways here:
                         <span class="cta-wrapper inline-block align-middle ml-1">
-                            <a href="about.html#team" class="inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 transition">Connect with Us</a>
+                            <a href="about.html#team"
+                                class="inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 transition">Connect
+                                with Us</a>
                         </span>
                     </p>
                 </div>
@@ -277,16 +282,18 @@
 
                 <button type="submit"
                     class="w-full py-2.5 px-5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition cursor-pointer">
-                    Compose Email
+                    Send Email
                 </button>
 
-                <p id="formNote" class="text-xs text-slate-500 text-center">
-                    Thank You for reaching to us! <span
-                        class="font-medium text-slate-700"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-emoji-laughing" viewBox="0 0 16 16">
-  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
-  <path d="M12.331 9.5a1 1 0 0 1 0 1A5 5 0 0 1 8 13a5 5 0 0 1-4.33-2.5A1 1 0 0 1 4.535 9h6.93a1 1 0 0 1 .866.5M7 6.5c0 .828-.448 0-1 0s-1 .828-1 0S5.448 5 6 5s1 .672 1 1.5m4 0c0 .828-.448 0-1 0s-1 .828-1 0S9.448 5 10 5s1 .672 1 1.5"/>
-</svg></span>.
-                </p>
+                <p id="formNote" class="text-xs text-slate-500 flex items-center justify-center gap-1.5">
+                    <span>Thank You for reaching to us!</span>
+                    <span class="inline-flex items-center font-medium text-slate-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-emoji-laughing shrink-0" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                            <path
+                                d="M12.331 9.5a1 1 0 0 1 0 1A5 5 0 0 1 8 13a5 5 0 0 1-4.33-2.5A1 1 0 0 1 4.535 9h6.93a1 1 0 0 1 .866.5M7 6.5c0 .828-.448 0-1 0s-1 .828-1 0S5.448 5 6 5s1 .672 1 1.5m4 0c0 .828-.448 0-1 0s-1 .828-1 0S9.448 5 10 5s1 .672 1 1.5" />
+                        </svg>
             </form>
         </section>
         <section id="linkedin" class="w-full max-w-xl mx-auto "
@@ -299,17 +306,17 @@
                         d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
                 </svg>
                 <span>LinkedIn</span>
-            </h3><br>
+            </h3><br><br>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Member Card -->
                 <article
-                    class="group bg-white rounded-2xl border border-[#5b2c6f]/80 p-6 shadow-sm hover:shadow-md hover:border-[#5b2c6f] transition-all duration-300">
+                    class="group bg-white hover-gradient-border rounded-3xl border-[3px] border-indigo-600/80 p-6 shadow-sm hover:shadow-md transition-all duration-300">
                     <!-- Circular Pic + Full Name & Major -->
                     <div class="flex items-center gap-5">
                         <div class="relative shrink-0">
-                            <img src="taqwa.jpg" alt="Taqwa Abdulla"
-                                class="w-20 h-20 rounded-full object-cover ring-4 ring-[#5b2c6f]/15 group-hover:ring-[#5b2c6f] transition-all duration-300">
+                            <img src="../media/taqwa.jpg" alt="Taqwa Abdulla"
+                                class="w-20 h-20 rounded-full object-cover ring-4 ring-indigo-50 group-hover:ring-indigo-500 transition-all duration-300" />
                         </div>
 
                         <div class="min-w-0">
@@ -327,12 +334,13 @@
                     </div>
                 </article>
                 <article
-                    class="group bg-white rounded-2xl border border-[#5b2c6f]/80 p-6 shadow-sm hover:shadow-md hover:border-[#5b2c6f] transition-all duration-300">
+                    class="group bg-white hover-gradient-border rounded-3xl border-[3px] border-indigo-600/80 p-6 shadow-sm hover:shadow-md transition-all duration-300">
+                    <!-- Circular Pic + Full Name & Major -->
                     <!-- Circular Pic + Full Name & Major -->
                     <div class="flex items-center gap-5">
                         <div class="relative shrink-0">
-                            <img src="qunoot.jpg" alt="Taqwa Abdulla"
-                                class="w-20 h-20 rounded-full object-cover ring-4 ring-[#5b2c6f]/15 group-hover:ring-[#5b2c6f] transition-all duration-300">
+                            <img src="../media/qunoot.jpg" alt="Qunoot Abdulla"
+                                class="w-20 h-20 rounded-full object-cover ring-4 ring-indigo-50 group-hover:ring-indigo-500 transition-all duration-300" />
                         </div>
 
                         <div class="min-w-0">

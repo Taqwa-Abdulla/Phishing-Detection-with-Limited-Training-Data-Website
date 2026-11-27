@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Solution</title>
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/jpeg" href="../media/logo.jpg">
     <!--Style and Fonts-->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,9 +13,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="solution.css">
+    <link rel="stylesheet" href="../css/solution.css">
     <!--Responsiveness and Animation-->
-    <script src="home.js" defer></script>
+    <script src="../javascript/solution.js" defer></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         crossorigin="anonymous" />
 </head>
@@ -23,12 +23,12 @@
 <main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
     <!--nav-->
     <header
-        class="relative z-20 flex w-full flex-wrap items-center justify-start gap-y-3 px-5 sm:px-10 lg:px-14 pt-6 sm:pt-9">
+        class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5">
         <nav aria-label="Primary Navigation"
-            class="mr-auto flex flex-wrap items-center gap-4 sm:gap-8 lg:gap-11 text-[13.5px] sm:text-[15px] font-medium text-[#1c4b82]">
-            <a href="home.html" class="hover:text-[#275df5] transition-colors">Home</a>
+            class="flex flex-wrap items-center gap-5 sm:gap-9 lg:gap-14 text-base sm:text-lg lg:text-xl font-medium text-[#1c4b82]">
+            <a href="home.html" class="hover:text-[#275df5] transition-colors" aria-current="page">Home</a>
             <a href="about.html" class="hover:text-[#275df5] transition-colors">About us</a>
-            <a href="#" class="active">Solution</a>
+            <a href="solution.html" class="active">Solution</a>
             <a href="features.html" class="hover:text-[#275df5] transition-colors">Features</a>
             <a href="demo.html" class="hover:text-[#275df5] transition-colors">Demo</a>
             <a href="contact.html" class="hover:text-[#275df5] transition-colors">Contact Us</a>
@@ -61,24 +61,40 @@
                     </h1>
 
                     <h2 class="inline-flex items-baseline gap-2.5">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                            class="bi bi-stars shrink-0 self-center w-[0.85em] h-[0.85em]" viewBox="0 0 16 16">
+
+                        <span>Methodology</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            fill="currentColor" class="bi bi-stars shrink-0 self-center w-[0.85em] h-[0.85em]"
+                            viewBox="0 0 16 16">
                             <path
                                 d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z" />
                         </svg>
-                        <span>Methodology</span>
                     </h2>
+                    <div>
+                        <p class="font-serif max-w-3xl mx-auto !pb-0 !mb-2">
+                            Experimenting six models and three cases of class
+                            distribution (Balanced, Moderate, Severe), divided
+                            into a total of twelve subcases (four per case) that
+                            range in sample size to evaluate the sample efficiency
+                            of the models under varying data scarcity regimes, yielding
+                            a total of seventy-two experimental configurations to
+                            allow mapping performance scaling curves as training
+                            data is progressively restricted.
+                        </p>
+                    </div>
 
-                    <p class="font-serif text-justify">
-                        Experimenting six models and three cases of class
-                        distribution (Balanced, Moderate, Severe), divided
-                        into a total of twelve subcases (four per case) that
-                        range in sample size to evaluate the sample efficiency
-                        of the models under varying data scarcity regimes, yielding
-                        a total of seventy-two experimental configurations to
-                        allow mapping performance scaling curves as training
-                        data is progressively restricted.
-                    </p>
+                    <div class="text-center pb-12 sm:pb-16">
+                        <code id="calcCycleBox"
+                            class="calc-cycle-box inline-block font-mono text-xs sm:text-sm leading-snug text-[#1c4b82] bg-slate-50 px-3.5 py-2.5 rounded-lg border border-slate-200">
+        <span class="calc-step">
+            3 cases × 4 subcases = 12 subcases<br>
+            12 subcases × 6 models = 72 configurations
+        </span>
+        <span class="calc-result" style="display: none;">
+            72 experimental configurations (3 × 4 × 6)
+        </span>
+        </code>
+                    </div>
+
                 </section>
 
                 <section class="illustration-stage-1" aria-label="Tablet phishing illustration">
@@ -179,43 +195,389 @@
         </section>
     </section>
     <!--Models-->
-    <section class="w-full max-w-xl mx-auto "
+    <section id="standalone" class="w-full max-w-xl mx-auto"
         style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
-        <h3
-            class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
-            Standalone Models
-        </h3>
-        <p
-            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
-            a) Support Vector Machine (SVM) classified as kernel-based or margin models.
-        </p> <br>
-        <p
-            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
-            b) XGBoost gradient-boosted ensemble classified as ensemble & boosting models </p> <br>
-        <p
-            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
-            c) Prototypical Network (few-shot learning) classified as deep learning models, specifically distance &
-            instance-based learning in the embedding space.
-        </p> <br>
+        <button type="button" id="aloneToggleBtn" aria-expanded="true" aria-controls="aloneBody"
+            class="banner-toggle section-top-toggle heading-condensed text-xl sm:text-3xl font-medium leading-tight text-[#1c4b82] tracking-tight cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-layers-half"
+                viewBox="0 0 16 16">
+                <path
+                    d="M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882zM8 9.433 1.562 6 8 2.567 14.438 6z" />
+            </svg>
+            <span class="section-title-group flex items-center gap-2.5">
+                <span>Standalone Models</span>
+            </span>
+            <svg id="aloneChevron"
+                class="banner-chevron w-6 h-6 shrink-0 ml-auto transition-transform duration-200 text-[#1c4b82]"
+                viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                    d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z"
+                    clip-rule="evenodd" />
+            </svg>
+        </button>
+
+        <div id="aloneBody" class="banner-body mt-4">
+            <p
+                class="font-serif heading-condensed hero-title text-justify text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                a) Support Vector Machine (SVM) classified as kernel-based or margin models.
+            </p>
+
+            <div class="svm-stage">
+                <canvas id="svmCanvas" class="svm-canvas"
+                    aria-label="Support Vector Machine margin and hyperplane animation"></canvas>
+            </div>
+            <hr class="my-5 border-slate-100" />
+            <p
+                class="font-serif heading-condensed hero-title text-justify text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                b) XGBoost gradient-boosted ensemble classified as ensemble & boosting models
+            </p>
+            <div class="xgb-stage">
+                <canvas id="xgbCanvas" class="xgb-canvas"
+                    aria-label="XGBoost sequential decision tree staircase animation"></canvas>
+            </div>
+            <hr class="my-5 border-slate-100" />
+            <p
+                class="font-serif heading-condensed hero-title text-justify text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                c) Prototypical Network (few-shot learning) classified as deep learning models, specifically distance &
+                instance-based learning in the embedding space.
+            </p>
+            <hr class="my-5 border-slate-100" />
+            <div class="proto-stage">
+                <canvas id="protoCanvas" class="proto-canvas"
+                    aria-label="Prototypical Network few-shot learning prototype and query matching animation"></canvas>
+            </div>
+        </div>
     </section>
     <section class="w-full max-w-xl mx-auto "
         style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
-        <h3
-            class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
-            Hybrid, stacked & novel ensemble models from combining the three standalone methods in three different ways:
-        </h3>
-        <p
-            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
-            d) Sequential (cascade generalization).
-        </p> <br>
-        <p
-            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
-            e) Parallel (soft voting).</p> <br>
-        <p
-            class="font-serif heading-condensed hero-title text-justify text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
-            f) Confidence-routed (confidence thresholds).
-            Models
-        </p> <br>
+        <button type="button" id="hybridToggleBtn" aria-expanded="true" aria-controls="hybridBody"
+            class="banner-toggle section-top-toggle heading-condensed text-xl sm:text-3xl font-medium leading-tight text-[#1c4b82] tracking-tight cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-stack"
+                viewBox="0 0 16 16">
+                <path
+                    d="m14.12 10.163 1.715.858c.22.11.22.424 0 .534L8.267 15.34a.6.6 0 0 1-.534 0L.165 11.555a.299.299 0 0 1 0-.534l1.716-.858 5.317 2.659c.505.252 1.1.252 1.604 0l5.317-2.66zM7.733.063a.6.6 0 0 1 .534 0l7.568 3.784a.3.3 0 0 1 0 .535L8.267 8.165a.6.6 0 0 1-.534 0L.165 4.382a.299.299 0 0 1 0-.535z" />
+                <path
+                    d="m14.12 6.576 1.715.858c.22.11.22.424 0 .534l-7.568 3.784a.6.6 0 0 1-.534 0L.165 7.968a.299.299 0 0 1 0-.534l1.716-.858 5.317 2.659c.505.252 1.1.252 1.604 0z" />
+            </svg>
+            <span class="section-title-group flex items-center gap-2.5">
+                <span>Hybrid, stacked & novel ensemble models from combining the three standalone methods in three
+                    different ways</span>
+            </span>
+            <svg id="hybridChevron"
+                class="banner-chevron w-6 h-6 shrink-0 ml-auto transition-transform duration-200 text-[#1c4b82]"
+                viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                    d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z"
+                    clip-rule="evenodd" />
+            </svg>
+        </button>
+        <div id="hybridBody" class="banner-body mt-4">
+            <p
+                class="font-serif heading-condensed hero-title text-justify text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                d) Sequential (cascade generalization).
+            </p>
+            <hr class="my-5 border-slate-100" />
+            <div class="cascade-stage">
+                <canvas id="cascadeCanvas" class="cascade-canvas"
+                    aria-label="Sequential cascade animation from SVM to XGBoost to Few-Shot prototypical matching"></canvas>
+            </div>
+            <p
+                class="font-serif heading-condensed hero-title text-justify text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                e) Parallel (soft voting).</p>
+            <hr class="my-5 border-slate-100" />
+            <div class="voting-stage">
+                <canvas id="votingCanvas" class="voting-canvas"
+                    aria-label="Parallel voting ensemble animation combining SVM, XGBoost, and Few-Shot predictions"></canvas>
+            </div>
+            <p
+                class="font-serif heading-condensed hero-title text-justify text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
+                f) Confidence-routed (confidence thresholds).
+            </p>
+            <hr class="my-5 border-slate-100" />
+            <div class="routing-stage">
+                <canvas id="routingCanvas" class="routing-canvas"
+                    aria-label="Confidence-routed classification with early exit animation"></canvas>
+            </div>
+        </div>
+        <br>
+    </section>
+    <!-- 6. limitations & Future Work -->
+    <section
+        class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+        <button type="button" id="prosConsToggleBtn" aria-expanded="true" aria-controls="prosConsBody"
+            class="banner-toggle section-top-toggle heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight cursor-pointer">
+            <span class="section-title-group flex items-center gap-2.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-patch-minus shrink-0" viewBox="0 0 16 16" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5" />
+                    <path
+                        d="m10.273 2.513-.921-.944.715-.698.622.637.89-.011a2.89 2.89 0 0 1 2.924 2.924l-.01.89.636.622a2.89 2.89 0 0 1 0 4.134l-.637.622.011.89a2.89 2.89 0 0 1-2.924 2.924l-.89-.01-.622.636a2.89 2.89 0 0 1-4.134 0l-.622-.637-.89.011a2.89 2.89 0 0 1-2.924-2.924l.01-.89-.636-.622a2.89 2.89 0 0 1 0-4.134l.637-.622-.011-.89a2.89 2.89 0 0 1 2.924-2.924l.89.01.622-.636a2.89 2.89 0 0 1 4.134 0l-.715.698a1.89 1.89 0 0 0-2.704 0l-.92.944-1.32-.016a1.89 1.89 0 0 0-1.911 1.912l.016 1.318-.944.921a1.89 1.89 0 0 0 0 2.704l.944.92-.016 1.32a1.89 1.89 0 0 0 1.912 1.911l1.318-.016.921.944a1.89 1.89 0 0 0 2.704 0l.92-.944 1.32.016a1.89 1.89 0 0 0 1.911-1.912l-.016-1.318.944-.921a1.89 1.89 0 0 0 0-2.704l-.944-.92.016-1.32a1.89 1.89 0 0 0-1.912-1.911z" />
+                </svg>
+                <span>Research limitations & Future Work</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-stars shrink-0" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                        d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z" />
+                </svg>
+            </span>
+            <svg id="prosConsChevron"
+                class="banner-chevron w-6 h-6 shrink-0 ml-auto transition-transform duration-200 text-[#1c4b82]"
+                viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                    d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z"
+                    clip-rule="evenodd" />
+            </svg>
+        </button>
+
+        <div id="prosConsBody" class="banner-body mt-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Limitations Column -->
+                <div class="rounded-2xl border border-red-700/20 bg-red-50/50 p-6">
+                    <h3 class="flex items-center gap-2.5 text-lg sm:text-2xl font-semibold text-[#1c4b82] mb-4">
+                        <span class="section-title-group flex items-center gap-2.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                class="bi bi-patch-minus w-7 h-7 shrink-0" viewBox="0 0 16 16" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5" />
+                                <path
+                                    d="m10.273 2.513-.921-.944.715-.698.622.637.89-.011a2.89 2.89 0 0 1 2.924 2.924l-.01.89.636.622a2.89 2.89 0 0 1 0 4.134l-.637.622.011.89a2.89 2.89 0 0 1-2.924 2.924l-.89-.01-.622.636a2.89 2.89 0 0 1-4.134 0l-.622-.637-.89.011a2.89 2.89 0 0 1-2.924-2.924l.01-.89-.636-.622a2.89 2.89 0 0 1 0-4.134l.637-.622-.011-.89a2.89 2.89 0 0 1 2.924-2.924l.89.01.622-.636a2.89 2.89 0 0 1 4.134 0l-.715.698a1.89 1.89 0 0 0-2.704 0l-.92.944-1.32-.016a1.89 1.89 0 0 0-1.911 1.912l.016 1.318-.944.921a1.89 1.89 0 0 0 0 2.704l.944.92-.016 1.32a1.89 1.89 0 0 0 1.912 1.911l1.318-.016.921.944a1.89 1.89 0 0 0 2.704 0l.92-.944 1.32.016a1.89 1.89 0 0 0 1.911-1.912l-.016-1.318.944-.921a1.89 1.89 0 0 0 0-2.704l-.944-.92.016-1.32a1.89 1.89 0 0 0-1.912-1.911z" />
+                            </svg>
+                            <span>Limitations</span>
+                        </span>
+                    </h3>
+
+                    <ul class="space-y-4">
+                        <li
+                            class="flex items-start gap-3 text-justify font-serif text-base sm:text-lg leading-relaxed text-[#1c4b82]">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                class="bi bi-signpost-split w-7 h-7 shrink-0 mt-0.5" viewBox="0 0 16 16"
+                                aria-hidden="true">
+                                <path
+                                    d="M7 7V1.414a1 1 0 0 1 2 0V2h5a1 1 0 0 1 .8.4l.975 1.3a.5.5 0 0 1 0 .6L14.8 5.6a1 1 0 0 1-.8.4H9v1H4.5a1 1 0 0 0-.8.4l-.975 1.3a.5.5 0 0 0 0 .6L3.7 10.6a1 1 0 0 0 .8.4H7v5h2v-5h2.5a1 1 0 0 0 .8-.4l.975-1.3a.5.5 0 0 0 0-.6L11.3 7.6a1 1 0 0 0-.8-.4zm1.5-3.8V5H14l.75-1L14 3H8.5zM7.5 8.2v1.6H4.5l-.75-1 .75-1h3z" />
+                            </svg>
+                            <span>Does not offer per-decision explanations, which limits operational
+                                adoption where flagged URLs must be justified to end users or security auditors.</span>
+                        </li>
+                        <li
+                            class="flex items-start gap-3 text-justify font-serif text-base sm:text-lg leading-relaxed text-[#1c4b82]">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                class="bi bi-patch-question w-7 h-7 shrink-0 mt-0.5" viewBox="0 0 16 16"
+                                aria-hidden="true">
+                                <path
+                                    d="M8.05 9.6c.336 0 .504-.24.554-.627.04-.534.198-.815.847-1.26.673-.475 1.049-1.09 1.049-1.986 0-1.325-.92-2.227-2.262-2.227-1.02 0-1.792.492-2.1 1.29A1.7 1.7 0 0 0 6 5.48c0 .393.203.64.545.64.272 0 .455-.147.564-.51.158-.592.525-.915 1.074-.915.61 0 1.03.446 1.03 1.084 0 .563-.208.885-.822 1.325-.619.433-.926.914-.926 1.64v.111c0 .428.208.745.585.745" />
+                                <path
+                                    d="m10.273 2.513-.921-.944.715-.698.622.637.89-.011a2.89 2.89 0 0 1 2.924 2.924l-.01.89.636.622a2.89 2.89 0 0 1 0 4.134l-.637.622.011.89a2.89 2.89 0 0 1-2.924 2.924l-.89-.01-.622.636a2.89 2.89 0 0 1-4.134 0l-.622-.637-.89.011a2.89 2.89 0 0 1-2.924-2.924l.01-.89-.636-.622a2.89 2.89 0 0 1 0-4.134l.637-.622-.011-.89a2.89 2.89 0 0 1 2.924-2.924l.89.01.622-.636a2.89 2.89 0 0 1 4.134 0l-.715.698a1.89 1.89 0 0 0-2.704 0l-.92.944-1.32-.016a1.89 1.89 0 0 0-1.911 1.912l.016 1.318-.944.921a1.89 1.89 0 0 0 0 2.704l.944.92-.016 1.32a1.89 1.89 0 0 0 1.912 1.911l1.318-.016.921.944a1.89 1.89 0 0 0 2.704 0l.92-.944 1.32.016a1.89 1.89 0 0 0 1.911-1.912l-.016-1.318.944-.921a1.89 1.89 0 0 0 0-2.704l-.944-.92.016-1.32a1.89 1.89 0 0 0-1.912-1.911z" />
+                                <path d="M7.001 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0" />
+                            </svg>
+                            <span>Does not evaluate temporal concept drift, leaving open whether model performance
+                                remains
+                                stable as attacker tactics and underlying feature distributions shift over time.</span>
+                        </li>
+                        <li
+                            class="flex items-start gap-3 text-justify font-serif text-base sm:text-lg leading-relaxed text-[#1c4b82]">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                class="bi bi-database-exclamation w-7 h-7 shrink-0 mt-0.5" viewBox="0 0 16 16"
+                                aria-hidden="true">
+                                <path
+                                    d="M12.096 6.223A5 5 0 0 0 13 5.698V7c0 .289-.213.654-.753 1.007a4.5 4.5 0 0 1 1.753.25V4c0-1.007-.875-1.755-1.904-2.223C11.022 1.289 9.573 1 8 1s-3.022.289-4.096.777C2.875 2.245 2 2.993 2 4v9c0 1.007.875 1.755 1.904 2.223C4.978 15.71 6.427 16 8 16c.536 0 1.058-.034 1.555-.097a4.5 4.5 0 0 1-.813-.927Q8.378 15 8 15c-1.464 0-2.766-.27-3.682-.687C3.356 13.875 3 13.373 3 13v-1.302c.271.202.58.378.904.525C4.978 12.71 6.427 13 8 13h.027a4.6 4.6 0 0 1 0-1H8c-1.464 0-2.766-.27-3.682-.687C3.356 10.875 3 10.373 3 10V8.698c.271.202.58.378.904.525C4.978 9.71 6.427 10 8 10q.393 0 .774-.024a4.5 4.5 0 0 1 1.102-1.132C9.298 8.944 8.666 9 8 9c-1.464 0-2.766-.27-3.682-.687C3.356 7.875 3 7.373 3 7V5.698c.271.202.58.378.904.525C4.978 6.711 6.427 7 8 7s3.022-.289 4.096-.777M3 4c0-.374.356-.875 1.318-1.313C5.234 2.271 6.536 2 8 2s2.766.27 3.682.687C12.644 3.125 13 3.627 13 4c0 .374-.356.875-1.318 1.313C10.766 5.729 9.464 6 8 6s-2.766-.27-3.682-.687C3.356 4.875 3 4.373 3 4" />
+                                <path
+                                    d="M16 12.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0m-3.5-2a.5.5 0 0 0-.5.5v1.5a.5.5 0 0 0 1 0V11a.5.5 0 0 0-.5-.5m0 4a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1" />
+                            </svg>
+                            <span>Reliance on
+                                a single static benchmark inherits the feature and coverage constraints.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Future Work Column -->
+                <div class="rounded-2xl border border-amber-700/20 bg-amber-50/50 p-6">
+                    <h3 class="flex items-center gap-2.5 text-lg sm:text-2xl font-semibold text-[#1c4b82] mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-stars w-7 h-7 shrink-0"
+                            viewBox="0 0 16 16" aria-hidden="true">
+                            <path
+                                d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z" />
+                        </svg>
+                        <span>Future Work</span>
+                    </h3>
+
+                    <ul class="space-y-4">
+                        <li
+                            class="flex items-start gap-3 text-justify font-serif text-base sm:text-lg leading-relaxed text-[#1c4b82]">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                class="bi bi-stack w-7 h-7 shrink-0 mt-0.5" viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                    d="m14.12 10.163 1.715.858c.22.11.22.424 0 .534L8.267 15.34a.6.6 0 0 1-.534 0L.165 11.555a.299.299 0 0 1 0-.534l1.716-.858 5.317 2.659c.505.252 1.1.252 1.604 0l5.317-2.66zM7.733.063a.6.6 0 0 1 .534 0l7.568 3.784a.3.3 0 0 1 0 .535L8.267 8.165a.6.6 0 0 1-.534 0L.165 4.382a.299.299 0 0 1 0-.535z" />
+                                <path
+                                    d="m14.12 6.576 1.715.858c.22.11.22.424 0 .534l-7.568 3.784a.6.6 0 0 1-.534 0L.165 7.968a.299.299 0 0 1 0-.534l1.716-.858 5.317 2.659c.505.252 1.1.252 1.604 0z" />
+                            </svg>
+                            <span>Integrating a per-decision
+                                explanation layer would enable the strongest architectures to be deployed in
+                                environments
+                                where flagged URLs require auditability or user justification</span>
+                        </li>
+                        <li
+                            class="flex items-start gap-3 text-justify font-serif text-base sm:text-lg leading-relaxed text-[#1c4b82]">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                class="bi bi-bar-chart-steps w-7 h-7 shrink-0 mt-0.5" viewBox="0 0 16 16"
+                                aria-hidden="true">
+                                <path
+                                    d="M.5 0a.5.5 0 0 1 .5.5v15a.5.5 0 0 1-1 0V.5A.5.5 0 0 1 .5 0M2 1.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-4a.5.5 0 0 1-.5-.5zm2 4a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5zm2 4a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1-.5-.5zm2 4a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z" />
+                            </svg>
+                            <span>Temporal evaluation on
+                                sequentially ordered URL streams would test whether detection performance remain stable
+                                under concept drift.</span>
+                        </li>
+                        <li
+                            class="flex items-start gap-3 text-justify font-serif text-base sm:text-lg leading-relaxed text-[#1c4b82]">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                class="bi bi-database-check w-7 h-7 shrink-0 mt-0.5" viewBox="0 0 16 16"
+                                aria-hidden="true">
+                                <path
+                                    d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514" />
+                                <path
+                                    d="M12.096 6.223A5 5 0 0 0 13 5.698V7c0 .289-.213.654-.753 1.007a4.5 4.5 0 0 1 1.753.25V4c0-1.007-.875-1.755-1.904-2.223C11.022 1.289 9.573 1 8 1s-3.022.289-4.096.777C2.875 2.245 2 2.993 2 4v9c0 1.007.875 1.755 1.904 2.223C4.978 15.71 6.427 16 8 16c.536 0 1.058-.034 1.555-.097a4.5 4.5 0 0 1-.813-.927Q8.378 15 8 15c-1.464 0-2.766-.27-3.682-.687C3.356 13.875 3 13.373 3 13v-1.302c.271.202.58.378.904.525C4.978 12.71 6.427 13 8 13h.027a4.6 4.6 0 0 1 0-1H8c-1.464 0-2.766-.27-3.682-.687C3.356 10.875 3 10.373 3 10V8.698c.271.202.58.378.904.525C4.978 9.71 6.427 10 8 10q.393 0 .774-.024a4.5 4.5 0 0 1 1.102-1.132C9.298 8.944 8.666 9 8 9c-1.464 0-2.766-.27-3.682-.687C3.356 7.875 3 7.373 3 7V5.698c.271.202.58.378.904.525C4.978 6.711 6.427 7 8 7s3.022-.289 4.096-.777M3 4c0-.374.356-.875 1.318-1.313C5.234 2.271 6.536 2 8 2s2.766.27 3.682.687C12.644 3.125 13 3.627 13 4c0 .374-.356.875-1.318 1.313C10.766 5.729 9.464 6 8 6s-2.766-.27-3.682-.687C3.356 4.875 3 4.373 3 4" />
+                            </svg>
+                            <span>Cross-dataset validation across independent phishing benchmarks
+                                would verify whether the performance observed here transfer beyond a single feature set.
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Q & A -->
+    <section
+        class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
+        <button type="button" id="qaSectionToggleBtn" aria-expanded="true" aria-controls="qaSectionBody"
+            class="banner-toggle section-top-toggle heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight cursor-pointer">
+            <span class="section-title-group flex items-center gap-2.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-question-square shrink-0" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                        d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
+                    <path
+                        d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286m1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94" />
+                </svg>
+                <span>Q &amp; A</span>
+            </span>
+            <svg id="qaSectionChevron"
+                class="banner-chevron w-6 h-6 shrink-0 ml-auto transition-transform duration-200 text-[#1c4b82]"
+                viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                    d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z"
+                    clip-rule="evenodd" />
+            </svg>
+        </button>
+
+        <div id="qaSectionBody" class="banner-body">
+            <br><br>
+            <div id="qaChatBubbles" class="space-y-5">
+                <!-- Q1 -->
+                <div class="qa-chat-item">
+                    <div class="flex justify-end">
+                        <button type="button" aria-expanded="false"
+                            class="qa-bubble-btn max-w-[92%] sm:max-w-[75%] text-left px-5 py-3.5 rounded-2xl rounded-br-sm bg-[#4ea8de]/15 hover:bg-[#4ea8de]/25 border border-[#38bdf8]/40 text-[#1c4b82] shadow-sm transition cursor-pointer flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                class="bi bi-chat-dots-fill text-[#0284c7] shrink-0" viewBox="0 0 16 16"
+                                aria-hidden="true">
+                                <path
+                                    d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105-.72.144-1.36-.355-1.266-1.045A9.3 9.3 0 0 0 1.483 12.1 6.74 6.74 0 0 1 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
+                            </svg>
+                            <span class="font-medium text-sm sm:text-base">Q1: Problem &amp; Motivation: What bottleneck
+                                in
+                                your research motivated moving beyond
+                                a single baseline model toward sequential cascades, parallel voting, or
+                                confidence-routed early exit?</span>
+                        </button>
+                    </div>
+                    <div class="qa-reply hidden mt-2.5 flex justify-start">
+                        <div
+                            class="max-w-[92%] sm:max-w-[78%] px-5 py-4 rounded-2xl rounded-bl-sm bg-[#4ea8de]/10 border border-[#38bdf8]/40 text-[#1c4b82] text-justify font-serif text-base sm:text-lg leading-relaxed">
+                            <strong>A1:</strong> Add Answer here.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="qa-chat-item">
+                    <div class="flex justify-end">
+                        <button type="button" aria-expanded="false"
+                            class="qa-bubble-btn max-w-[92%] sm:max-w-[75%] text-left px-5 py-3.5 rounded-2xl rounded-br-sm bg-[#4ea8de]/15 hover:bg-[#4ea8de]/25 border border-[#38bdf8]/40 text-[#1c4b82] shadow-sm transition cursor-pointer flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                class="bi bi-chat-dots-fill text-[#0284c7] shrink-0" viewBox="0 0 16 16"
+                                aria-hidden="true">
+                                <path
+                                    d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105-.72.144-1.36-.355-1.266-1.045A9.3 9.3 0 0 0 1.483 12.1 6.74 6.74 0 0 1 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
+                            </svg>
+                            <span class="font-medium text-sm sm:text-base">Q2: Routing &amp; Gating Logic: How is
+                                confidence
+                                defined
+                                or thresholded in practice (e.g., distance from margin, class probability gap, entropy),
+                                and
+                                what happens when models disagree in parallel voting?</span>
+                        </button>
+                    </div>
+                    <div class="qa-reply hidden mt-2.5 flex justify-start">
+                        <div
+                            class="max-w-[92%] sm:max-w-[78%] px-5 py-4 rounded-2xl rounded-bl-sm bg-[#4ea8de]/10 border border-[#38bdf8]/40 text-[#1c4b82] text-justify font-serif text-base sm:text-lg leading-relaxed">
+                            <strong>A2:</strong> Answer goes here...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="qa-chat-item">
+                    <div class="flex justify-end">
+                        <button type="button" aria-expanded="false"
+                            class="qa-bubble-btn max-w-[92%] sm:max-w-[75%] text-left px-5 py-3.5 rounded-2xl rounded-br-sm bg-[#4ea8de]/15 hover:bg-[#4ea8de]/25 border border-[#38bdf8]/40 text-[#1c4b82] shadow-sm transition cursor-pointer flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                class="bi bi-chat-dots-fill text-[#0284c7] shrink-0" viewBox="0 0 16 16"
+                                aria-hidden="true">
+                                <path
+                                    d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105-.72.144-1.36-.355-1.266-1.045A9.3 9.3 0 0 0 1.483 12.1 6.74 6.74 0 0 1 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
+                            </svg>
+                            <span class="font-medium text-sm sm:text-base">Q3: Order &amp; Specialization Choice: Why
+                                did
+                                you choose the SVM → XGBoost → Few-Shot ordering in the cascade rather than another
+                                sequence
+                                or standalone ensemble?</span>
+                        </button>
+                    </div>
+                    <div class="qa-reply hidden mt-2.5 flex justify-start">
+                        <div
+                            class="max-w-[92%] sm:max-w-[78%] px-5 py-4 rounded-2xl rounded-bl-sm bg-[#4ea8de]/10 border border-[#38bdf8]/40 text-[#1c4b82] text-justify font-serif text-base sm:text-lg leading-relaxed">
+                            <strong>A3:</strong> Answer goes here...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="qa-chat-item">
+                    <div class="flex justify-end">
+                        <button type="button" aria-expanded="false"
+                            class="qa-bubble-btn max-w-[92%] sm:max-w-[75%] text-left px-5 py-3.5 rounded-2xl rounded-br-sm bg-[#4ea8de]/15 hover:bg-[#4ea8de]/25 border border-[#38bdf8]/40 text-[#1c4b82] shadow-sm transition cursor-pointer flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                class="bi bi-chat-dots-fill text-[#0284c7] shrink-0" viewBox="0 0 16 16"
+                                aria-hidden="true">
+                                <path
+                                    d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105-.72.144-1.36-.355-1.266-1.045A9.3 9.3 0 0 0 1.483 12.1 6.74 6.74 0 0 1 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
+                            </svg>
+                            <span class="font-medium text-sm sm:text-base">Q4: Trade-offs &amp; Metrics: What are you
+                                optimizing
+                                across these modes—accuracy/F1, latency, compute cost, or sample efficiency under
+                                few-shot regimes—and where does each fail?</span>
+                        </button>
+                    </div>
+                    <div class="qa-reply hidden mt-2.5 flex justify-start">
+                        <div
+                            class="max-w-[92%] sm:max-w-[78%] px-5 py-4 rounded-2xl rounded-bl-sm bg-[#4ea8de]/10 border border-[#38bdf8]/40 text-[#1c4b82] text-justify font-serif text-base sm:text-lg leading-relaxed">
+                            <strong>A4:</strong> Answer goes here...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
     <section
         class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
@@ -224,10 +586,10 @@
                 <section class="hero-text-2">
                     <h1 class="hero-title-2">
                         <span class="mobile">Check Out Our</span>
-                        <span class="phishing">Beta Web-Based Tool </span>
+                        <span class="phishing">Web-Based Tool </span>
                     </h1>
                     <p class="hero-desc-2">
-                        Based On Our Research Results For Free!
+                        Based On One Of Our Research models For Free!
                     </p>
                     <a href="demo.html" class="btn-coral">Detect</a>
                 </section>
@@ -381,7 +743,7 @@
 
         <!-- Brand & Tagline -->
         <div class="text-center md:text-left">
-            <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Data Training
+            <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Training Data
             </h3>
             <p class="text-sm text-[#3b638c] mt-1">Train Less. Catch More! Smart AI for Smarter Defense.</p>
         </div>

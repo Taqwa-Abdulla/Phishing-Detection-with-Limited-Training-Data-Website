@@ -1,8 +1,8 @@
-# Phishing-URL-Detection-with-Limited-Data-Portfolio
-A portfolio showcasing an empirical senior project research titled "Phishing Detection With Limited Training Data" -  University of Bahrain (UOB).
+# Phishing-URL-Detection-with-Limited-Data-Website
+A website showcasing an empirical senior project research titled "Phishing Detection With Limited Training Data" -  University of Bahrain (UOB).
 
 ## Table of Contents
-- [Overview](#Phishing-URL-Detection-with-Limited-Data-Portfolio)
+- [Overview](#Phishing-URL-Detection-with-Limited-Data-Website)
 - [Copyright & Usage Restrictions](#copyright--usage-restrictions)
 - [System Architecture & Important Notes](#system-architecture--important-notes)
 - [Live Demo & Contributors](#live-demo--contributors)
@@ -21,7 +21,7 @@ This repository is public for viewing purposes only. Unauthorized downloading, c
 
 ## Important Notes
 
-*Note: This Portfolio is part of the senior project delirables, and it is promoting our work. Thus the code and information are for viewing only and not shared for contributions or any other use.*
+*Note: This website is part of the senior project delirables, and it is promoting our work. Thus the code and information are for viewing only and not shared for contributions or any other use.*
 
 ---
 
@@ -66,11 +66,16 @@ Phishing-URL-Detection-with-Limited-Data-Portfolio/
 │   └── home.js
 ├── media/
 │   ├──  demo1.mp4
+│   ├──  demo2.mp4
+│   ├──  demo_3_.mp4
+│   ├──  full_demo.mp4
 │   ├── taqwa.jpg
+│   ├──  logo.jpg
 │   ├──  legitmate.png
+│   ├──  legitmate_2.png
 │   ├──  uncertain.png 
 │   ├──  uncertain_2.png 
-│   ├──  legitmate.png
+│   ├──  phishing.png
 │   └──  qunoot.jpg 
 └── README.md
 ```

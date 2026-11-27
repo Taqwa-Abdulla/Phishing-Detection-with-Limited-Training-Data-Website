@@ -1270,7 +1270,7 @@ main.page-container {
   to { opacity: 1; transform: translateX(0); }
 }
 @keyframes expandWidth {
-  to { width: 56px; }
+  to { width: 150px; }
 }
 @keyframes fadeUp {
   to { opacity: 1; transform: translateY(0); }
@@ -1343,4 +1343,46 @@ main.page-container {
   .lavender-hero-layout .title-main {
     font-size: 42px;
   }
+}
+nav[aria-label="Primary Navigation"] {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+nav[aria-label="Primary Navigation"] a.active {
+  color: #275df5;
+  font-weight: 700;
+  border-bottom: 2px solid #275df5;
+  padding-bottom: 2px;
+}
+.section-top-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.section-top-toggle .section-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.section-top-toggle .banner-chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.section-top-toggle .banner-chevron.is-flipped {
+  transform: rotate(180deg);
+}
+
+.banner-body.is-collapsed {
+  display: none;
 }

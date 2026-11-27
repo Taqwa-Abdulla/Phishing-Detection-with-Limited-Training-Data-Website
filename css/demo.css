@@ -30,12 +30,43 @@
 }
 
 .banner-body {
-  margin-top: 0.5rem;
+  margin-top: 10px;
+  padding-left: 32px;
 }
 
 .banner-body.is-collapsed {
   display: none;
 }
+
+#mySectionToggleBtn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 1rem 0 0 !important;
+  margin: 0 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+}
+
+#mySectionToggleBtn .section-title-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: auto !important;
+  flex: 0 1 auto !important;
+}
+
+#mySectionChevron {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  color: #1c4b82;
+  transition: transform 0.2s ease;
+}
+
 .demo-carousel-slide {
   display: none;
   width: 100%;
@@ -69,4 +100,86 @@
 .carousel-dot.is-active {
   background: #1b569e;
   transform: scale(1.2);
+}
+nav[aria-label="Primary Navigation"] {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+nav[aria-label="Primary Navigation"] a.active {
+  color: #275df5;
+  font-weight: 700;
+  border-bottom: 2px solid #275df5;
+  padding-bottom: 2px;
+}
+.section-top-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.section-top-toggle .section-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.section-top-toggle .banner-chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.section-top-toggle .banner-chevron.is-flipped {
+  transform: rotate(180deg);
+}
+
+.banner-body.is-collapsed {
+  display: none;
+}
+
+.section-top-toggle {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 1rem 0 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    cursor: pointer !important;
+}
+
+.section-top-toggle .section-title-group {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: auto !important;
+    flex: 0 1 auto !important;
+}
+
+.banner-chevron {
+    flex: 0 0 auto;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+}
+
+.banner-chevron.is-flipped {
+    transform: rotate(180deg);
+}
+
+.banner-body {
+    margin-top: 10px;
+}
+
+.banner-body.is-collapsed {
+    display: none;
 }

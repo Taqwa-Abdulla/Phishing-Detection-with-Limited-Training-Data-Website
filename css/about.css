@@ -48,26 +48,6 @@
       color: var(--accent-blue);
     }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 36px;
-    }
-
-    nav a {
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: var(--navy);
-      transition: color 0.2s;
-    }
-
-    nav a.active,
-    nav a:hover {
-      color: var(--accent-blue);
-    }
-
  /* =========================================
        SECTION 1: LAPTOP & CIRCUIT STYLES
        ========================================= */
@@ -699,7 +679,7 @@
     }
 
     .divider {
-      width: 46px;
+      width: 200px;
       height: 4px;
       background-color: var(--teal);
       border-radius: 2px;
@@ -1410,7 +1390,77 @@
         bottom: 24px;
       }
     }
-    .nav-links a:hover,
-.nav-links a.active {
-  color: var(--cyan);
+    nav[aria-label="Primary Navigation"] {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+nav[aria-label="Primary Navigation"] a.active {
+  color: #275df5;
+  font-weight: 700;
+  border-bottom: 2px solid #275df5;
+  padding-bottom: 2px;
+}
+.hover-gradient-border {
+  position: relative;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.hover-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  padding: 3px;
+  background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.hover-gradient-border:hover {
+  border-color: transparent;
+}
+
+.hover-gradient-border:hover::before {
+  opacity: 1;
+}
+.section-top-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.section-top-toggle .section-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem; /* matches gap-2.5 */
+}
+
+.section-top-toggle .banner-chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.section-top-toggle .banner-chevron.is-flipped {
+  transform: rotate(180deg);
+}
+
+.banner-body.is-collapsed {
+  display: none;
 }

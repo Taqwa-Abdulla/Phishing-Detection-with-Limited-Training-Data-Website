@@ -46,7 +46,9 @@
   --v2-money-green-dark: #059669;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   user-select: none;
   -webkit-user-select: none;
@@ -1083,15 +1085,17 @@ body {
   letter-spacing: 0.5px;
   line-height: 1.15;
   margin-bottom: 22px;
+  text-align:center;
 }
 
 .v2-divider {
-  width: 65px;
+  width: 400px;
   height: 4px;
   background-color: var(--v2-accent-blue);
   margin-left: auto;
   margin-bottom: 22px;
   border-radius: 2px;
+  text-align:center;
 }
 
 .v2-description {
@@ -1101,10 +1105,13 @@ body {
   color: var(--color-slate-gray);
   line-height: 1.65;
   margin-bottom: 30px;
+  text-align:center;
 }
 
 .v2-cta-button {
-  display: inline-block;
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
   background-color: var(--v2-accent-blue);
   color: var(--color-bg);
   font-size: 13px;
@@ -1163,4 +1170,72 @@ body {
     transform: scale(0.85);
     transform-origin: center;
   }
+}
+
+#problemSectionToggleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+}
+
+#problemSectionChevron {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.banner-body.is-collapsed {
+  display: none;
+}
+
+.banner-chevron.is-flipped {
+  transform: rotate(180deg);
+}
+#consequencesSectionToggleBtn,
+#solutionSectionToggleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+}
+
+#consequencesSectionChevron,
+#solutionSectionChevron {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+#keyFeaturesSectionToggleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+}
+
+#keyFeaturesSectionChevron {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+nav[aria-label="Primary Navigation"] {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+nav[aria-label="Primary Navigation"] a.active {
+  color: #275df5;
+  font-weight: 700;
+  border-bottom: 2px solid #275df5;
+  padding-bottom: 2px;
 }
