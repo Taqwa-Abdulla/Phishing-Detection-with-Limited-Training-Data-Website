@@ -6,26 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Solution</title>
     <link rel="icon" type="image/jpeg" href="../media/logo.jpg">
-    <!--Style and Fonts-->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
-        rel="stylesheet" />
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="../css/solution.css">
-    <!--Responsiveness and Animation-->
     <script src="../javascript/solution.js" defer></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         crossorigin="anonymous" />
 </head>
-<!-- Main container and sections -->
 <main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
-    <!--nav-->
-    <header
-        class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5">
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5">
         <nav aria-label="Primary Navigation"
-            class="flex flex-wrap items-center gap-5 sm:gap-9 lg:gap-14 text-base sm:text-lg lg:text-xl font-medium text-[#1c4b82]">
+            class="w-full flex flex-wrap items-center gap-5 sm:gap-9 lg:gap-14 text-base sm:text-lg lg:text-xl font-medium text-[#1c4b82]">
+            <h1
+                class="mr-auto heading-condensed hero-title text-xl leading-[2.04] text-[#1c4b82] tracking-tight pointer-events-auto text-left">
+                Phishing Detection With Limited Training Data
+            </h1>
             <a href="home.html" class="hover:text-[#275df5] transition-colors" aria-current="page">Home</a>
             <a href="about.html" class="hover:text-[#275df5] transition-colors">About us</a>
             <a href="solution.html" class="active">Solution</a>
@@ -34,23 +33,20 @@
             <a href="contact.html" class="hover:text-[#275df5] transition-colors">Contact Us</a>
         </nav>
     </header>
-
     <section
         class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
         <section class="hero-section-1">
-            <!-- Top Right Cyan Abstract Shape -->
             <svg class="bg-shape-top" viewBox="0 0 800 500" preserveAspectRatio="none">
                 <path
                     d="M 30 0 C 45 140, 120 165, 220 145 C 340 120, 410 175, 445 265 C 485 365, 620 420, 800 410 L 800 0 Z"
                     fill="#18b8f5" />
             </svg>
-            <!-- Bottom Left Cyan Abstract Shape -->
             <svg class="bg-shape-bottom" viewBox="0 0 350 350" preserveAspectRatio="none">
                 <path d="M 0 50 C 90 60, 110 150, 155 225 C 195 290, 260 325, 310 350 L 0 350 Z" fill="#18b8f5" />
             </svg>
             <div class="container">
                 <section class="hero-text text-justify">
-                    <h1 class="inline-flex items-baseline gap-2.5">
+                    <h1 class="inline-flex items-baseline gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                             class="bi bi-search-heart shrink-0 self-center w-[0.85em] h-[0.85em]" viewBox="0 0 16 16">
                             <path d="M6.5 4.482c1.664-1.673 5.825 1.254 0 5.018-5.825-3.764-1.664-6.69 0-5.018" />
@@ -59,9 +55,7 @@
                         </svg>
                         <span>Research</span>
                     </h1>
-
                     <h2 class="inline-flex items-baseline gap-2.5">
-
                         <span>Methodology</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                             fill="currentColor" class="bi bi-stars shrink-0 self-center w-[0.85em] h-[0.85em]"
                             viewBox="0 0 16 16">
@@ -70,7 +64,7 @@
                         </svg>
                     </h2>
                     <div>
-                        <p class="font-serif max-w-3xl mx-auto !pb-0 !mb-2">
+                        <p class="font-serif max-w-3xl mx-auto !pb-0 !mb-2 mt-3">
                             Experimenting six models and three cases of class
                             distribution (Balanced, Moderate, Severe), divided
                             into a total of twelve subcases (four per case) that
@@ -81,55 +75,49 @@
                             data is progressively restricted.
                         </p>
                     </div>
-
-                    <div class="text-center pb-12 sm:pb-16">
-                        <code id="calcCycleBox"
-                            class="calc-cycle-box inline-block font-mono text-xs sm:text-sm leading-snug text-[#1c4b82] bg-slate-50 px-3.5 py-2.5 rounded-lg border border-slate-200">
-        <span class="calc-step">
-            3 cases × 4 subcases = 12 subcases<br>
-            12 subcases × 6 models = 72 configurations
-        </span>
-        <span class="calc-result" style="display: none;">
-            72 experimental configurations (3 × 4 × 6)
-        </span>
-        </code>
-                    </div>
-
                 </section>
-
                 <section class="illustration-stage-1" aria-label="Tablet phishing illustration">
                     <div class="floor-shadow"></div>
-
                     <svg class="leaf leaf-left" viewBox="0 0 120 200">
                         <path d="M60 195 C10 150, 5 70, 60 5 C115 70, 110 150, 60 195 Z" fill="#cbd5e1" />
                         <path d="M60 195 L60 20 M60 140 L30 115 M60 110 L90 85 M60 80 L32 55 M60 55 L85 35"
                             stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none" />
                     </svg>
-
                     <svg class="leaf leaf-right" viewBox="0 0 120 200">
                         <path d="M60 195 C10 150, 5 70, 60 5 C115 70, 110 150, 60 195 Z" fill="#cbd5e1" />
                         <path d="M60 195 L60 20 M60 140 L30 115 M60 110 L90 85 M60 80 L32 55 M60 55 L85 35"
                             stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none" />
                     </svg>
-
                     <div class="tablet">
                         <div class="tablet-top">
                             <div class="tablet-sensor"></div>
                             <div class="tablet-camera"></div>
                         </div>
-                        <div class="tablet-screen">
-                            <div class="screen-lines">
+                        <div
+                            class="tablet-screen flex flex-col justify-between items-center p-2 text-center overflow-hidden">
+                            <div class="screen-lines w-full">
                                 <div class="screen-line"></div>
                                 <div class="screen-line medium"></div>
                                 <div class="screen-line short"></div>
                             </div>
-                            <button class="tablet-start-btn" type="button">START</button>
+
+                            <div id="calcCycleBox"
+                                class="calc-cycle-box w-full my-1 font-mono text-[9px] leading-tight text-[#1c4b82] bg-indigo-50/90 px-2 py-1.5 rounded border border-indigo-200 whitespace-normal break-words">
+                                <span class="calc-step">
+                                    3 cases × 4 subcases = 12 subcases<br>
+                                    12 subcases × 6 models = 72 configs
+                                </span>
+                                <span class="calc-result" style="display: none;">
+                                    72 configs (3 × 4 × 6)
+                                </span>
+                            </div>
+
+                            <button class="tablet-start-btn shrink-0" type="button">START</button>
                         </div>
                         <div class="tablet-bottom">
                             <div class="home-btn"></div>
                         </div>
                     </div>
-
                     <div class="phishing-rig-1">
                         <div class="credit-card-1">
                             <div class="card-top-1">
@@ -154,7 +142,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <svg class="hook-svg-1" viewBox="0 0 150 360" fill="none">
                             <line x1="128" y1="0" x2="128" y2="145" stroke="#ffffff" stroke-width="3" />
                             <circle cx="128" cy="155" r="10" stroke="#0e1742" stroke-width="6" fill="#18b8f5" />
@@ -162,7 +149,6 @@
                                 stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </div>
-
                     <div class="envelope-wrapper">
                         <svg viewBox="0 0 150 150" fill="none">
                             <path d="M15 55 L75 15 L135 55 L135 130 L15 130 Z" fill="#1d4ed8" />
@@ -175,7 +161,6 @@
                             <path d="M15 130 L75 88 L135 130 Z" fill="#2563eb" />
                         </svg>
                     </div>
-
                     <div class="shield-wrapper">
                         <svg viewBox="0 0 180 200" fill="none">
                             <path d="M90 10 L165 38 V95 C165 145 132 178 90 192 C48 178 15 145 15 95 V38 L90 10 Z"
@@ -194,9 +179,8 @@
             </div>
         </section>
     </section>
-    <!--Models-->
     <section id="standalone" class="w-full max-w-xl mx-auto"
-        style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+        style="position: relative; overflow: hidden; max-width: 75rem; margin: 0.5rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
         <button type="button" id="aloneToggleBtn" aria-expanded="true" aria-controls="aloneBody"
             class="banner-toggle section-top-toggle heading-condensed text-xl sm:text-3xl font-medium leading-tight text-[#1c4b82] tracking-tight cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-layers-half"
@@ -215,13 +199,11 @@
                     clip-rule="evenodd" />
             </svg>
         </button>
-
         <div id="aloneBody" class="banner-body mt-4">
             <p
                 class="font-serif heading-condensed hero-title text-justify text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
                 a) Support Vector Machine (SVM) classified as kernel-based or margin models.
             </p>
-
             <div class="svm-stage">
                 <canvas id="svmCanvas" class="svm-canvas"
                     aria-label="Support Vector Machine margin and hyperplane animation"></canvas>
@@ -248,8 +230,8 @@
             </div>
         </div>
     </section>
-    <section class="w-full max-w-xl mx-auto "
-        style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+    <section class="w-full max-w-xl mx-auto"
+        style="position: relative; overflow: hidden; max-width: 75rem; margin: 0.5rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
         <button type="button" id="hybridToggleBtn" aria-expanded="true" aria-controls="hybridBody"
             class="banner-toggle section-top-toggle heading-condensed text-xl sm:text-3xl font-medium leading-tight text-[#1c4b82] tracking-tight cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-stack"
@@ -260,7 +242,7 @@
                     d="m14.12 6.576 1.715.858c.22.11.22.424 0 .534l-7.568 3.784a.6.6 0 0 1-.534 0L.165 7.968a.299.299 0 0 1 0-.534l1.716-.858 5.317 2.659c.505.252 1.1.252 1.604 0z" />
             </svg>
             <span class="section-title-group flex items-center gap-2.5">
-                <span>Hybrid, stacked & novel ensemble models from combining the three standalone methods in three
+                <span>Hybrid, stacked & novel ensemble models combining the three standalone methods in three
                     different ways</span>
             </span>
             <svg id="hybridChevron"
@@ -278,30 +260,29 @@
             </p>
             <hr class="my-5 border-slate-100" />
             <div class="cascade-stage">
-                <canvas id="cascadeCanvas" class="cascade-canvas"
+                <canvas id="sequentialCanvas" class="cascade-canvas"
                     aria-label="Sequential cascade animation from SVM to XGBoost to Few-Shot prototypical matching"></canvas>
             </div>
             <p
                 class="font-serif heading-condensed hero-title text-justify text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
                 e) Parallel (soft voting).</p>
             <hr class="my-5 border-slate-100" />
-            <div class="voting-stage">
-                <canvas id="votingCanvas" class="voting-canvas"
-                    aria-label="Parallel voting ensemble animation combining SVM, XGBoost, and Few-Shot predictions"></canvas>
+            <div class="cascade-stage">
+                <canvas id="parallelCanvas" class="cascade-canvas"
+                    aria-label="Parallel voting animation from SVM, XGBoost, and Few-Shot models into a voting hub"></canvas>
             </div>
             <p
                 class="font-serif heading-condensed hero-title text-justify text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
                 f) Confidence-routed (confidence thresholds).
             </p>
             <hr class="my-5 border-slate-100" />
-            <div class="routing-stage">
-                <canvas id="routingCanvas" class="routing-canvas"
-                    aria-label="Confidence-routed classification with early exit animation"></canvas>
+            <div class="cascade-stage">
+                <canvas id="routedCanvas" class="cascade-canvas"
+                    aria-label="Confidence-routed cascade animation showing early exit paths from SVM and XGBoost or full traversal to Few-Shot"></canvas>
             </div>
         </div>
         <br>
     </section>
-    <!-- 6. limitations & Future Work -->
     <section
         class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
         <button type="button" id="prosConsToggleBtn" aria-expanded="true" aria-controls="prosConsBody"
@@ -328,10 +309,8 @@
                     clip-rule="evenodd" />
             </svg>
         </button>
-
         <div id="prosConsBody" class="banner-body mt-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Limitations Column -->
                 <div class="rounded-2xl border border-red-700/20 bg-red-50/50 p-6">
                     <h3 class="flex items-center gap-2.5 text-lg sm:text-2xl font-semibold text-[#1c4b82] mb-4">
                         <span class="section-title-group flex items-center gap-2.5">
@@ -388,8 +367,6 @@
                         </li>
                     </ul>
                 </div>
-
-                <!-- Future Work Column -->
                 <div class="rounded-2xl border border-amber-700/20 bg-amber-50/50 p-6">
                     <h3 class="flex items-center gap-2.5 text-lg sm:text-2xl font-semibold text-[#1c4b82] mb-4">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-stars w-7 h-7 shrink-0"
@@ -399,7 +376,6 @@
                         </svg>
                         <span>Future Work</span>
                     </h3>
-
                     <ul class="space-y-4">
                         <li
                             class="flex items-start gap-3 text-justify font-serif text-base sm:text-lg leading-relaxed text-[#1c4b82]">
@@ -446,7 +422,6 @@
             </div>
         </div>
     </section>
-    <!--Q & A -->
     <section
         class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
         <button type="button" id="qaSectionToggleBtn" aria-expanded="true" aria-controls="qaSectionBody"
@@ -459,7 +434,7 @@
                     <path
                         d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286m1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94" />
                 </svg>
-                <span>Q &amp; A</span>
+                <span>Questions &amp; Answers</span>
             </span>
             <svg id="qaSectionChevron"
                 class="banner-chevron w-6 h-6 shrink-0 ml-auto transition-transform duration-200 text-[#1c4b82]"
@@ -469,11 +444,9 @@
                     clip-rule="evenodd" />
             </svg>
         </button>
-
         <div id="qaSectionBody" class="banner-body">
             <br><br>
             <div id="qaChatBubbles" class="space-y-5">
-                <!-- Q1 -->
                 <div class="qa-chat-item">
                     <div class="flex justify-end">
                         <button type="button" aria-expanded="false"
@@ -484,22 +457,30 @@
                                 <path
                                     d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105-.72.144-1.36-.355-1.266-1.045A9.3 9.3 0 0 0 1.483 12.1 6.74 6.74 0 0 1 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
                             </svg>
-                            <span class="font-medium text-sm sm:text-base">Q1: Problem &amp; Motivation: What bottleneck
-                                in
-                                your research motivated moving beyond
-                                a single baseline model toward sequential cascades, parallel voting, or
-                                confidence-routed early exit?</span>
+                            <span class="font-medium text-sm sm:text-base">Q1 - Model Selection & Motivation: What
+                                motivated the
+                                selection of these standalone models and multi-model strategies (sequential cascades,
+                                parallel
+                                voting, and confidence-routed ensembles) for data-constrained phishing detection?</span>
                         </button>
                     </div>
                     <div class="qa-reply hidden mt-2.5 flex justify-start">
                         <div
                             class="max-w-[92%] sm:max-w-[78%] px-5 py-4 rounded-2xl rounded-bl-sm bg-[#4ea8de]/10 border border-[#38bdf8]/40 text-[#1c4b82] text-justify font-serif text-base sm:text-lg leading-relaxed">
-                            <strong>A1:</strong> Add Answer here.
+                            <strong>A1:</strong> Recent phishing detection literature demonstrates strong baseline
+                            effectiveness for standalone models—with most reported accuracies exceeding 97%—while
+                            hybrid and ensemble architectures reach 97% to 97.25%. Motivated by these benchmarks,
+                            we selected the most consistently effective standalone models alongside three distinct
+                            combination strategies (sequential cascades, parallel voting, and confidence-routed
+                            ensembles)
+                            to evaluate how individual architectures compare against structured multi-model coordination
+                            under data-constrained and class-imbalanced environments. Furthermore, current literature
+                            reveals that machine learning applications in phishing detection remain constrained by
+                            interrelated technical and data-driven limitations—most prominently, data scarcity
+                            and dataset imbalance, which severely restrict the effectiveness of standalone models.
                         </div>
                     </div>
                 </div>
-
-                <!-- Q2 -->
                 <div class="qa-chat-item">
                     <div class="flex justify-end">
                         <button type="button" aria-expanded="false"
@@ -510,23 +491,27 @@
                                 <path
                                     d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105-.72.144-1.36-.355-1.266-1.045A9.3 9.3 0 0 0 1.483 12.1 6.74 6.74 0 0 1 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
                             </svg>
-                            <span class="font-medium text-sm sm:text-base">Q2: Routing &amp; Gating Logic: How is
-                                confidence
-                                defined
-                                or thresholded in practice (e.g., distance from margin, class probability gap, entropy),
-                                and
-                                what happens when models disagree in parallel voting?</span>
+                            <span class="font-medium text-sm sm:text-base">Q2 - Proposed Methodology & Experimental
+                                Design:
+                                How did you design your experimental framework to test model performance and sample
+                                efficiency under data scarcity and class imbalance?
+                            </span>
                         </button>
                     </div>
                     <div class="qa-reply hidden mt-2.5 flex justify-start">
                         <div
                             class="max-w-[92%] sm:max-w-[78%] px-5 py-4 rounded-2xl rounded-bl-sm bg-[#4ea8de]/10 border border-[#38bdf8]/40 text-[#1c4b82] text-justify font-serif text-base sm:text-lg leading-relaxed">
-                            <strong>A2:</strong> Answer goes here...
+                            <strong>A2:</strong> This study evaluates phishing detection under small-data constraints
+                            across standalone
+                            classifiers and ensemble architectures. Standard phishing detection methods assume hundreds
+                            of thousands of labelled samples, whereas operational environments are restricted to 1,000
+                            10,000 samples by cost, privacy, and organizational limits. Twelve experimental conditions
+                            test
+                            this regime by combining four sample sizes with three phishing
+                            prevalence ratios. With 6 models, the study yeilds 72 configurations.
                         </div>
                     </div>
                 </div>
-
-                <!-- Q3 -->
                 <div class="qa-chat-item">
                     <div class="flex justify-end">
                         <button type="button" aria-expanded="false"
@@ -537,22 +522,24 @@
                                 <path
                                     d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105-.72.144-1.36-.355-1.266-1.045A9.3 9.3 0 0 0 1.483 12.1 6.74 6.74 0 0 1 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
                             </svg>
-                            <span class="font-medium text-sm sm:text-base">Q3: Order &amp; Specialization Choice: Why
-                                did
-                                you choose the SVM → XGBoost → Few-Shot ordering in the cascade rather than another
-                                sequence
-                                or standalone ensemble?</span>
+                            <span class="font-medium text-sm sm:text-base">Q3 - System Implementation & Architecture:
+                                How
+                                are the models and combination workflows implemented in practice, and where can I
+                                explore
+                                the architectural design?</span>
                         </button>
                     </div>
                     <div class="qa-reply hidden mt-2.5 flex justify-start">
                         <div
                             class="max-w-[92%] sm:max-w-[78%] px-5 py-4 rounded-2xl rounded-bl-sm bg-[#4ea8de]/10 border border-[#38bdf8]/40 text-[#1c4b82] text-justify font-serif text-base sm:text-lg leading-relaxed">
-                            <strong>A3:</strong> Answer goes here...
+                            <strong>A3:</strong> For a high-level architectural overview of how the standalone models
+                            and
+                            combination workflows operate, you can explore our visual pipeline in the Model
+                            sections, or try out our interactive detection tool—built on one of our core models to see
+                            it in action.
                         </div>
                     </div>
                 </div>
-
-                <!-- Q4 -->
                 <div class="qa-chat-item">
                     <div class="flex justify-end">
                         <button type="button" aria-expanded="false"
@@ -563,16 +550,19 @@
                                 <path
                                     d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105-.72.144-1.36-.355-1.266-1.045A9.3 9.3 0 0 0 1.483 12.1 6.74 6.74 0 0 1 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
                             </svg>
-                            <span class="font-medium text-sm sm:text-base">Q4: Trade-offs &amp; Metrics: What are you
-                                optimizing
-                                across these modes—accuracy/F1, latency, compute cost, or sample efficiency under
-                                few-shot regimes—and where does each fail?</span>
+                            <span class="font-medium text-sm sm:text-base">Q4 - Conclusion & Key Takeaways: What is the
+                                main takeaway of your study when selecting a phishing detection model for real-world
+                                deployment?</span>
                         </button>
                     </div>
                     <div class="qa-reply hidden mt-2.5 flex justify-start">
                         <div
                             class="max-w-[92%] sm:max-w-[78%] px-5 py-4 rounded-2xl rounded-bl-sm bg-[#4ea8de]/10 border border-[#38bdf8]/40 text-[#1c4b82] text-justify font-serif text-base sm:text-lg leading-relaxed">
-                            <strong>A4:</strong> Answer goes here...
+                            <strong>A4:</strong> Ultimately, the optimal model depends on specific operating conditions,
+                            resource budgets, and organizational needs rather than a single metric like high accuracy.
+                            Across varying levels of data scarcity and class imbalance, selecting the right architecture
+                            comes down to the specific trade-offs and weaknesses an organization is willing to accept
+                            based on what it can realistically deploy and afford.
                         </div>
                     </div>
                 </div>
@@ -584,7 +574,7 @@
         <section class="hero-section-2" id="section2">
             <div class="container-2">
                 <section class="hero-text-2">
-                    <h1 class="hero-title-2">
+                    <h1 class="hero-title-2 text-3xl md:text-5xl">
                         <span class="mobile">Check Out Our</span>
                         <span class="phishing">Web-Based Tool </span>
                     </h1>
@@ -593,21 +583,17 @@
                     </p>
                     <a href="demo.html" class="btn-coral">Detect</a>
                 </section>
-
                 <section class="scene-2" aria-label="Mobile phishing hanging illustration">
                     <span class="deco plus p1"></span>
                     <span class="deco plus p2"></span>
                     <span class="deco plus p3"></span>
                     <span class="deco plus p4"></span>
                     <span class="deco plus p5"></span>
-
                     <span class="deco circle c1"></span>
                     <span class="deco circle c2"></span>
                     <span class="deco circle c3"></span>
                     <span class="deco circle c4"></span>
                     <span class="deco circle c5"></span>
-
-                    <!-- 1. Snagged Credit Card -->
                     <div class="card-group-2">
                         <div class="hook-rig card-hook-back">
                             <svg class="hook-svg" viewBox="0 0 80 110">
@@ -638,8 +624,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!--Snagged Smartphone -->
                     <div class="phone-group-2">
                         <div class="hook-rig phone-hook-back">
                             <svg class="hook-svg" viewBox="0 0 80 110">
@@ -674,7 +658,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="screen-body">
                                     <div class="avatar-ring">
                                         <div class="avatar-inner">
@@ -682,7 +665,6 @@
                                             <div class="avatar-shoulders"></div>
                                         </div>
                                     </div>
-
                                     <div class="password-dots">
                                         <span></span>
                                         <span></span>
@@ -691,11 +673,9 @@
                                         <span></span>
                                         <span></span>
                                     </div>
-
                                     <div class="checkout-btn">CHECKOUT</div>
                                 </div>
                             </div>
-
                             <div class="phone-nav">
                                 <span class="nav-tri"></span>
                                 <span class="nav-cir"></span>
@@ -703,8 +683,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!--Snagged Padlock -->
                     <div class="lock-group-2">
                         <div class="hook-rig lock-hook-back">
                             <svg class="hook-svg" viewBox="0 0 80 110">
@@ -737,29 +715,23 @@
         </section>
     </section>
 </main>
-<!-- Footer -->
 <footer class="w-full bg-[#f0f4fd] text-[#1c4b82] py-12 px-5 sm:px-10 lg:px-14 border-t border-[#d8e2f3]">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-
-        <!-- Brand & Tagline -->
         <div class="text-center md:text-left">
             <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Training Data
             </h3>
             <p class="text-sm text-[#3b638c] mt-1">Train Less. Catch More! Smart AI for Smarter Defense.</p>
         </div>
-
-        <!-- Quick Navigation Links -->
         <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium text-[#3b638c]">
             <a href="home.html" class="hover:text-[#2563eb] transition-colors">Home</a>
             <a href="about.html" class="hover:text-[#2563eb] transition-colors">About Us</a>
-            <a href="#" class="hover:text-[#2563eb] transition-colors">Solution</a>
+            <a href="solution.html" class="hover:text-[#2563eb] transition-colors">Solution</a>
             <a href="features.html" class="hover:text-[#2563eb] transition-colors">Features</a>
             <a href="demo.html" class="hover:text-[#2563eb] transition-colors">Demo</a>
             <a href="contact.html" class="hover:text-[#2563eb] transition-colors">Contact Us</a>
         </nav>
     </div>
-    <!-- Copyright Bar -->
-    <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-xs text-[#64748b]">
+    <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-sm text-[#64748b]">
         &copy; 2026 Taqwa Abdulla & Qunoot Abdulla - University Of Bahrain. All rights reserved.
     </div>
 </footer>

@@ -26,7 +26,7 @@ This repository is public for viewing purposes only. Unauthorized downloading, c
 ---
 
 ## Live Demo & Contributors
-- **Live Web-based AI tool Demo:** [Phishing Detection With Limited Training Data v1.0.0]()
+- **Live Web-based AI tool Demo:** [Phishing Detection With Limited Training Data Tool v1.0.0]()
 - **Meet The Team:** [View the About Page]()
 
 ---

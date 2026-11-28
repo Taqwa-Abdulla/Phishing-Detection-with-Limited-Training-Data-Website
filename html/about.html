@@ -6,26 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About Us</title>
     <link rel="icon" type="image/jpeg" href="../media/logo.jpg">
-    <!--Style and Fonts-->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
-        rel="stylesheet" />
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="../css/about.css">
-    <!--Responsiveness and Animation-->
     <script src="../javascript/about.js" defer></script>
 </head>
 
 <body class="bg-white text-slate-800 antialiased overflow-x-hidden">
-    <!-- Main container and sections -->
     <main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
-        <!--nav-->
-        <header
-            class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5">
+        <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5">
             <nav aria-label="Primary Navigation"
-                class="flex flex-wrap items-center gap-5 sm:gap-9 lg:gap-14 text-base sm:text-lg lg:text-xl font-medium text-[#1c4b82]">
+                class="w-full flex flex-wrap items-center gap-5 sm:gap-9 lg:gap-14 text-base sm:text-lg lg:text-xl font-medium text-[#1c4b82]">
+                <h1
+                    class="mr-auto heading-condensed hero-title text-xl leading-[2.04] text-[#1c4b82] tracking-tight pointer-events-auto text-left">
+                    Phishing Detection With Limited Training Data
+                </h1>
                 <a href="home.html" class="hover:text-[#275df5] transition-colors" aria-current="page">Home</a>
                 <a href="about.html" class="active">About us</a>
                 <a href="solution.html" class="hover:text-[#275df5] transition-colors">Solution</a>
@@ -35,9 +34,7 @@
             </nav>
         </header>
         <section id="team" class="w-full max-w-xl mx-auto "
-            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
-            <!--members-->
-
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 0.5rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
             <button type="button" id="membersToggleBtn" aria-expanded="true" aria-controls="membersBody"
                 class="banner-toggle section-top-toggle heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight cursor-pointer">
                 <span class="section-title-group flex items-center gap-2.5">
@@ -59,16 +56,13 @@
             <br>
             <div id="membersBody" class="banner-body">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Member Card -->
                     <article
                         class="group bg-white hover-gradient-border rounded-3xl border-[3px] border-indigo-600/80 p-6 shadow-sm hover:shadow-md transition-all duration-300">
-                        <!-- Circular Pic + Full Name & Major -->
                         <div class="flex items-center gap-5">
                             <div class="relative shrink-0">
                                 <img src="../media/taqwa.jpg" alt="Taqwa Abdulla"
                                     class="w-20 h-20 rounded-full object-cover ring-4 ring-indigo-50 group-hover:ring-indigo-500 transition-all duration-300" />
                             </div>
-
                             <div class="min-w-0">
                                 <h3 class="text-xl font-bold text-slate-900 truncate">
                                     Taqwa Sayed Mahdi Khalil Ali Abdulla
@@ -78,10 +72,7 @@
                                 </p>
                             </div>
                         </div>
-                        <!-- Divider -->
                         <hr class="my-5 border-slate-100" />
-
-                        <!-- Bottom Part: About This Person -->
                         <div>
                             <h4 class="text-xs font-semibold uppercase tracking-wider text-indigo-700 mb-2">
                                 About
@@ -108,8 +99,6 @@
                                             d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
                                     </svg>
                                 </a>
-
-                                <!-- LinkedIn -->
                                 <a href="https://www.linkedin.com/in/taqwa-abdulla-8318a8396" target="_blank"
                                     rel="noopener noreferrer" aria-label="LinkedIn"
                                     class="hover:text-[#275df5] transition-colors">
@@ -119,7 +108,6 @@
                                             d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
                                     </svg>
                                 </a>
-                                <!-- Email -->
                                 <a href="mailto:taqwaabdulla77@gmail.com" target="_blank" rel="noopener noreferrer"
                                     aria-label="Email" class="hover:text-[#275df5] transition-colors">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
@@ -128,8 +116,6 @@
                                             d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z" />
                                     </svg>
                                 </a>
-
-                                <!-- Portfolio -->
                                 <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Portfolio Website"
                                     class="hover:text-[#275df5] transition-colors">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
@@ -145,7 +131,6 @@
                             </p>
                         </div>
                     </article>
-                    <!--Second card-->
                     <article
                         class="group bg-white hover-gradient-border rounded-3xl border-[3px] border-indigo-600/80 p-6 shadow-sm hover:shadow-md transition-all duration-300">
                         <!-- Circular Pic + Full Name & Major -->
@@ -154,7 +139,6 @@
                                 <img src="../media/qunoot.jpg" alt="Qunoot Abdulla"
                                     class="w-20 h-20 rounded-full object-cover ring-4 ring-indigo-50 group-hover:ring-indigo-500 transition-all duration-300" />
                             </div>
-
                             <div class="min-w-0">
                                 <h3 class="text-xl font-bold text-slate-900 truncate">
                                     Qunoot Sayed Mahdi Khalil Ali Abdulla
@@ -164,10 +148,7 @@
                                 </p>
                             </div>
                         </div>
-                        <!-- Divider -->
                         <hr class="my-5 border-slate-100" />
-
-                        <!-- Bottom Part: About This Person -->
                         <div>
                             <h4 class="text-xs font-semibold uppercase tracking-wider text-indigo-700 mb-2">
                                 About
@@ -190,8 +171,6 @@
                                             d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
                                     </svg>
                                 </a>
-
-                                <!-- LinkedIn -->
                                 <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
                                     class="hover:text-[#275df5] transition-colors">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
@@ -200,7 +179,6 @@
                                             d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
                                     </svg>
                                 </a>
-                                <!-- Email -->
                                 <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Email"
                                     class="hover:text-[#275df5] transition-colors">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
@@ -209,8 +187,6 @@
                                             d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z" />
                                     </svg>
                                 </a>
-
-                                <!-- Portfolio -->
                                 <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Portfolio Website"
                                     class="hover:text-[#275df5] transition-colors">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
@@ -228,18 +204,15 @@
                     </article>
                 </div>
         </section>
-        <!--Mission & Visison and illustration-->
         <div class="hero-canvas">
             <div class="blob-top-right"></div>
             <div class="blob-left"></div>
-
             <div class="content-wrapper">
                 <div class="illustration-area">
                     <div class="circuit-box cb-1"></div>
                     <div class="circuit-box cb-2"></div>
                     <div class="circuit-box cb-3"></div>
                     <div class="circuit-box cb-4"></div>
-
                     <span class="deco-x x-1">×</span>
                     <span class="deco-x x-2">×</span>
                     <span class="deco-x x-3">×</span>
@@ -248,20 +221,16 @@
                     <span class="deco-x x-6">×</span>
                     <span class="deco-x x-7">×</span>
                     <span class="deco-x x-8">×</span>
-
                     <span class="deco-dot d-1"></span>
                     <span class="deco-dot d-2"></span>
                     <span class="deco-dot d-3"></span>
                     <span class="deco-dot d-4"></span>
                     <span class="deco-dot d-5"></span>
                     <span class="deco-dot d-6"></span>
-
                     <div class="fishing-line-left"></div>
                     <div class="hook-left-front"></div>
-
                     <div class="fishing-line-right"></div>
                     <div class="hook-right-front"></div>
-
                     <div class="laptop-shadow"></div>
                     <div class="laptop">
                         <div class="laptop-lid">
@@ -272,7 +241,6 @@
                             <div class="laptop-notch"></div>
                         </div>
                     </div>
-
                     <div class="credit-card-container">
                         <div class="card-half card-left">
                             <div class="card-numbers">|||| |||| |||| ||||</div>
@@ -282,35 +250,28 @@
                             <div class="card-chip"></div>
                         </div>
                     </div>
-
                     <div class="password-box">
                         <div class="password-field">*****</div>
                         <div class="password-bar"></div>
                     </div>
-
                     <div class="icon-at">@</div>
                     <div class="icon-globe"></div>
-
                     <div class="icon-lock">
                         <div class="lock-shackle"></div>
                         <div class="lock-keyhole"></div>
                     </div>
-
                     <div class="icon-wifi">
                         <div class="wifi-arc arc-1"></div>
                         <div class="wifi-arc arc-2"></div>
                         <div class="wifi-arc arc-3"></div>
                         <div class="wifi-dot"></div>
                     </div>
-
                     <div class="icon-envelope">
                         <div class="env-half env-left"></div>
                         <div class="env-half env-right"></div>
                     </div>
                 </div>
-
-                <!--Text-->
-                <div class="text-area">
+                <div class="text-area text-lg">
                     <div class="title-top">Mission</div>
                     <div class="divider"></div>
                     <p class="description">To detect phishing links<br> with data limitations.</p>
@@ -324,14 +285,12 @@
                 </div>
             </div>
         </div>
-        <!--Objectives and illustration-->
         <section class="hero-banner" id="solution">
             <div class="bg-wave">
                 <div class="bg-ring ring-1"></div>
                 <div class="bg-ring ring-2"></div>
                 <div class="bg-ring ring-3"></div>
             </div>
-
             <div class="illustration-stage">
                 <div class="padlock-group">
                     <div class="burst-lines">
@@ -344,7 +303,6 @@
                         <div class="keyhole"></div>
                     </div>
                 </div>
-
                 <div class="credit-card">
                     <div class="card-top">
                         <div class="emv-chip"></div>
@@ -365,25 +323,21 @@
                         <span class="detail-bar short"></span>
                     </div>
                 </div>
-
                 <div class="phone-wrapper">
                     <div class="phone-shadow"></div>
                     <div class="side-btn mute"></div>
                     <div class="side-btn vol-up"></div>
                     <div class="side-btn vol-down"></div>
-
                     <div class="fishing-assembly">
                         <div class="rod-shaft">
                             <span class="eyelet e1"></span>
                             <span class="eyelet e2"></span>
                             <span class="eyelet e3"></span>
                         </div>
-
                         <svg class="slack-line" viewBox="0 0 240 110" fill="none">
                             <path d="M230 12 Q 185 45, 148 48 Q 95 78, 62 88" stroke="#3659b5" stroke-width="1.5"
                                 fill="none" />
                         </svg>
-
                         <div class="drop-line-group">
                             <div class="vertical-thread"></div>
                             <div class="hook-swivel"></div>
@@ -391,30 +345,25 @@
                             <div class="hook-curve"></div>
                         </div>
                     </div>
-
                     <div class="phone-body">
                         <div class="phone-notch">
                             <div class="speaker"></div>
                             <div class="camera"></div>
                         </div>
-
                         <div class="phone-screen">
                             <div class="envelope-group">
                                 <div class="envelope-top-flap"></div>
                                 <div class="envelope-back"></div>
-
                                 <div class="letter">
                                     <div class="letter-line"></div>
                                     <div class="letter-line"></div>
                                     <div class="letter-line"></div>
                                     <div class="letter-line short"></div>
                                 </div>
-
                                 <div class="envelope-front-left"></div>
                                 <div class="envelope-front-right"></div>
                                 <div class="envelope-front-bottom"></div>
                             </div>
-
                             <div class="login-fields">
                                 <div class="field-user"></div>
                                 <div class="field-pass">
@@ -429,7 +378,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="content-right">
                 <div class="slide-content" id="slideContent">
                     <h2 id="slideEyebrow"
@@ -451,7 +399,6 @@
                     LEARN MORE
                 </a>
             </div>
-
             <div class="pagination-dots pointer-events-auto" role="tablist" aria-label="Slide navigation">
                 <button class="dot active" data-index="0" aria-label="Slide 1" aria-selected="true"></button>
                 <button class="dot" data-index="1" aria-label="Slide 2" aria-selected="false"></button>
@@ -460,18 +407,13 @@
             </div>
         </section>
     </main>
-    <!-- Footer -->
     <footer class="w-full bg-[#f0f4fd] text-[#1c4b82] py-12 px-5 sm:px-10 lg:px-14 border-t border-[#d8e2f3]">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-
-            <!-- Brand & Tagline -->
             <div class="text-center md:text-left">
                 <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Data
                     Training</h3>
                 <p class="text-sm text-[#3b638c] mt-1">Train Less. Catch More! Smart AI for Smarter Defense.</p>
             </div>
-
-            <!-- Quick Navigation Links -->
             <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium text-[#3b638c]">
                 <a href="home.html" class="hover:text-[#2563eb] transition-colors">Home</a>
                 <a href="about.html" class="hover:text-[#2563eb] transition-colors">About Us</a>
@@ -481,11 +423,11 @@
                 <a href="contact.html" class="hover:text-[#2563eb] transition-colors">Contact Us</a>
             </nav>
         </div>
-        <!-- Copyright Bar -->
-        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-xs text-[#64748b]">
+        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-sm text-[#64748b]">
             &copy; 2026 Taqwa Abdulla & Qunoot Abdulla - University Of Bahrain. All rights reserved.
         </div>
     </footer>
+</body>
 </body>
 
 </html>

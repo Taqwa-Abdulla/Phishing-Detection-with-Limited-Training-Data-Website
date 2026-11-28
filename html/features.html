@@ -10,24 +10,24 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
-        rel="stylesheet" />
     <link rel="stylesheet" href="../css/features.css">
-    <!--Responsiveness and Animation-->
     <script src="../javascript/features.js" defer></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         crossorigin="anonymous" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+        rel="stylesheet">
 </head>
 
 <body class="bg-white text-slate-800 antialiased overflow-x-hidden">
-    <!-- Main container and sections -->
     <main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
-        <!-- nav -->
-        <header
-            class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5">
+        <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5">
             <nav aria-label="Primary Navigation"
-                class="flex flex-wrap items-center gap-5 sm:gap-9 lg:gap-14 text-base sm:text-lg lg:text-xl font-medium text-[#1c4b82]">
+                class="w-full flex flex-wrap items-center gap-5 sm:gap-9 lg:gap-14 text-base sm:text-lg lg:text-xl font-medium text-[#1c4b82]">
+                <h1
+                    class="mr-auto heading-condensed hero-title text-xl leading-[2.04] text-[#1c4b82] tracking-tight pointer-events-auto text-left">
+                    Phishing Detection With Limited Training Data
+                </h1>
                 <a href="home.html" class="hover:text-[#275df5] transition-colors" aria-current="page">Home</a>
                 <a href="about.html" class="hover:text-[#275df5] transition-colors">About us</a>
                 <a href="solution.html" class="hover:text-[#275df5] transition-colors">Solution</a>
@@ -36,7 +36,6 @@
                 <a href="contact.html" class="hover:text-[#275df5] transition-colors">Contact Us</a>
             </nav>
         </header>
-        <!-- Top Hero: Two Laptops + Fishing Rod Illustration -->
         <section class="w-full mx-auto hero-card"
             style="position: relative; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
             <div class="laptop-hero-layout"
@@ -68,7 +67,6 @@
                             <div class="banknote note-2"></div>
                         </div>
 
-                        <!-- Left Laptop (Victim with User Avatar) -->
                         <div class="laptop laptop-left">
                             <div class="laptop-lid">
                                 <div class="laptop-screen">
@@ -78,7 +76,6 @@
                             <div class="laptop-base"></div>
                         </div>
 
-                        <!-- Right Laptop (Hacker) -->
                         <div class="laptop laptop-right">
                             <div class="laptop-lid">
                                 <div class="laptop-screen">
@@ -95,7 +92,6 @@
                             <div class="laptop-base"></div>
                         </div>
 
-                        <!-- Fishing Rod, Guides & Scalloped Line -->
                         <div class="fishing-rig">
                             <div class="rod-curve"></div>
                             <div class="line-guide guide-1"></div>
@@ -115,7 +111,6 @@
                             <div class="hook-barb"></div>
                         </div>
 
-                        <!-- Snagged Credit Card -->
                         <div class="credit-card">
                             <div class="card-circles">
                                 <span></span><span></span>
@@ -129,7 +124,6 @@
                             </div>
                         </div>
 
-                        <!-- Unlocked Padlock -->
                         <div class="padlock-group">
                             <div class="burst-lines">
                                 <span></span><span></span><span></span>
@@ -140,7 +134,6 @@
                             </div>
                         </div>
 
-                        <!-- Stacked Gold Coins -->
                         <div class="coin-stack">
                             <div class="coin"></div>
                             <div class="coin"></div>
@@ -155,10 +148,8 @@
                 </div>
             </div>
         </section>
-
-        <!-- Benefits -->
         <section id="benefits" class="w-full max-w-xl mx-auto"
-            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 0.5rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
             <button type="button" id="benefitsToggleBtn" aria-expanded="true" aria-controls="benefitsBody"
                 class="banner-toggle section-top-toggle heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight cursor-pointer">
                 <span class="section-title-group flex items-center gap-2.5">
@@ -179,7 +170,6 @@
                         clip-rule="evenodd" />
                 </svg>
             </button>
-
             <div id="benefitsBody" class="banner-body mt-4">
                 <p
                     class="flex items-center gap-2.5 font-serif heading-condensed hero-title text-base sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
@@ -201,7 +191,7 @@
                         <path
                             d="M6.5 1A.5.5 0 0 1 7 .5h2a.5.5 0 0 1 0 1v.57c1.36.196 2.594.78 3.584 1.64l.012-.013.354-.354-.354-.353a.5.5 0 0 1 .707-.708l1.414 1.415a.5.5 0 1 1-.707.707l-.353-.354-.354.354-.013.012A7 7 0 1 1 7 2.071V1.5a.5.5 0 0 1-.5-.5M8 3a6 6 0 1 0 .001 12A6 6 0 0 0 8 3" />
                     </svg>
-                    <span>Faster real time decisions.</span>
+                    <span>Faster real time predictions.</span>
                 </p>
                 <br>
                 <hr><br>
@@ -216,10 +206,8 @@
                 </div>
             </div>
         </section>
-
-        <!-- Technical Capabilities -->
         <section id="capabilities" class="w-full max-w-xl mx-auto"
-            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 0.5rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
             <button type="button" id="capabilitiesToggleBtn" aria-expanded="true" aria-controls="capabilitiesBody"
                 class="banner-toggle section-top-toggle heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight cursor-pointer">
                 <span class="section-title-group flex items-center gap-2.5">
@@ -238,35 +226,17 @@
                         clip-rule="evenodd" />
                 </svg>
             </button>
-
             <div id="capabilitiesBody" class="banner-body mt-4">
                 <p
                     class="mt-4 font-serif heading-condensed hero-title text-left text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
-                    Balanced protection: Handling 93% of your uncertainty, where the remaining 7% is up to your team
+                    Balanced protection: Handling major precentage of your uncertainty, where the remaining is up to
+                    your team
                     expertise, enabling safer decisions where AI
                     and human expertise work together to defend your company digital environment with less data usage
                     for
                     detection.
                 </p>
-
-                <ul
-                    class="mt-4 space-y-3 pl-6 list-inside list-disc text-center font-serif heading-condensed hero-title text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto text-center">
-                    <li>
-                        Better balance: Identify positive cases accurately and finding most of the actual positives.
-                    </li>
-                    <li>
-                        Fewer errors: Reduces both false positives and false negatives relative to the dataset size.
-                    </li>
-                    <li>
-                        Robustness in imbalanced data: Detecting the minority class without being overly noisy.
-                    </li>
-                    <li>
-                        Reliability: Predictions are consistently correct and well-aligned with the true labels.
-                    </li>
-                </ul>
-
                 <hr class="my-6">
-
                 <div class="mx-auto max-w-xl">
                     <p
                         class="font-serif heading-condensed hero-title text-center text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
@@ -281,7 +251,7 @@
 
         <!-- Target Audience -->
         <section id="audience" class="w-full max-w-xl mx-auto"
-            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 0.5rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
             <button type="button" id="audienceToggleBtn" aria-expanded="true" aria-controls="audienceBody"
                 class="banner-toggle section-top-toggle heading-condensed text-2xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight cursor-pointer">
                 <span class="section-title-group flex items-center gap-2.5">
@@ -302,16 +272,12 @@
                         clip-rule="evenodd" />
                 </svg>
             </button>
-
             <div id="audienceBody" class="banner-body mt-4">
-                <ul
-                    class="mt-4 space-y-3 pl-6 list-inside list-disc text-center font-serif heading-condensed hero-title text-lg sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
-                    <li>Academic Audience: Cybersecurity Researchers</li>
-                    <li>Tool Audience: Small and Medium-sized Enterprises (SMEs)</li>
-                </ul>
-
+                <p
+                    class="mt-4 font-serif heading-condensed hero-title text-left text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto text-center">
+                    Researchers & Small and Medium-sized Enterprises (SMEs).
+                </p>
                 <hr class="my-6">
-
                 <div class="mx-auto max-w-xl">
                     <p
                         class="font-serif heading-condensed hero-title text-center text-lg sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
@@ -323,10 +289,8 @@
                 </div>
             </div>
         </section>
-
-        <!-- Competitive Edge -->
         <section id="edge" class="w-full max-w-xl mx-auto"
-            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 0.5rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
             <button type="button" id="edgeToggleBtn" aria-expanded="true" aria-controls="edgeBody"
                 class="banner-toggle section-top-toggle heading-condensed text-2xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight cursor-pointer">
                 <span class="section-title-group flex items-center gap-2.5">
@@ -348,24 +312,12 @@
             <br>
             <div id="edgeBody" class="banner-body mt-4">
                 <p
-                    class="mt-4 font-serif heading-condensed hero-title text-center text-lg sm:text-2xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
-                    High Accuracy Without Big Data.
-                </p><br>
-
-                <ol
-                    class="mt-3 space-y-3 pl-6 list-decimal font-serif heading-condensed hero-title text-left text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
-                    <li>Data-Efficient AI (90%–95% F1-Score): Delivering high reliability using minimal training
-                        data—making
-                        it lightweight, fast, and easy to adapt to specific or regional threats.</li>
-                    <li>Decision Support: Employees and small IT teams often receive suspicious links and aren't sure if
-                        they
-                        are safe. Our tool acts as an intelligent verification assistant.</li>
-                    <li>Active-Learning-Ready Design: Built from Day 1 with the exact input workflow needed to log human
-                        feedback once connected to a database.</li>
-                </ol>
-
+                    class="mt-4 font-serif heading-condensed hero-title text-left text-base sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto text-center">
+                    Delivering high reliability using minimal training
+                    data—making
+                    it lightweight, fast, and easy to adapt to specific or regional threats.
+                </p>
                 <hr class="my-6">
-
                 <div class="mx-auto max-w-xl">
                     <p
                         class="font-serif heading-condensed hero-title text-center text-lg sm:text-xl font-medium leading-relaxed text-[#1c4b82] tracking-tight pointer-events-auto">
@@ -377,32 +329,22 @@
                 </div>
             </div>
         </section>
-
-        <!-- Bottom Section: Tablet + 4 Hooks Illustration & Copy -->
         <section id="learn-more" class="w-full mx-auto lavender-card"
             style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
             <div class="lavender-hero-layout">
-                <!-- Left Side: Pure CSS Graphic -->
                 <div class="illustration-wrapper">
-                    <!-- Decorative Accents -->
                     <span class="accent-plus plus-1">+</span>
                     <span class="accent-plus plus-2">+</span>
                     <span class="accent-circle circle-1"></span>
                     <span class="accent-circle circle-2"></span>
-
-                    <!-- Tablet -->
                     <div class="phone">
                         <div class="phone-camera"></div>
                         <div class="phone-screen"></div>
                     </div>
-
-                    <!-- Unlocked Padlock -->
                     <div class="padlock">
                         <div class="padlock-shackle"></div>
                         <div class="keyhole"></div>
                     </div>
-
-                    <!-- Hook 1: Credit Card -->
                     <div class="fishing-rig rig-card">
                         <div class="line"></div>
                         <div class="hook-eye"></div>
@@ -421,8 +363,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Hook 2: User Profile Card -->
                     <div class="fishing-rig rig-profile">
                         <div class="line"></div>
                         <div class="hook-eye"></div>
@@ -446,8 +386,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Hook 3: Email Envelope -->
                     <div class="fishing-rig rig-mail">
                         <div class="line"></div>
                         <div class="hook-eye"></div>
@@ -459,8 +397,6 @@
                             <div class="envelope-front"></div>
                         </div>
                     </div>
-
-                    <!-- Hook 4: Password Field -->
                     <div class="fishing-rig rig-pass">
                         <div class="line"></div>
                         <div class="hook-eye"></div>
@@ -472,8 +408,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Right Side: Animated Copy & CTA -->
                 <div class="content-right">
                     <h1 class="title-main">
                         Is your Organization
@@ -498,18 +432,13 @@
             </div>
         </section>
     </main>
-    <!-- Footer -->
     <footer class="w-full bg-[#f0f4fd] text-[#1c4b82] py-12 px-5 sm:px-10 lg:px-14 border-t border-[#d8e2f3]">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-
-            <!-- Brand & Tagline -->
             <div class="text-center md:text-left">
                 <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Data
                     Training</h3>
                 <p class="text-sm text-[#3b638c] mt-1">Train Less. Catch More! Smart AI for Smarter Defense.</p>
             </div>
-
-            <!-- Quick Navigation Links -->
             <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium text-[#3b638c]">
                 <a href="home.html" class="hover:text-[#2563eb] transition-colors">Home</a>
                 <a href="about.html" class="hover:text-[#2563eb] transition-colors">About Us</a>
@@ -519,8 +448,7 @@
                 <a href="contact.html" class="hover:text-[#2563eb] transition-colors">Contact Us</a>
             </nav>
         </div>
-        <!-- Copyright Bar -->
-        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-xs text-[#64748b]">
+        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-sm text-[#64748b]">
             &copy; 2026 Taqwa Abdulla & Qunoot Abdulla - University Of Bahrain. All rights reserved.
         </div>
     </footer>

@@ -1266,13 +1266,13 @@
 
     .headline-thin {
       display: block;
-      font-size: 4.1rem;
+      font-size: 3rem;
       font-weight: 200;
     }
 
     .headline-bold {
       display: block;
-      font-size: 4.3rem;
+      font-size: 3.5rem;
       font-weight: 700;
     }
 
@@ -1406,7 +1406,7 @@ nav[aria-label="Primary Navigation"] a.active {
   position: relative;
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
-
+/*colors of team cards boarder*/
 .hover-gradient-border::before {
   content: "";
   position: absolute;
@@ -1448,7 +1448,7 @@ nav[aria-label="Primary Navigation"] a.active {
 .section-top-toggle .section-title-group {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem; /* matches gap-2.5 */
+  gap: 0.625rem;
 }
 
 .section-top-toggle .banner-chevron {
@@ -1464,3 +1464,13 @@ nav[aria-label="Primary Navigation"] a.active {
 .banner-body.is-collapsed {
   display: none;
 }
+ /*Main Fonts (CSS Files & Other intext CSS or Google Fonts are fallback or illustration)*/
+    *,
+    *::before,
+    *::after,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: "Newsreader", Georgia, serif !important;
+    }

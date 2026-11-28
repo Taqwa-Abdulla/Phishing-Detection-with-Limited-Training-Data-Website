@@ -246,8 +246,8 @@
   display: inline-block;
   background-image: linear-gradient(
     45deg,
-    #7934f9 0%,
-    #ee2a7b 52%,
+     indigo 0%,
+     #7934f9 52%,
     #6228d7 100%
   );
   background-size: 140% 140%;
@@ -393,3 +393,13 @@ nav[aria-label="Primary Navigation"] a.active {
 .hover-gradient-border:hover::before {
   opacity: 1;
 }
+    /*Main Fonts (CSS Files & Other intext CSS or Google Fonts are fallback or illustration)*/
+    *,
+    *::before,
+    *::after,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: "Newsreader", Georgia, serif !important;
+    }

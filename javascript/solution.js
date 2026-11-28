@@ -1506,1248 +1506,911 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", resizeCanvas);
     requestAnimationFrame(loop);
   })();
-  //Seq
-  (function () {
-    const canvas = document.getElementById("cascadeCanvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+  // Seq
+(() => {
+  const canvas = document.getElementById("sequentialCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
 
-    const SIZE = 800;
-    const PLOT = {
-      left: 76,
-      right: 722,
-      top: 84,
-      bottom: 724
-    };
+  const PALETTE = {
+    bg: "#ffffff",
+    track: "#e5e9f0",
+    stageFill: "#fafbfd",
+    stageStroke: "#dce2ec",
+    label: "#334155",
+    blue: "#2946b8",   // class +1 / safe
+    red: "#d92d20",    // class -1 / threat
+    gray: "#8c95a6"    // neutral / 0
+  };
 
-    // Total loop: 9600ms -> 3200ms per stage (SVM -> XGBoost -> Few-Shot)
-    const STAGE_MS = 3200;
-    const LOOP_DURATION = STAGE_MS * 3;
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
 
-    // --- SVM geometry ---
-    const M = { x: 400, y: 400 };
-    const INV_SQRT2 = Math.SQRT1_2;
-    const U = { x: INV_SQRT2, y: -INV_SQRT2 };
-    const N = { x: -INV_SQRT2, y: -INV_SQRT2 };
-    const HALF_MARGIN = 64 * Math.SQRT2;
-    const LINE_HALF_LEN = 330;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    width = Math.max(rect.width, 1);
+    height = Math.max(rect.height, 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
 
-    const SVM_BLUE = [
-      { x: 336, y: 336, isSV: true, dx: 0, dy: 0 },
-      { x: 185, y: 175, isSV: false, dx: -36, dy: 42 },
-      { x: 245, y: 140, isSV: false, dx: 48, dy: -28 },
-      { x: 315, y: 165, isSV: false, dx: -44, dy: -32 },
-      { x: 155, y: 245, isSV: false, dx: 38, dy: 46 },
-      { x: 225, y: 225, isSV: false, dx: -42, dy: -35 },
-      { x: 290, y: 235, isSV: false, dx: 34, dy: -44 },
-      { x: 180, y: 315, isSV: false, dx: -28, dy: -48 },
-      { x: 255, y: 295, isSV: false, dx: -46, dy: 26 },
-      { x: 365, y: 215, isSV: false, dx: -38, dy: -36 }
+  window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(resize).observe(canvas);
+  }
+  resize();
+
+  function getLayout() {
+    const padX = width * 0.09;
+    const usableW = width - padX * 2;
+    const stationW = usableW * 0.22;
+    const gapW = (usableW - stationW * 3) / 2;
+    const stationH = Math.min(height * 0.50, 290);
+    const topY = (height - stationH) * 0.54;
+    const midY = topY + stationH * 0.5;
+
+    const s1 = { x: padX, y: topY, w: stationW, h: stationH, cy: midY, label: "SVM" };
+    const s2 = { x: padX + stationW + gapW, y: topY, w: stationW, h: stationH, cy: midY, label: "XGB" };
+    const s3 = { x: padX + (stationW + gapW) * 2, y: topY, w: stationW, h: stationH, cy: midY, label: "Few-Shot" };
+
+    const prototypes = [
+      { x: s3.x + s3.w * 0.72, y: s3.y + s3.h * 0.26, color: PALETTE.blue, pulse: 0 },
+      { x: s3.x + s3.w * 0.72, y: s3.y + s3.h * 0.50, color: PALETTE.gray, pulse: 0 },
+      { x: s3.x + s3.w * 0.72, y: s3.y + s3.h * 0.74, color: PALETTE.red,  pulse: 0 }
     ];
 
-    const SVM_RED = [
-      { x: 464, y: 464, isSV: true, dx: 0, dy: 0 },
-      { x: 545, y: 435, isSV: false, dx: 44, dy: -32 },
-      { x: 615, y: 485, isSV: false, dx: -36, dy: 46 },
-      { x: 515, y: 530, isSV: false, dx: 48, dy: 34 },
-      { x: 580, y: 555, isSV: false, dx: -42, dy: -38 },
-      { x: 645, y: 565, isSV: false, dx: -34, dy: 44 },
-      { x: 445, y: 565, isSV: false, dx: 38, dy: 48 },
-      { x: 525, y: 615, isSV: false, dx: 46, dy: -28 },
-      { x: 605, y: 635, isSV: false, dx: -48, dy: -34 },
-      { x: 485, y: 660, isSV: false, dx: 42, dy: -40 }
-    ];
+    return { s1, s2, s3, prototypes };
+  }
 
-    // --- XGBoost staircase geometry ---
-    const X1 = 310;
-    const X2 = 455;
-    const X3 = 585;
-    const Y1 = 490;
-    const Y2 = 345;
-    const Y3 = 215;
+  // Cycle through sample classes cleanly so each run is clear
+  const SEQUENCE = [0, 1, 0, 2, 1];
+  let seqIndex = 0;
 
-    const XGB_BLUE = [
-      { x: 145, y: 165, stage: 1 }, { x: 215, y: 140, stage: 1 }, { x: 285, y: 175, stage: 1 },
-      { x: 135, y: 245, stage: 1 }, { x: 195, y: 225, stage: 1 }, { x: 265, y: 255, stage: 1 },
-      { x: 155, y: 335, stage: 1 }, { x: 225, y: 315, stage: 1 }, { x: 278, y: 385, stage: 1 },
-      { x: 145, y: 425, stage: 1 }, { x: 220, y: 445, stage: 1 }, { x: 365, y: 145, stage: 1 },
-      { x: 435, y: 175, stage: 1 }, { x: 515, y: 145, stage: 1 }, { x: 552, y: 185, stage: 1 },
-      { x: 355, y: 275, stage: 1 }, { x: 418, y: 255, stage: 1 }, { x: 350, y: 395, stage: 3 },
-      { x: 415, y: 425, stage: 3 }, { x: 395, y: 462, stage: 3 }, { x: 155, y: 540, stage: 2 },
-      { x: 225, y: 530, stage: 2 }, { x: 272, y: 575, stage: 2 }, { x: 175, y: 625, stage: 2 },
-      { x: 255, y: 655, stage: 2 }
-    ];
-
-    const XGB_RED = [
-      { x: 365, y: 545, stage: 1 }, { x: 445, y: 530, stage: 1 }, { x: 525, y: 550, stage: 1 },
-      { x: 615, y: 525, stage: 1 }, { x: 355, y: 625, stage: 1 }, { x: 430, y: 645, stage: 1 },
-      { x: 510, y: 620, stage: 1 }, { x: 595, y: 640, stage: 1 }, { x: 665, y: 590, stage: 1 },
-      { x: 495, y: 390, stage: 2 }, { x: 565, y: 380, stage: 2 }, { x: 645, y: 410, stage: 2 },
-      { x: 490, y: 455, stage: 2 }, { x: 575, y: 460, stage: 2 }, { x: 655, y: 468, stage: 2 },
-      { x: 615, y: 255, stage: 3 }, { x: 668, y: 245, stage: 3 }, { x: 612, y: 312, stage: 3 },
-      { x: 672, y: 318, stage: 3 }
-    ];
-
-    // --- Few-Shot prototypical geometry ---
-    const BLUE_SUPPORT = [
-      { x: 185, y: 205 },
-      { x: 315, y: 175 },
-      { x: 220, y: 325 }
-    ];
-    const RED_SUPPORT = [
-      { x: 565, y: 465 },
-      { x: 465, y: 585 },
-      { x: 625, y: 600 }
-    ];
-
-    function centroid(pts) {
-      let sx = 0;
-      let sy = 0;
-      for (let i = 0; i < pts.length; i++) {
-        sx += pts[i].x;
-        sy += pts[i].y;
-      }
-      return { x: sx / pts.length, y: sy / pts.length };
+  class SinglePoint {
+    constructor() {
+      this.spawnNext();
     }
 
-    const BLUE_PROTO = centroid(BLUE_SUPPORT);
-    const RED_PROTO = centroid(RED_SUPPORT);
-    const PROTO_MID = {
-      x: (BLUE_PROTO.x + RED_PROTO.x) * 0.5,
-      y: (BLUE_PROTO.y + RED_PROTO.y) * 0.5
-    };
-    const PDX = RED_PROTO.x - BLUE_PROTO.x;
-    const PDY = RED_PROTO.y - BLUE_PROTO.y;
-    const PDIST = Math.hypot(PDX, PDY);
-    const PNX = PDX / PDIST;
-    const PNY = PDY / PDIST;
-    const PTX = PNY;
-    const PTY = -PNX;
-
-    function clamp01(v) {
-      return v < 0 ? 0 : v > 1 ? 1 : v;
+    spawnNext() {
+      this.trueType = SEQUENCE[seqIndex % SEQUENCE.length];
+      seqIndex++;
+      this.currentType = 2; // starts gray (unclassified)
+      this.confidence = 0.25;
+      this.progress = 0;
+      this.laneOffset = ((seqIndex % 5) - 2) * 0.22;
+      this.speed = 0.0032;
+      this.x = 0;
+      this.y = 0;
+      this.settledTimer = 0;
     }
 
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    getColor() {
+      if (this.currentType === 0) return PALETTE.blue;
+      if (this.currentType === 1) return PALETTE.red;
+      return PALETTE.gray;
     }
 
-    function easeOutCubic(t) {
-      return 1 - Math.pow(1 - t, 3);
-    }
+    update(layout) {
+      const { s1, s2, s3, prototypes } = layout;
 
-    function easeOutBack(t) {
-      const c1 = 1.70158;
-      const c3 = c1 + 1;
-      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-    }
-
-    function lerp(a, b, t) {
-      return a + (b - a) * t;
-    }
-
-    function mixColor(rgbA, rgbB, t) {
-      const r = Math.round(lerp(rgbA[0], rgbB[0], t));
-      const g = Math.round(lerp(rgbA[1], rgbB[1], t));
-      const b = Math.round(lerp(rgbA[2], rgbB[2], t));
-      return "rgb(" + r + "," + g + "," + b + ")";
-    }
-
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return false;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(rect.width * dpr));
-      const h = Math.max(1, Math.round(rect.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-      return true;
-    }
-
-    function drawAxes(alpha) {
-      if (alpha <= 0.002) return;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.strokeStyle = "#555555";
-      ctx.fillStyle = "#555555";
-      ctx.lineWidth = 3;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.left, PLOT.bottom);
-      ctx.lineTo(PLOT.left, 78);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.left, 58);
-      ctx.lineTo(PLOT.left - 9, 82);
-      ctx.lineTo(PLOT.left + 9, 82);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.left, PLOT.bottom);
-      ctx.lineTo(PLOT.right, PLOT.bottom);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.right + 20, PLOT.bottom);
-      ctx.lineTo(PLOT.right - 4, PLOT.bottom - 9);
-      ctx.lineTo(PLOT.right - 4, PLOT.bottom + 9);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    function drawStageBadge(stepIndex, alpha) {
-      if (alpha <= 0.002) return;
-      const labels = ["1 · SVM", "2 · XGBoost", "3 · Few-Shot"];
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.font = "600 18px system-ui, -apple-system, sans-serif";
-      ctx.fillStyle = "#1e293b";
-      ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
-      ctx.fillText(labels[stepIndex], PLOT.right, 52);
-      ctx.restore();
-    }
-
-    function drawLineSegment(cx, cy, ux, uy, halfLen, color, width, dash, alpha) {
-      if (alpha <= 0.002 || halfLen <= 0) return;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.lineCap = "round";
-      ctx.setLineDash(dash || []);
-      ctx.beginPath();
-      ctx.moveTo(cx - ux * halfLen, cy - uy * halfLen);
-      ctx.lineTo(cx + ux * halfLen, cy + uy * halfLen);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function drawStreetBand(cx, cy, ux, uy, nx, ny, halfLen, halfWidth, fillStyle, alpha) {
-      if (alpha <= 0.002 || halfWidth <= 0.1) return;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = fillStyle;
-      ctx.beginPath();
-      ctx.moveTo(cx - ux * halfLen + nx * halfWidth, cy - uy * halfLen + ny * halfWidth);
-      ctx.lineTo(cx + ux * halfLen + nx * halfWidth, cy + uy * halfLen + ny * halfWidth);
-      ctx.lineTo(cx + ux * halfLen - nx * halfWidth, cy + uy * halfLen - ny * halfWidth);
-      ctx.lineTo(cx - ux * halfLen - nx * halfWidth, cy - uy * halfLen - ny * halfWidth);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // --- Step 1: SVM ---
-    function renderSvmStep(localT, alpha) {
-      if (alpha <= 0.002) return;
-      const OPT_ANGLE = -Math.PI / 4;
-      const sweepT = clamp01(localT / 1150);
-      const decay = Math.pow(1 - sweepT, 1.85);
-      const sweepAngle = OPT_ANGLE + Math.sin(sweepT * Math.PI * 3.5) * 0.45 * decay;
-
-      const lockT = easeOutCubic(clamp01((localT - 950) / 450));
-      const expandT = easeInOutCubic(clamp01((localT - 1250) / 850));
-      const ringT = clamp01((localT - 1950) / 450);
-      const driftOut = easeInOutCubic(clamp01((localT - 2200) / 500));
-      const driftBack = easeInOutCubic(clamp01((localT - 2700) / 450));
-      const driftFactor = clamp01(driftOut - driftBack);
-
-      ctx.save();
-      ctx.globalAlpha = alpha;
-
-      if (localT < 1300) {
-        const candAlpha = alpha * (1 - easeInOutCubic(clamp01((localT - 950) / 350)));
-        drawLineSegment(
-          M.x,
-          M.y,
-          Math.cos(sweepAngle),
-          Math.sin(sweepAngle),
-          LINE_HALF_LEN,
-          "#64748b",
-          2.4,
-          [8, 6],
-          candAlpha * 0.9
-        );
-      }
-
-      if (lockT > 0) {
-        const margin = HALF_MARGIN * expandT;
-        drawStreetBand(M.x, M.y, U.x, U.y, N.x, N.y, LINE_HALF_LEN, margin, "#f1f5f9", 0.95 * alpha);
-        drawLineSegment(M.x + N.x * margin, M.y + N.y * margin, U.x, U.y, LINE_HALF_LEN, "#64748b", 2.0, [8, 7], 0.85 * alpha);
-        drawLineSegment(M.x - N.x * margin, M.y - N.y * margin, U.x, U.y, LINE_HALF_LEN, "#64748b", 2.0, [8, 7], 0.85 * alpha);
-        drawLineSegment(M.x, M.y, U.x, U.y, LINE_HALF_LEN, "#1e293b", 3.0, [], lockT * alpha);
-      }
-
-      if (ringT > 0) {
-        const s = easeOutBack(ringT);
-        const svs = [
-          { pt: SVM_BLUE[0], color: "#3b7ddd" },
-          { pt: SVM_RED[0], color: "#ef4444" }
-        ];
-        for (let i = 0; i < svs.length; i++) {
-          ctx.save();
-          ctx.globalAlpha = 0.92 * ringT * alpha;
-          ctx.strokeStyle = svs[i].color;
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          ctx.arc(svs[i].pt.x, svs[i].pt.y, 19.5 * s, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
+      if (this.progress < 1.0) {
+        this.progress = Math.min(1.0, this.progress + this.speed);
+      } else {
+        this.settledTimer++;
+        if (this.settledTimer > 28) {
+          this.spawnNext();
         }
       }
 
-      for (let i = 0; i < SVM_BLUE.length; i++) {
-        const p = SVM_BLUE[i];
-        ctx.fillStyle = "#3b7ddd";
-        ctx.beginPath();
-        ctx.arc(p.x + (p.isSV ? 0 : p.dx * driftFactor), p.y + (p.isSV ? 0 : p.dy * driftFactor), 12.5, 0, Math.PI * 2);
-        ctx.fill();
+      const p = this.progress;
+
+      // Stage 1 (SVM): initial probability assignment
+      if (p >= 0.16 && this.currentType === 2) {
+        this.currentType = this.trueType;
+        this.confidence = 0.55;
+      }
+      // Stage 2 (XGB): refined probability
+      if (p >= 0.52) {
+        this.confidence = 0.82;
+      }
+      // Stage 3 (Few-Shot): prototype lock
+      if (p >= 0.88) {
+        this.confidence = 1.0;
+        prototypes[this.trueType].pulse = 1.0;
       }
 
-      for (let i = 0; i < SVM_RED.length; i++) {
-        const p = SVM_RED[i];
-        ctx.fillStyle = "#ef4444";
-        ctx.beginPath();
-        ctx.arc(p.x + (p.isSV ? 0 : p.dx * driftFactor), p.y + (p.isSV ? 0 : p.dy * driftFactor), 12.5, 0, Math.PI * 2);
-        ctx.fill();
+      if (p < 0.26) {
+        const t = p / 0.26;
+        this.x = s1.x - 32 + t * (s1.w + 32);
+        this.y = s1.cy + this.laneOffset * (s1.h * 0.34);
+      } else if (p < 0.40) {
+        // Handoff 1 -> 2 (SVM -> XGB)
+        const t = (p - 0.26) / 0.14;
+        const startX = s1.x + s1.w;
+        const endX = s2.x;
+        this.x = startX + t * (endX - startX);
+        this.y = s1.cy + this.laneOffset * (s1.h * 0.28);
+      } else if (p < 0.66) {
+        // Stage 2 (XGB)
+        const t = (p - 0.40) / 0.26;
+        this.x = s2.x + t * s2.w;
+        this.y = s2.cy + this.laneOffset * (s2.h * 0.28);
+      } else if (p < 0.80) {
+        // Handoff 2 -> 3 (XGB -> Few-Shot)
+        const t = (p - 0.66) / 0.14;
+        const startX = s2.x + s2.w;
+        const endX = s3.x;
+        const startY = s2.cy + this.laneOffset * (s2.h * 0.28);
+        const endY = prototypes[this.trueType].y;
+        this.x = startX + t * (endX - startX);
+        this.y = startY + (endY - startY) * t;
+      } else {
+        // Stage 3 (Few-Shot): settle onto prototype anchor
+        const t = Math.min((p - 0.80) / 0.20, 1);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const target = prototypes[this.trueType];
+        this.x = s3.x + ease * (target.x - s3.x);
+        this.y = target.y;
       }
-
-      ctx.restore();
     }
 
-    // --- Step 2: XGBoost ---
-    function renderXgbStep(localT, alpha) {
-      if (alpha <= 0.002) return;
-      const p1 = easeInOutCubic(clamp01(localT / 750));
-      const p2 = easeInOutCubic(clamp01((localT - 850) / 800));
-      const p3 = easeInOutCubic(clamp01((localT - 1700) / 800));
-      const solidBlend = easeInOutCubic(clamp01((localT - 2350) / 450));
+    draw(context) {
+      const color = this.getColor();
+      const radius = 5 + this.confidence * 2.5;
 
-      const yLeft = Y1 + (PLOT.bottom - Y1) * p2;
-      const yMid = Y1 + (Y2 - Y1) * p2;
-      const yRight = yMid + (Y3 - Y2) * p3;
-
-      ctx.save();
-      ctx.globalAlpha = alpha;
-
-      if (p1 > 0.001) {
-        ctx.fillStyle = "rgba(59, 125, 221, 0.075)";
-        ctx.beginPath();
-        ctx.moveTo(PLOT.left, PLOT.top);
-        ctx.lineTo(PLOT.right, PLOT.top);
-        ctx.lineTo(PLOT.right, yRight);
-        ctx.lineTo(X3, yRight);
-        ctx.lineTo(X3, yMid);
-        ctx.lineTo(X2, yMid);
-        ctx.lineTo(X2, Y1);
-        ctx.lineTo(X1, Y1);
-        ctx.lineTo(X1, yLeft);
-        ctx.lineTo(PLOT.left, yLeft);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = "rgba(239, 68, 68, 0.075)";
-        ctx.beginPath();
-        ctx.moveTo(PLOT.left, yLeft);
-        ctx.lineTo(X1, yLeft);
-        ctx.lineTo(X1, Y1);
-        ctx.lineTo(X2, Y1);
-        ctx.lineTo(X2, yMid);
-        ctx.lineTo(X3, yMid);
-        ctx.lineTo(X3, yRight);
-        ctx.lineTo(PLOT.right, yRight);
-        ctx.lineTo(PLOT.right, PLOT.bottom);
-        ctx.lineTo(PLOT.left, PLOT.bottom);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.strokeStyle = solidBlend > 0.5 ? "#444444" : "#555555";
-        ctx.lineWidth = 3.0;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.setLineDash(solidBlend > 0.5 ? [] : [8, 6]);
-        ctx.beginPath();
-        ctx.moveTo(PLOT.left, yLeft);
-        ctx.lineTo(X1, yLeft);
-        ctx.lineTo(X1, Y1);
-        ctx.lineTo(X2, Y1);
-        ctx.lineTo(X2, yMid);
-        ctx.lineTo(X3, yMid);
-        ctx.lineTo(X3, yRight);
-        ctx.lineTo(PLOT.right, yRight);
-        ctx.stroke();
-        ctx.setLineDash([]);
+      // Probability ring during handoff between stages
+      const inHandoff =
+        (this.progress >= 0.26 && this.progress < 0.40) ||
+        (this.progress >= 0.66 && this.progress < 0.80);
+      if (inHandoff) {
+        context.beginPath();
+        context.arc(this.x, this.y, radius + 6, 0, Math.PI * 2);
+        context.strokeStyle = color;
+        context.globalAlpha = 0.4;
+        context.lineWidth = 1.5;
+        context.stroke();
       }
 
-      const pulse = 1 + 0.08 * Math.sin((localT / 380) * Math.PI * 2);
-      const s2Ring = clamp01(p1 - p2 * 1.15);
-      const s3Ring = clamp01(p1 - p3 * 1.15);
+      // Clean circular point (no tail)
+      context.beginPath();
+      context.arc(this.x, this.y, radius, 0, Math.PI * 2);
+      context.fillStyle = color;
+      context.globalAlpha = 0.95;
+      context.fill();
+      context.globalAlpha = 1;
+    }
+  }
 
-      function drawXgbGroup(pts, color) {
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i];
-          const rStr = p.stage === 2 ? s2Ring : p.stage === 3 ? s3Ring : 0;
-          if (rStr > 0.01) {
-            ctx.save();
-            ctx.globalAlpha = 0.85 * rStr * alpha;
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 19 * easeOutBack(clamp01(rStr * 1.2)) * pulse, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
+  const point = new SinglePoint();
+
+  function drawPipeline(context, layout) {
+    const { s1, s2, s3, prototypes } = layout;
+    const stages = [s1, s2, s3];
+
+    // Connecting handoff tracks
+    context.strokeStyle = PALETTE.track;
+    context.lineWidth = 2;
+    context.beginPath();
+    context.moveTo(s1.x + s1.w, s1.cy);
+    context.lineTo(s2.x, s2.cy);
+    context.moveTo(s2.x + s2.w, s2.cy);
+    context.lineTo(s3.x, s3.cy);
+    context.stroke();
+
+    stages.forEach((s, i) => {
+      // Model label above each stage
+      context.fillStyle = PALETTE.label;
+      context.font = "600 14px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+      context.textAlign = "center";
+      context.textBaseline = "bottom";
+      context.fillText(s.label, s.x + s.w * 0.5, s.y - 10);
+
+      // Stage container
+      context.beginPath();
+      context.roundRect(s.x, s.y, s.w, s.h, 14);
+      context.fillStyle = PALETTE.stageFill;
+      context.fill();
+      context.strokeStyle = PALETTE.stageStroke;
+      context.lineWidth = 1.5;
+      context.stroke();
+
+      // Prototype anchors inside Few-Shot stage
+      if (i === 2) {
+        prototypes.forEach((pt) => {
+          pt.pulse = Math.max(0, pt.pulse - 0.025);
+          context.beginPath();
+          context.arc(pt.x, pt.y, 11 + pt.pulse * 6, 0, Math.PI * 2);
+          context.strokeStyle = pt.color;
+          context.globalAlpha = 0.25 + pt.pulse * 0.4;
+          context.lineWidth = 1.5;
+          context.stroke();
+
+          context.beginPath();
+          context.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2);
+          context.fillStyle = pt.color;
+          context.globalAlpha = 0.85;
+          context.fill();
+          context.globalAlpha = 1;
+        });
+      }
+    });
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = PALETTE.bg;
+    ctx.fillRect(0, 0, width, height);
+
+    const layout = getLayout();
+    drawPipeline(ctx, layout);
+
+    point.update(layout);
+    point.draw(ctx);
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+
+// Parallel voting
+(() => {
+  const canvas = document.getElementById("parallelCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  const PALETTE = {
+    bg: "#ffffff",
+    track: "#e5e9f0",
+    stageFill: "#fafbfd",
+    stageStroke: "#dce2ec",
+    label: "#334155",
+    blue: "#2946b8",   // class +1 / safe
+    red: "#d92d20",    // class -1 / threat
+    gray: "#8c95a6"    // neutral / 0
+  };
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    width = Math.max(rect.width, 1);
+    height = Math.max(rect.height, 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(resize).observe(canvas);
+  }
+  resize();
+
+  function getLayout() {
+    const padX = width * 0.09;
+    const usableW = width - padX * 2;
+    const midY = height * 0.52;
+
+    const inputNode = { x: padX + usableW * 0.08, y: midY };
+    const splitNode = { x: padX + usableW * 0.22, y: midY };
+
+    const boxW = usableW * 0.24;
+    const boxH = Math.min(height * 0.19, 104);
+    const boxX = padX + usableW * 0.38;
+    const rowGap = Math.min(height * 0.26, 146);
+
+    const models = [
+      { x: boxX, y: midY - rowGap - boxH * 0.5, w: boxW, h: boxH, cy: midY - rowGap, label: "SVM" },
+      { x: boxX, y: midY - boxH * 0.5,          w: boxW, h: boxH, cy: midY,          label: "XGB" },
+      { x: boxX, y: midY + rowGap - boxH * 0.5, w: boxW, h: boxH, cy: midY + rowGap, label: "Few-Shot" }
+    ];
+
+    const voteNode = {
+      x: padX + usableW * 0.78,
+      y: midY,
+      radius: 22,
+      pulse: 0,
+      activeColor: PALETTE.gray
+    };
+
+    const outputNode = { x: padX + usableW * 0.94, y: midY };
+
+    return { inputNode, splitNode, models, voteNode, outputNode };
+  }
+
+  // Scenarios showing unanimous & 2-vs-1 majority votes across [SVM, XGB, Few-Shot]
+  // 0 = Blue (+1), 1 = Red (-1), 2 = Gray (0)
+  const SCENARIOS = [
+    { votes: [0, 0, 0], winner: 0 }, // Unanimous Blue
+    { votes: [1, 1, 0], winner: 1 }, // 2-1 Majority Red
+    { votes: [0, 1, 0], winner: 0 }, // 2-1 Majority Blue
+    { votes: [2, 2, 2], winner: 2 }, // Unanimous Gray
+    { votes: [1, 1, 1], winner: 1 }  // Unanimous Red
+  ];
+  let scenarioIdx = 0;
+
+  function colorFor(type) {
+    if (type === 0) return PALETTE.blue;
+    if (type === 1) return PALETTE.red;
+    return PALETTE.gray;
+  }
+
+  function drawDot(context, x, y, r, color, ring) {
+    if (ring) {
+      context.beginPath();
+      context.arc(x, y, r + 5.5, 0, Math.PI * 2);
+      context.strokeStyle = color;
+      context.globalAlpha = 0.38;
+      context.lineWidth = 1.5;
+      context.stroke();
+    }
+    context.beginPath();
+    context.arc(x, y, r, 0, Math.PI * 2);
+    context.fillStyle = color;
+    context.globalAlpha = 0.95;
+    context.fill();
+    context.globalAlpha = 1;
+  }
+
+  class ParallelSample {
+    constructor() {
+      this.reset();
+    }
+
+    reset() {
+      const s = SCENARIOS[scenarioIdx % SCENARIOS.length];
+      scenarioIdx++;
+      this.votes = s.votes;
+      this.winner = s.winner;
+      this.progress = 0;
+      this.speed = 0.0030;
+      this.pauseTimer = 0;
+    }
+
+    update(layout) {
+      if (this.progress < 1.0) {
+        this.progress = Math.min(1.0, this.progress + this.speed);
+      } else {
+        this.pauseTimer++;
+        if (this.pauseTimer > 26) {
+          this.reset();
+        }
+      }
+
+      // Trigger pulse on voting hub when all three branches arrive
+      if (this.progress >= 0.74 && this.progress < 0.78) {
+        layout.voteNode.pulse = 1.0;
+        layout.voteNode.activeColor = colorFor(this.winner);
+      }
+    }
+
+    draw(context, layout) {
+      const { inputNode, splitNode, models, voteNode, outputNode } = layout;
+      const p = this.progress;
+
+      // Phase 1 [0.00 .. 0.16]: Single unclassified point moves to split node
+      if (p < 0.16) {
+        const t = p / 0.16;
+        const x = inputNode.x + t * (splitNode.x - inputNode.x);
+        const y = inputNode.y;
+        drawDot(context, x, y, 6.5, PALETTE.gray, false);
+        return;
+      }
+
+      // Phase 2 [0.16 .. 0.76]: Three parallel points travel through SVM, XGB, Few-Shot
+      if (p < 0.76) {
+        const t = (p - 0.16) / 0.60; // 0..1 across split -> model -> voteNode
+
+        models.forEach((m, idx) => {
+          let x = 0;
+          let y = 0;
+          let voted = false;
+
+          if (t < 0.24) {
+            // Fan out from splitNode to model entrance
+            const st = t / 0.24;
+            const ease = 1 - Math.pow(1 - st, 2);
+            x = splitNode.x + ease * (m.x - splitNode.x);
+            y = splitNode.y + ease * (m.cy - splitNode.y);
+          } else if (t < 0.72) {
+            // Evaluate inside each model box
+            const st = (t - 0.24) / 0.48;
+            x = m.x + st * m.w;
+            y = m.cy;
+            if (st >= 0.35) voted = true;
+          } else {
+            // Converge into voting aggregator
+            const st = (t - 0.72) / 0.28;
+            const ease = st * st;
+            const startX = m.x + m.w;
+            x = startX + ease * (voteNode.x - startX);
+            y = m.cy + ease * (voteNode.y - m.cy);
+            voted = true;
           }
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 12.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
+
+          const col = voted ? colorFor(this.votes[idx]) : PALETTE.gray;
+          const inVoteHandoff = t >= 0.72;
+          drawDot(context, x, y, voted ? 6.5 : 5.5, col, inVoteHandoff);
+        });
+        return;
       }
 
-      drawXgbGroup(XGB_BLUE, "#3b7ddd");
-      drawXgbGroup(XGB_RED, "#ef4444");
+      // Phase 3 [0.76 .. 1.00]: Aggregated majority decision exits voting hub
+      const t = Math.min((p - 0.76) / 0.24, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const x = voteNode.x + ease * (outputNode.x - voteNode.x);
+      const y = voteNode.y;
+      drawDot(context, x, y, 7.5, colorFor(this.winner), t < 0.45);
+    }
+  }
 
-      ctx.restore();
+  const sample = new ParallelSample();
+
+  function drawPipeline(context, layout) {
+    const { inputNode, splitNode, models, voteNode, outputNode } = layout;
+
+    // Connecting tracks
+    context.strokeStyle = PALETTE.track;
+    context.lineWidth = 2;
+    context.beginPath();
+
+    // Input -> Split
+    context.moveTo(inputNode.x, inputNode.y);
+    context.lineTo(splitNode.x, splitNode.y);
+
+    // Split -> Each Model -> Vote Hub
+    models.forEach((m) => {
+      context.moveTo(splitNode.x, splitNode.y);
+      context.lineTo(m.x, m.cy);
+      context.moveTo(m.x + m.w, m.cy);
+      context.lineTo(voteNode.x, voteNode.y);
+    });
+
+    // Vote Hub -> Output
+    context.moveTo(voteNode.x, voteNode.y);
+    context.lineTo(outputNode.x, outputNode.y);
+    context.stroke();
+
+    // Split junction dot
+    context.beginPath();
+    context.arc(splitNode.x, splitNode.y, 4.5, 0, Math.PI * 2);
+    context.fillStyle = PALETTE.gray;
+    context.fill();
+
+    // Three parallel model boxes + labels
+    models.forEach((m) => {
+      context.beginPath();
+      context.roundRect(m.x, m.y, m.w, m.h, 12);
+      context.fillStyle = PALETTE.stageFill;
+      context.fill();
+      context.strokeStyle = PALETTE.stageStroke;
+      context.lineWidth = 1.5;
+      context.stroke();
+
+      context.fillStyle = PALETTE.label;
+      context.font = "600 13px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+      context.textAlign = "center";
+      context.textBaseline = "bottom";
+      context.fillText(m.label, m.x + m.w * 0.5, m.y - 7);
+    });
+
+    // Voting aggregator node
+    voteNode.pulse = Math.max(0, voteNode.pulse - 0.028);
+
+    if (voteNode.pulse > 0) {
+      context.beginPath();
+      context.arc(voteNode.x, voteNode.y, voteNode.radius + 8 + voteNode.pulse * 8, 0, Math.PI * 2);
+      context.strokeStyle = voteNode.activeColor;
+      context.globalAlpha = voteNode.pulse * 0.45;
+      context.lineWidth = 1.8;
+      context.stroke();
+      context.globalAlpha = 1;
     }
 
-    // --- Step 3: Few-Shot Prototypical Network ---
-    function renderFewShotStep(localT, alpha) {
-      if (alpha <= 0.002) return;
-      const convergeT = easeInOutCubic(clamp01((localT - 350) / 750));
-      const protoAppearT = clamp01((localT - 950) / 420);
-      const bisectorT = easeInOutCubic(clamp01((localT - 1150) / 500));
-      const queryAppearT = clamp01((localT - 1500) / 380);
-      const vectorT = easeInOutCubic(clamp01((localT - 1750) / 550));
-      const decideT = easeInOutCubic(clamp01((localT - 2200) / 600));
+    context.beginPath();
+    context.arc(voteNode.x, voteNode.y, voteNode.radius, 0, Math.PI * 2);
+    context.fillStyle = PALETTE.stageFill;
+    context.fill();
+    context.strokeStyle = voteNode.pulse > 0.1 ? voteNode.activeColor : PALETTE.stageStroke;
+    context.lineWidth = 2;
+    context.stroke();
 
-      const qStart = { x: 332, y: 382 };
-      const qx = lerp(qStart.x, BLUE_PROTO.x, 0.25 * decideT);
-      const qy = lerp(qStart.y, BLUE_PROTO.y, 0.25 * decideT);
-
-      ctx.save();
-      ctx.globalAlpha = alpha;
-
-      if (bisectorT > 0.002) {
-        const halfLen = 295 * bisectorT;
-        ctx.save();
-        ctx.globalAlpha = 0.42 * alpha * bisectorT;
-        ctx.strokeStyle = "#444444";
-        ctx.lineWidth = 1.8;
-        ctx.setLineDash([7, 7]);
-        ctx.beginPath();
-        ctx.moveTo(PROTO_MID.x - PTX * halfLen, PROTO_MID.y - PTY * halfLen);
-        ctx.lineTo(PROTO_MID.x + PTX * halfLen, PROTO_MID.y + PTY * halfLen);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      function drawConvergence(pts, proto, color) {
-        if (convergeT <= 0.002) return;
-        ctx.save();
-        ctx.globalAlpha = 0.62 * alpha;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.8;
-        ctx.setLineDash([5, 5]);
-        for (let i = 0; i < pts.length; i++) {
-          ctx.beginPath();
-          ctx.moveTo(pts[i].x, pts[i].y);
-          ctx.lineTo(lerp(pts[i].x, proto.x, convergeT), lerp(pts[i].y, proto.y, convergeT));
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      drawConvergence(BLUE_SUPPORT, BLUE_PROTO, "#3b7ddd");
-      drawConvergence(RED_SUPPORT, RED_PROTO, "#ef4444");
-
-      if (vectorT > 0.002) {
-        ctx.save();
-        ctx.globalAlpha = (0.65 - 0.52 * decideT) * alpha;
-        ctx.strokeStyle = "#444444";
-        ctx.lineWidth = 2.0;
-        ctx.setLineDash([6, 6]);
-        ctx.beginPath();
-        ctx.moveTo(qx, qy);
-        ctx.lineTo(lerp(qx, RED_PROTO.x, vectorT), lerp(qy, RED_PROTO.y, vectorT));
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.save();
-        ctx.globalAlpha = (0.78 + 0.22 * decideT) * alpha;
-        ctx.strokeStyle = mixColor([68, 68, 68], [59, 125, 221], decideT);
-        ctx.lineWidth = 2.2 + 1.4 * decideT;
-        ctx.setLineDash([7, 5]);
-        ctx.beginPath();
-        ctx.moveTo(qx, qy);
-        ctx.lineTo(lerp(qx, BLUE_PROTO.x, vectorT), lerp(qy, BLUE_PROTO.y, vectorT));
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      for (let i = 0; i < BLUE_SUPPORT.length; i++) {
-        ctx.fillStyle = "#3b7ddd";
-        ctx.beginPath();
-        ctx.arc(BLUE_SUPPORT[i].x, BLUE_SUPPORT[i].y, 12.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      for (let i = 0; i < RED_SUPPORT.length; i++) {
-        ctx.fillStyle = "#ef4444";
-        ctx.beginPath();
-        ctx.arc(RED_SUPPORT[i].x, RED_SUPPORT[i].y, 12.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      function drawProtoMarker(proto, color) {
-        if (protoAppearT <= 0.002) return;
-        const s = easeOutBack(protoAppearT);
-        ctx.save();
-        ctx.translate(proto.x, proto.y);
-        ctx.scale(s, s);
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(0, 0, 17, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        ctx.arc(0, 0, 16.5, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.moveTo(0, -7.5);
-        ctx.lineTo(7.5, 0);
-        ctx.lineTo(0, 7.5);
-        ctx.lineTo(-7.5, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-
-      drawProtoMarker(BLUE_PROTO, "#3b7ddd");
-      drawProtoMarker(RED_PROTO, "#ef4444");
-
-      if (queryAppearT > 0.002) {
-        const qs = easeOutBack(queryAppearT);
-        ctx.save();
-        ctx.translate(qx, qy);
-        ctx.scale(qs, qs);
-        ctx.fillStyle = mixColor([68, 68, 68], [59, 125, 221], decideT);
-        ctx.beginPath();
-        ctx.arc(0, 0, lerp(9.5, 12.2, decideT), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      ctx.restore();
+    // Subtle 3-dot triad inside the voting hub (representing 3-model vote tally)
+    const triR = 6.5;
+    for (let i = 0; i < 3; i++) {
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 3;
+      const dx = voteNode.x + Math.cos(ang) * triR;
+      const dy = voteNode.y + Math.sin(ang) * triR;
+      context.beginPath();
+      context.arc(dx, dy, 2.3, 0, Math.PI * 2);
+      context.fillStyle = voteNode.pulse > 0.1 ? voteNode.activeColor : PALETTE.gray;
+      context.fill();
     }
 
-    function render(elapsedMs) {
-      if (canvas.offsetParent === null) return;
-      if (!resizeCanvas()) return;
+    context.fillStyle = PALETTE.label;
+    context.font = "600 13px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+    context.textAlign = "center";
+    context.textBaseline = "bottom";
+    context.fillText("Vote", voteNode.x, voteNode.y - voteNode.radius - 8);
+  }
 
-      const viewScale = Math.min(canvas.width, canvas.height) / SIZE;
-      const offsetX = (canvas.width - SIZE * viewScale) * 0.5;
-      const offsetY = (canvas.height - SIZE * viewScale) * 0.5;
+  function frame() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = PALETTE.bg;
+    ctx.fillRect(0, 0, width, height);
 
-      ctx.save();
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const layout = getLayout();
+    drawPipeline(ctx, layout);
 
-      ctx.translate(offsetX, offsetY);
-      ctx.scale(viewScale, viewScale);
+    sample.update(layout);
+    sample.draw(ctx, layout);
 
-      const t = elapsedMs % LOOP_DURATION;
-      const stepIndex = Math.min(2, Math.floor(t / STAGE_MS));
-      const localT = t - stepIndex * STAGE_MS;
+    requestAnimationFrame(frame);
+  }
 
-      const fadeIn = easeOutCubic(clamp01(localT / 260));
-      const fadeOut = 1 - easeInOutCubic(clamp01((localT - (STAGE_MS - 320)) / 320));
-      const stepAlpha = fadeIn * fadeOut;
+  requestAnimationFrame(frame);
+})();
 
-      drawAxes(0.88);
-      drawStageBadge(stepIndex, stepAlpha);
+// Confidence
+(() => {
+  const canvas = document.getElementById("routedCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
 
-      if (stepIndex === 0) {
-        renderSvmStep(localT, stepAlpha);
-      } else if (stepIndex === 1) {
-        renderXgbStep(localT, stepAlpha);
-      } else {
-        renderFewShotStep(localT, stepAlpha);
-      }
+  const PALETTE = {
+    bg: "#ffffff",
+    track: "#e5e9f0",
+    bypass: "#cbd5e1",
+    stageFill: "#fafbfd",
+    stageStroke: "#dce2ec",
+    label: "#334155",
+    blue: "#2946b8",   // class +1 / safe
+    red: "#d92d20",    // class -1 / threat
+    gray: "#8c95a6"    // neutral / 0
+  };
 
-      ctx.restore();
-    }
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
 
-    let startTime = null;
-    function loop(now) {
-      if (startTime === null) startTime = now;
-      render(now - startTime);
-      requestAnimationFrame(loop);
-    }
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    width = Math.max(rect.width, 1);
+    height = Math.max(rect.height, 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
 
-    window.addEventListener("resize", resizeCanvas);
-    requestAnimationFrame(loop);
-  })();
-  //parallel voting
-  (function () {
-    const canvas = document.getElementById("votingCanvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+  window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(resize).observe(canvas);
+  }
+  resize();
 
-    const SIZE = 800;
-    const PLOT = {
-      left: 76,
-      right: 722,
-      top: 84,
-      bottom: 724
-    };
+  function getLayout() {
+    const padX = width * 0.08;
+    const usableW = width - padX * 2;
+    const stationW = usableW * 0.19;
+    const gapW = (usableW - stationW * 3 - usableW * 0.08) / 2;
+    const stationH = Math.min(height * 0.44, 250);
+    const topY = height * 0.36;
+    const midY = topY + stationH * 0.5;
 
-    const LOOP_DURATION = 7500;
+    const s1 = { x: padX, y: topY, w: stationW, h: stationH, cy: midY, label: "SVM" };
+    const s2 = { x: padX + stationW + gapW, y: topY, w: stationW, h: stationH, cy: midY, label: "XGB" };
+    const s3 = { x: padX + (stationW + gapW) * 2, y: topY, w: stationW, h: stationH, cy: midY, label: "Few-Shot" };
 
-    // Query point positioned near the decision overlap (2 Blue votes vs 1 Red vote)
-    const QUERY = { x: 405, y: 425 };
+    // High-confidence bypass lanes above the main cascade
+    const lane1Y = topY - Math.min(height * 0.14, 78);
+    const lane2Y = topY - Math.min(height * 0.07, 40);
 
-    // SVM reference geometry
-    const M = { x: 400, y: 400 };
-    const INV_SQRT2 = Math.SQRT1_2;
-    const U = { x: INV_SQRT2, y: -INV_SQRT2 };
-    const N = { x: -INV_SQRT2, y: -INV_SQRT2 };
-    const HALF_MARGIN = 64 * Math.SQRT2;
-    const LINE_HALF_LEN = 320;
+    const exitNode = { x: width - padX, y: midY };
 
-    // XGBoost staircase geometry
-    const X1 = 310;
-    const X2 = 455;
-    const X3 = 585;
-    const Y1 = 490;
-    const Y2 = 345;
-    const Y3 = 215;
-
-    // Few-Shot prototype geometry
-    const BLUE_PROTO = { x: 240, y: 235 };
-    const RED_PROTO = { x: 552, y: 550 };
-    const PROTO_MID = {
-      x: (BLUE_PROTO.x + RED_PROTO.x) * 0.5,
-      y: (BLUE_PROTO.y + RED_PROTO.y) * 0.5
-    };
-    const PDX = RED_PROTO.x - BLUE_PROTO.x;
-    const PDY = RED_PROTO.y - BLUE_PROTO.y;
-    const PDIST = Math.hypot(PDX, PDY);
-    const PTX = PDY / PDIST;
-    const PTY = -(PDX / PDIST);
-
-    // Parallel model votes: SVM -> Blue, XGBoost -> Blue, Few-Shot -> Red
-    const VOTES = [
-      { label: "SVM", color: "#3b7ddd", target: { x: 336, y: 336 }, slotX: 525, delay: 1350 },
-      { label: "XGB", color: "#3b7ddd", target: { x: 395, y: 440 }, slotX: 615, delay: 1650 },
-      { label: "FS", color: "#ef4444", target: RED_PROTO, slotX: 705, delay: 1950 }
+    const prototypes = [
+      { x: s3.x + s3.w * 0.72, y: s3.y + s3.h * 0.25, color: PALETTE.blue, pulse: 0 },
+      { x: s3.x + s3.w * 0.72, y: s3.y + s3.h * 0.50, color: PALETTE.gray, pulse: 0 },
+      { x: s3.x + s3.w * 0.72, y: s3.y + s3.h * 0.75, color: PALETTE.red,  pulse: 0 }
     ];
 
-    function clamp01(v) {
-      return v < 0 ? 0 : v > 1 ? 1 : v;
+    return { s1, s2, s3, lane1Y, lane2Y, exitNode, prototypes };
+  }
+
+  // Route modes:
+  // "svm_exit" -> confident after SVM, bypasses XGB & Few-Shot
+  // "xgb_exit" -> passes SVM -> XGB, confident after XGB, bypasses Few-Shot
+  // "fewshot"  -> passes SVM -> XGB -> Few-Shot
+  const CASES = [
+    { route: "svm_exit", type: 0 }, // Blue early exit at SVM
+    { route: "xgb_exit", type: 1 }, // Red exit at XGB
+    { route: "fewshot",  type: 1 }, // Red reaches Few-Shot
+    { route: "svm_exit", type: 1 }, // Red early exit at SVM
+    { route: "xgb_exit", type: 0 }, // Blue exit at XGB
+    { route: "fewshot",  type: 0 }  // Blue reaches Few-Shot
+  ];
+  let caseIdx = 0;
+
+  function colorFor(type) {
+    if (type === 0) return PALETTE.blue;
+    if (type === 1) return PALETTE.red;
+    return PALETTE.gray;
+  }
+
+  class RoutedPoint {
+    constructor() {
+      this.reset();
     }
 
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    reset() {
+      const c = CASES[caseIdx % CASES.length];
+      caseIdx++;
+      this.route = c.route;
+      this.trueType = c.type;
+      this.currentType = 2; // starts gray
+      this.progress = 0;
+      this.speed = 0.0028;
+      this.pauseTimer = 0;
+      this.x = 0;
+      this.y = 0;
+      this.inHandoff = false;
     }
 
-    function easeOutCubic(t) {
-      return 1 - Math.pow(1 - t, 3);
-    }
-
-    function easeOutBack(t) {
-      const c1 = 1.70158;
-      const c3 = c1 + 1;
-      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-    }
-
-    function lerp(a, b, t) {
-      return a + (b - a) * t;
-    }
-
-    function mixColor(rgbA, rgbB, t) {
-      const r = Math.round(lerp(rgbA[0], rgbB[0], t));
-      const g = Math.round(lerp(rgbA[1], rgbB[1], t));
-      const b = Math.round(lerp(rgbA[2], rgbB[2], t));
-      return "rgb(" + r + "," + g + "," + b + ")";
-    }
-
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return false;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(rect.width * dpr));
-      const h = Math.max(1, Math.round(rect.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-      return true;
-    }
-
-    function drawAxes(alpha) {
-      if (alpha <= 0.002) return;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.strokeStyle = "#555555";
-      ctx.fillStyle = "#555555";
-      ctx.lineWidth = 3;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.left, PLOT.bottom);
-      ctx.lineTo(PLOT.left, 78);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.left, 58);
-      ctx.lineTo(PLOT.left - 9, 82);
-      ctx.lineTo(PLOT.left + 9, 82);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.left, PLOT.bottom);
-      ctx.lineTo(PLOT.right, PLOT.bottom);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.right + 20, PLOT.bottom);
-      ctx.lineTo(PLOT.right - 4, PLOT.bottom - 9);
-      ctx.lineTo(PLOT.right - 4, PLOT.bottom + 9);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    function drawSimultaneousBoundaries(t, alpha) {
-      if (alpha <= 0.002) return;
-      const showT = easeOutCubic(clamp01(t / 700));
-
-      ctx.save();
-      ctx.globalAlpha = alpha * showT;
-
-      // 1. SVM margin band & hyperplane
-      ctx.save();
-      ctx.globalAlpha = 0.45 * alpha * showT;
-      ctx.fillStyle = "#f1f5f9";
-      ctx.beginPath();
-      ctx.moveTo(M.x - U.x * LINE_HALF_LEN + N.x * HALF_MARGIN, M.y - U.y * LINE_HALF_LEN + N.y * HALF_MARGIN);
-      ctx.lineTo(M.x + U.x * LINE_HALF_LEN + N.x * HALF_MARGIN, M.y + U.y * LINE_HALF_LEN + N.y * HALF_MARGIN);
-      ctx.lineTo(M.x + U.x * LINE_HALF_LEN - N.x * HALF_MARGIN, M.y + U.y * LINE_HALF_LEN - N.x * HALF_MARGIN);
-      ctx.lineTo(M.x - U.x * LINE_HALF_LEN - N.x * HALF_MARGIN, M.y - U.y * LINE_HALF_LEN - N.y * HALF_MARGIN);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.globalAlpha = 0.55 * alpha * showT;
-      ctx.strokeStyle = "#1e293b";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(M.x - U.x * LINE_HALF_LEN, M.y - U.y * LINE_HALF_LEN);
-      ctx.lineTo(M.x + U.x * LINE_HALF_LEN, M.y + U.y * LINE_HALF_LEN);
-      ctx.stroke();
-      ctx.restore();
-
-      // 2. XGBoost staircase boundary
-      ctx.save();
-      ctx.globalAlpha = 0.52 * alpha * showT;
-      ctx.strokeStyle = "#64748b";
-      ctx.lineWidth = 2.0;
-      ctx.setLineDash([7, 6]);
-      ctx.beginPath();
-      ctx.moveTo(PLOT.left, PLOT.bottom);
-      ctx.lineTo(X1, PLOT.bottom);
-      ctx.lineTo(X1, Y1);
-      ctx.lineTo(X2, Y1);
-      ctx.lineTo(X2, Y2);
-      ctx.lineTo(X3, Y2);
-      ctx.lineTo(X3, Y3);
-      ctx.lineTo(PLOT.right, Y3);
-      ctx.stroke();
-      ctx.restore();
-
-      // 3. Few-Shot Voronoi bisector & prototypes
-      ctx.save();
-      ctx.globalAlpha = 0.42 * alpha * showT;
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 1.8;
-      ctx.setLineDash([5, 5]);
-      ctx.beginPath();
-      ctx.moveTo(PROTO_MID.x - PTX * 260, PROTO_MID.y - PTY * 260);
-      ctx.lineTo(PROTO_MID.x + PTX * 260, PROTO_MID.y + PTY * 260);
-      ctx.stroke();
-      ctx.restore();
-
-      const protos = [
-        { pt: BLUE_PROTO, color: "#3b7ddd" },
-        { pt: RED_PROTO, color: "#ef4444" }
-      ];
-      for (let i = 0; i < protos.length; i++) {
-        ctx.save();
-        ctx.globalAlpha = 0.85 * alpha * showT;
-        ctx.strokeStyle = protos[i].color;
-        ctx.fillStyle = protos[i].color;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.arc(protos[i].pt.x, protos[i].pt.y, 14, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(protos[i].pt.x, protos[i].pt.y, 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      ctx.restore();
-    }
-
-    function drawParallelRaysAndVotes(t, decideT, alpha) {
-      if (alpha <= 0.002) return;
-
-      for (let i = 0; i < VOTES.length; i++) {
-        const v = VOTES[i];
-        const rayT = easeInOutCubic(clamp01((t - 800) / 700));
-        const voteLockT = easeOutBack(clamp01((t - v.delay) / 420));
-
-        if (rayT > 0.002) {
-          const tx = lerp(QUERY.x, v.target.x, rayT);
-          const ty = lerp(QUERY.y, v.target.y, rayT);
-
-          ctx.save();
-          ctx.globalAlpha = (0.35 + 0.45 * voteLockT) * alpha;
-          ctx.strokeStyle = voteLockT > 0.1 ? v.color : "#64748b";
-          ctx.lineWidth = 2.0 + 1.2 * voteLockT;
-          ctx.setLineDash([6, 5]);
-          ctx.beginPath();
-          ctx.moveTo(QUERY.x, QUERY.y);
-          ctx.lineTo(tx, ty);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Top-right parallel vote ballot slots
-        const slotY = 52;
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.strokeStyle = "#cbd5e1";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(v.slotX, slotY, 15, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.font = "600 12px system-ui, -apple-system, sans-serif";
-        ctx.fillStyle = "#475569";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(v.label, v.slotX, slotY + 25);
-
-        if (voteLockT > 0.002) {
-          const s = easeOutBack(voteLockT);
-          ctx.save();
-          ctx.translate(v.slotX, slotY);
-          ctx.scale(s, s);
-          ctx.fillStyle = v.color;
-          ctx.beginPath();
-          ctx.arc(0, 0, 12.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        ctx.restore();
-      }
-
-      // Majority consensus pulse ring on query point (2 Blue vs 1 Red -> Blue)
-      if (decideT > 0.002) {
-        const pulse = 1 + 0.08 * Math.sin((t / 420) * Math.PI * 2);
-        ctx.save();
-        ctx.globalAlpha = 0.45 * decideT * alpha;
-        ctx.strokeStyle = "#3b7ddd";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(QUERY.x, QUERY.y, 24 * decideT * pulse, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
-
-    function drawQuery(t, decideT, alpha) {
-      if (alpha <= 0.002) return;
-      const appearT = easeOutBack(clamp01(t / 450));
-      if (appearT <= 0.002) return;
-
-      const fill = mixColor([68, 68, 68], [59, 125, 221], decideT);
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.translate(QUERY.x, QUERY.y);
-      ctx.scale(appearT, appearT);
-
-      ctx.strokeStyle = "#1e293b";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.arc(0, 0, 16.5, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = fill;
-      ctx.beginPath();
-      ctx.arc(0, 0, 12.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    function render(elapsedMs) {
-      if (canvas.offsetParent === null) return;
-      if (!resizeCanvas()) return;
-
-      const viewScale = Math.min(canvas.width, canvas.height) / SIZE;
-      const offsetX = (canvas.width - SIZE * viewScale) * 0.5;
-      const offsetY = (canvas.height - SIZE * viewScale) * 0.5;
-
-      ctx.save();
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.translate(offsetX, offsetY);
-      ctx.scale(viewScale, viewScale);
-
-      const t = elapsedMs % LOOP_DURATION;
-      const resetFade = 1 - easeInOutCubic(clamp01((t - 6200) / 1150));
-      const decideT = easeInOutCubic(clamp01((t - 2550) / 850));
-
-      drawAxes(0.88);
-      drawSimultaneousBoundaries(t, resetFade);
-      drawParallelRaysAndVotes(t, decideT, resetFade);
-      drawQuery(t, decideT, resetFade);
-
-      ctx.restore();
-    }
-
-    let startTime = null;
-    function loop(now) {
-      if (startTime === null) startTime = now;
-      render(now - startTime);
-      requestAnimationFrame(loop);
-    }
-
-    window.addEventListener("resize", resizeCanvas);
-    requestAnimationFrame(loop);
-  })();
-  //confidence
-  (function () {
-    const canvas = document.getElementById("routingCanvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const SIZE = 800;
-    const PLOT = {
-      left: 76,
-      right: 722,
-      top: 84,
-      bottom: 724
-    };
-
-    const LOOP_DURATION = 8000;
-    const HALF_CYCLE = LOOP_DURATION * 0.5;
-
-    // Boundary line & confidence buffer band
-    const M = { x: 400, y: 400 };
-    const INV_SQRT2 = Math.SQRT1_2;
-    const U = { x: INV_SQRT2, y: -INV_SQRT2 };
-    const N = { x: -INV_SQRT2, y: -INV_SQRT2 };
-    const CONF_BAND = 78;
-    const LINE_HALF_LEN = 320;
-
-    // High-confidence query (exits early -> Blue) vs. low-confidence query (escalates -> Red)
-    const HIGH_CONF_QUERY = { x: 225, y: 235, rgb: [59, 125, 221] };
-    const LOW_CONF_QUERY = { x: 418, y: 422, rgb: [239, 68, 68] };
-    const ESCALATE_TARGET = { x: 545, y: 535 };
-
-    function clamp01(v) {
-      return v < 0 ? 0 : v > 1 ? 1 : v;
-    }
-
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    function easeOutCubic(t) {
-      return 1 - Math.pow(1 - t, 3);
-    }
-
-    function easeOutBack(t) {
-      const c1 = 1.70158;
-      const c3 = c1 + 1;
-      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-    }
-
-    function lerp(a, b, t) {
-      return a + (b - a) * t;
-    }
-
-    function mixColor(rgbA, rgbB, t) {
-      const r = Math.round(lerp(rgbA[0], rgbB[0], t));
-      const g = Math.round(lerp(rgbA[1], rgbB[1], t));
-      const b = Math.round(lerp(rgbA[2], rgbB[2], t));
-      return "rgb(" + r + "," + g + "," + b + ")";
-    }
-
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return false;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(rect.width * dpr));
-      const h = Math.max(1, Math.round(rect.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-      return true;
-    }
-
-    function drawAxes(alpha) {
-      if (alpha <= 0.002) return;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.strokeStyle = "#555555";
-      ctx.fillStyle = "#555555";
-      ctx.lineWidth = 3;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.left, PLOT.bottom);
-      ctx.lineTo(PLOT.left, 78);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.left, 58);
-      ctx.lineTo(PLOT.left - 9, 82);
-      ctx.lineTo(PLOT.left + 9, 82);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.left, PLOT.bottom);
-      ctx.lineTo(PLOT.right, PLOT.bottom);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(PLOT.right + 20, PLOT.bottom);
-      ctx.lineTo(PLOT.right - 4, PLOT.bottom - 9);
-      ctx.lineTo(PLOT.right - 4, PLOT.bottom + 9);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    function drawModeBadge(isEscalate, alpha) {
-      if (alpha <= 0.002) return;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.font = "600 18px system-ui, -apple-system, sans-serif";
-      ctx.fillStyle = isEscalate ? "#ef4444" : "#1e293b";
-      ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
-      ctx.fillText(isEscalate ? "Route -> Next Stage" : "Early Exit", PLOT.right, 52);
-      ctx.restore();
-    }
-
-    function drawConfidenceZone(alpha) {
-      if (alpha <= 0.002) return;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-
-      // Low-confidence threshold band around boundary
-      ctx.fillStyle = "#f1f5f9";
-      ctx.beginPath();
-      ctx.moveTo(M.x - U.x * LINE_HALF_LEN + N.x * CONF_BAND, M.y - U.y * LINE_HALF_LEN + N.y * CONF_BAND);
-      ctx.lineTo(M.x + U.x * LINE_HALF_LEN + N.x * CONF_BAND, M.y + U.y * LINE_HALF_LEN + N.y * CONF_BAND);
-      ctx.lineTo(M.x + U.x * LINE_HALF_LEN - N.x * CONF_BAND, M.y + U.y * LINE_HALF_LEN - N.y * CONF_BAND);
-      ctx.lineTo(M.x - U.x * LINE_HALF_LEN - N.x * CONF_BAND, M.y - U.y * LINE_HALF_LEN - N.y * CONF_BAND);
-      ctx.closePath();
-      ctx.fill();
-
-      // Confidence threshold dashed edges
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 1.8;
-      ctx.setLineDash([6, 6]);
-      ctx.beginPath();
-      ctx.moveTo(M.x - U.x * LINE_HALF_LEN + N.x * CONF_BAND, M.y - U.y * LINE_HALF_LEN + N.y * CONF_BAND);
-      ctx.lineTo(M.x + U.x * LINE_HALF_LEN + N.x * CONF_BAND, M.y + U.y * LINE_HALF_LEN + N.y * CONF_BAND);
-      ctx.moveTo(M.x - U.x * LINE_HALF_LEN - N.x * CONF_BAND, M.y - U.y * LINE_HALF_LEN - N.y * CONF_BAND);
-      ctx.lineTo(M.x + U.x * LINE_HALF_LEN - N.x * CONF_BAND, M.y + U.y * LINE_HALF_LEN - N.y * CONF_BAND);
-      ctx.stroke();
-
-      // Primary boundary line
-      ctx.setLineDash([]);
-      ctx.strokeStyle = "#1e293b";
-      ctx.lineWidth = 2.8;
-      ctx.beginPath();
-      ctx.moveTo(M.x - U.x * LINE_HALF_LEN, M.y - U.y * LINE_HALF_LEN);
-      ctx.lineTo(M.x + U.x * LINE_HALF_LEN, M.y + U.y * LINE_HALF_LEN);
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    function renderEarlyExitScenario(localT, alpha) {
-      if (alpha <= 0.002) return;
-      const appearT = easeOutBack(clamp01(localT / 450));
-      const exitT = easeInOutCubic(clamp01((localT - 1100) / 850));
-
-      ctx.save();
-      ctx.globalAlpha = alpha;
-
-      // Early-exit vector to upper-left exit port
-      if (exitT > 0.002) {
-        const endX = lerp(HIGH_CONF_QUERY.x, 130, exitT);
-        const endY = lerp(HIGH_CONF_QUERY.y, 130, exitT);
-        ctx.strokeStyle = "#3b7ddd";
-        ctx.lineWidth = 2.4;
-        ctx.setLineDash([6, 5]);
-        ctx.beginPath();
-        ctx.moveTo(HIGH_CONF_QUERY.x, HIGH_CONF_QUERY.y);
-        ctx.lineTo(endX, endY);
-        ctx.stroke();
-
-        // Exit ring marker
-        ctx.setLineDash([]);
-        ctx.strokeStyle = "#3b7ddd";
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.arc(130, 130, 18 * exitT, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      if (appearT > 0.002) {
-        ctx.save();
-        ctx.translate(HIGH_CONF_QUERY.x, HIGH_CONF_QUERY.y);
-        ctx.scale(appearT, appearT);
-        ctx.fillStyle = mixColor([68, 68, 68], HIGH_CONF_QUERY.rgb, exitT);
-        ctx.beginPath();
-        ctx.arc(0, 0, 12.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      ctx.restore();
-    }
-
-    function renderEscalateScenario(localT, alpha) {
-      if (alpha <= 0.002) return;
-      const appearT = easeOutBack(clamp01(localT / 450));
-      const routeT = easeInOutCubic(clamp01((localT - 1050) / 1000));
-      const resolveT = easeInOutCubic(clamp01((localT - 2050) / 650));
-
-      const qx = lerp(LOW_CONF_QUERY.x, ESCALATE_TARGET.x, routeT);
-      const qy = lerp(LOW_CONF_QUERY.y, ESCALATE_TARGET.y, routeT);
-
-      ctx.save();
-      ctx.globalAlpha = alpha;
-
-      // Routing trajectory into deeper stage region
-      if (routeT > 0.002) {
-        ctx.strokeStyle = "#ef4444";
-        ctx.lineWidth = 2.2;
-        ctx.setLineDash([6, 5]);
-        ctx.beginPath();
-        ctx.moveTo(LOW_CONF_QUERY.x, LOW_CONF_QUERY.y);
-        ctx.lineTo(qx, qy);
-        ctx.stroke();
-
-        // Refined stage boundary arc near escalated target
-        ctx.setLineDash([]);
-        ctx.strokeStyle = "#444444";
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.moveTo(470, 620);
-        ctx.lineTo(630, 460);
-        ctx.stroke();
-      }
-
-      if (appearT > 0.002) {
-        ctx.save();
-        ctx.translate(qx, qy);
-        ctx.scale(appearT, appearT);
-
-        // Uncertainty ring while inside low-confidence band
-        const ringAlpha = 1 - routeT * 0.7;
-        if (ringAlpha > 0.02) {
-          ctx.globalAlpha = alpha * ringAlpha;
-          ctx.strokeStyle = "#64748b";
-          ctx.lineWidth = 2.0;
-          ctx.beginPath();
-          ctx.arc(0, 0, 17, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = mixColor([68, 68, 68], LOW_CONF_QUERY.rgb, resolveT);
-        ctx.beginPath();
-        ctx.arc(0, 0, 12.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      ctx.restore();
-    }
-
-    function render(elapsedMs) {
-      if (canvas.offsetParent === null) return;
-      if (!resizeCanvas()) return;
-
-      const viewScale = Math.min(canvas.width, canvas.height) / SIZE;
-      const offsetX = (canvas.width - SIZE * viewScale) * 0.5;
-      const offsetY = (canvas.height - SIZE * viewScale) * 0.5;
-
-      ctx.save();
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.translate(offsetX, offsetY);
-      ctx.scale(viewScale, viewScale);
-
-      const t = elapsedMs % LOOP_DURATION;
-      const isEscalate = t >= HALF_CYCLE;
-      const localT = isEscalate ? t - HALF_CYCLE : t;
-
-      const fadeIn = easeOutCubic(clamp01(localT / 260));
-      const fadeOut = 1 - easeInOutCubic(clamp01((localT - (HALF_CYCLE - 420)) / 420));
-      const sceneAlpha = fadeIn * fadeOut;
-
-      drawAxes(0.88);
-      drawConfidenceZone(sceneAlpha);
-      drawModeBadge(isEscalate, sceneAlpha);
-
-      if (isEscalate) {
-        renderEscalateScenario(localT, sceneAlpha);
+    update(layout) {
+      const { s1, s2, s3, lane1Y, lane2Y, exitNode, prototypes } = layout;
+
+      if (this.progress < 1.0) {
+        this.progress = Math.min(1.0, this.progress + this.speed);
       } else {
-        renderEarlyExitScenario(localT, sceneAlpha);
+        this.pauseTimer++;
+        if (this.pauseTimer > 28) {
+          this.reset();
+        }
       }
 
-      ctx.restore();
+      const p = this.progress;
+      this.inHandoff = false;
+
+      // Stage 1 (SVM): [0.00 .. 0.28]
+      if (p < 0.28) {
+        const t = p / 0.28;
+        this.x = (s1.x - 30) + t * (s1.w + 30);
+        this.y = s1.cy;
+        if (t >= 0.55) this.currentType = this.trueType;
+        return;
+      }
+
+      // CASE 1: Early exit right after SVM [0.28 .. 1.00]
+      if (this.route === "svm_exit") {
+        if (p < 0.44) {
+          // Rise to upper confidence bypass lane
+          const t = (p - 0.28) / 0.16;
+          const sx = s1.x + s1.w;
+          const ex = s2.x + s2.w * 0.5;
+          this.x = sx + t * (ex - sx);
+          this.y = s1.cy + (1 - Math.cos(t * Math.PI * 0.5)) * (lane1Y - s1.cy);
+          this.inHandoff = true;
+        } else if (p < 0.78) {
+          // Travel along upper bypass above XGB and Few-Shot
+          const t = (p - 0.44) / 0.34;
+          const sx = s2.x + s2.w * 0.5;
+          const ex = s3.x + s3.w * 0.6;
+          this.x = sx + t * (ex - sx);
+          this.y = lane1Y;
+        } else {
+          // Route down to final exit
+          const t = Math.min((p - 0.78) / 0.22, 1);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const sx = s3.x + s3.w * 0.6;
+          this.x = sx + ease * (exitNode.x - sx);
+          this.y = lane1Y + ease * (exitNode.y - lane1Y);
+          this.inHandoff = t < 0.4;
+        }
+        return;
+      }
+
+      // Otherwise move from SVM -> XGB [0.28 .. 0.42]
+      if (p < 0.42) {
+        const t = (p - 0.28) / 0.14;
+        const sx = s1.x + s1.w;
+        this.x = sx + t * (s2.x - sx);
+        this.y = s1.cy;
+        this.inHandoff = true;
+        return;
+      }
+
+      // Stage 2 (XGB): [0.42 .. 0.64]
+      if (p < 0.64) {
+        const t = (p - 0.42) / 0.22;
+        this.x = s2.x + t * s2.w;
+        this.y = s2.cy;
+        this.currentType = this.trueType;
+        return;
+      }
+
+      // CASE 2: Exit after XGB [0.64 .. 1.00]
+      if (this.route === "xgb_exit") {
+        if (p < 0.76) {
+          // Lift to mid confidence bypass lane
+          const t = (p - 0.64) / 0.12;
+          const sx = s2.x + s2.w;
+          const ex = s3.x + s3.w * 0.25;
+          this.x = sx + t * (ex - sx);
+          this.y = s2.cy + (1 - Math.cos(t * Math.PI * 0.5)) * (lane2Y - s2.cy);
+          this.inHandoff = true;
+        } else if (p < 0.88) {
+          // Traverse across Few-Shot top bypass
+          const t = (p - 0.76) / 0.12;
+          const sx = s3.x + s3.w * 0.25;
+          const ex = s3.x + s3.w * 0.75;
+          this.x = sx + t * (ex - sx);
+          this.y = lane2Y;
+        } else {
+          // Descend to final exit
+          const t = Math.min((p - 0.88) / 0.12, 1);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const sx = s3.x + s3.w * 0.75;
+          this.x = sx + ease * (exitNode.x - sx);
+          this.y = lane2Y + ease * (exitNode.y - lane2Y);
+          this.inHandoff = t < 0.5;
+        }
+        return;
+      }
+
+      // CASE 3: Low confidence -> pass to Few-Shot [0.64 .. 1.00]
+      if (p < 0.74) {
+        const t = (p - 0.64) / 0.10;
+        const sx = s2.x + s2.w;
+        this.x = sx + t * (s3.x - sx);
+        this.y = s2.cy;
+        this.inHandoff = true;
+      } else if (p < 0.90) {
+        // Converge toward prototype anchor inside Few-Shot
+        const t = (p - 0.74) / 0.16;
+        const ease = 1 - Math.pow(1 - t, 3);
+        const target = prototypes[this.trueType];
+        this.x = s3.x + ease * (target.x - s3.x);
+        this.y = s3.cy + ease * (target.y - s3.cy);
+        if (t > 0.85) prototypes[this.trueType].pulse = 1.0;
+      } else {
+        // Exit from prototype to final output
+        const t = Math.min((p - 0.90) / 0.10, 1);
+        const ease = 1 - Math.pow(1 - t, 2);
+        const target = prototypes[this.trueType];
+        this.x = target.x + ease * (exitNode.x - target.x);
+        this.y = target.y + ease * (exitNode.y - target.y);
+      }
     }
 
-    let startTime = null;
-    function loop(now) {
-      if (startTime === null) startTime = now;
-      render(now - startTime);
-      requestAnimationFrame(loop);
-    }
+    draw(context) {
+      const col = colorFor(this.currentType);
+      const r = 6.5;
 
-    window.addEventListener("resize", resizeCanvas);
-    requestAnimationFrame(loop);
-  })();
+      if (this.inHandoff) {
+        context.beginPath();
+        context.arc(this.x, this.y, r + 5.5, 0, Math.PI * 2);
+        context.strokeStyle = col;
+        context.globalAlpha = 0.38;
+        context.lineWidth = 1.5;
+        context.stroke();
+      }
+
+      context.beginPath();
+      context.arc(this.x, this.y, r, 0, Math.PI * 2);
+      context.fillStyle = col;
+      context.globalAlpha = 0.95;
+      context.fill();
+      context.globalAlpha = 1;
+    }
+  }
+
+  const pt = new RoutedPoint();
+
+  function drawPipeline(context, layout) {
+    const { s1, s2, s3, lane1Y, lane2Y, exitNode, prototypes } = layout;
+    const stages = [s1, s2, s3];
+
+    // Main sequential cascade tracks
+    context.strokeStyle = PALETTE.track;
+    context.lineWidth = 2;
+    context.beginPath();
+    context.moveTo(s1.x - 30, s1.cy);
+    context.lineTo(s1.x, s1.cy);
+    context.moveTo(s1.x + s1.w, s1.cy);
+    context.lineTo(s2.x, s2.cy);
+    context.moveTo(s2.x + s2.w, s2.cy);
+    context.lineTo(s3.x, s3.cy);
+    context.moveTo(s3.x + s3.w, s3.cy);
+    context.lineTo(exitNode.x, exitNode.y);
+    context.stroke();
+
+    // Confidence bypass paths (dashed so they read as conditional routing)
+    context.save();
+    context.strokeStyle = PALETTE.bypass;
+    context.lineWidth = 1.6;
+    context.setLineDash([5, 5]);
+
+    // SVM early-exit bypass
+    context.beginPath();
+    context.moveTo(s1.x + s1.w, s1.cy);
+    context.quadraticCurveTo(s1.x + s1.w + 18, lane1Y, s2.x + s2.w * 0.5, lane1Y);
+    context.lineTo(s3.x + s3.w * 0.6, lane1Y);
+    context.quadraticCurveTo(exitNode.x - 10, lane1Y, exitNode.x, exitNode.y);
+    context.stroke();
+
+    // XGB mid-exit bypass
+    context.beginPath();
+    context.moveTo(s2.x + s2.w, s2.cy);
+    context.quadraticCurveTo(s2.x + s2.w + 16, lane2Y, s3.x + s3.w * 0.25, lane2Y);
+    context.lineTo(s3.x + s3.w * 0.75, lane2Y);
+    context.quadraticCurveTo(exitNode.x - 8, lane2Y, exitNode.x, exitNode.y);
+    context.stroke();
+    context.restore();
+
+    // Stage boxes & labels
+    stages.forEach((s, i) => {
+      context.fillStyle = PALETTE.label;
+      context.font = "600 13px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+      context.textAlign = "center";
+      context.textBaseline = "bottom";
+      context.fillText(s.label, s.x + s.w * 0.5, s.y - 8);
+
+      context.beginPath();
+      context.roundRect(s.x, s.y, s.w, s.h, 12);
+      context.fillStyle = PALETTE.stageFill;
+      context.fill();
+      context.strokeStyle = PALETTE.stageStroke;
+      context.lineWidth = 1.5;
+      context.stroke();
+
+      // Prototype anchors inside Few-Shot
+      if (i === 2) {
+        prototypes.forEach((p) => {
+          p.pulse = Math.max(0, p.pulse - 0.025);
+          context.beginPath();
+          context.arc(p.x, p.y, 10 + p.pulse * 6, 0, Math.PI * 2);
+          context.strokeStyle = p.color;
+          context.globalAlpha = 0.25 + p.pulse * 0.4;
+          context.lineWidth = 1.5;
+          context.stroke();
+
+          context.beginPath();
+          context.arc(p.x, p.y, 5, 0, Math.PI * 2);
+          context.fillStyle = p.color;
+          context.globalAlpha = 0.85;
+          context.fill();
+          context.globalAlpha = 1;
+        });
+      }
+    });
+
+    // Exit terminal marker
+    context.beginPath();
+    context.arc(exitNode.x, exitNode.y, 5, 0, Math.PI * 2);
+    context.fillStyle = PALETTE.gray;
+    context.fill();
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = PALETTE.bg;
+    ctx.fillRect(0, 0, width, height);
+
+    const layout = getLayout();
+    drawPipeline(ctx, layout);
+
+    pt.update(layout);
+    pt.draw(ctx);
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();

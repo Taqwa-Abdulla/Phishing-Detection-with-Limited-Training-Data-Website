@@ -1239,3 +1239,13 @@ nav[aria-label="Primary Navigation"] a.active {
   border-bottom: 2px solid #275df5;
   padding-bottom: 2px;
 }
+  /*Main Fonts (CSS Files & Other intext CSS or Google Fonts are fallback or illustration)*/
+    *,
+    *::before,
+    *::after,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: "Newsreader", Georgia, serif !important;
+    }

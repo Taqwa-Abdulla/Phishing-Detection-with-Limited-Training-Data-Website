@@ -6,28 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact US</title>
     <link rel="icon" type="image/png" href="../media/logo.jpg">
-    <!--Style and Fonts-->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&family=Montserrat:wght@600;700;800&display=swap"
-        rel="stylesheet" />
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="../css/contact.css">
-    <!--Responsiveness and Animation-->
     <script src="../javascript/contact.js" defer></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         crossorigin="anonymous" />
 </head>
 
 <body class="bg-white text-slate-800 antialiased overflow-x-hidden">
-    <!-- Main container and sections -->
     <main class="page-container w-full flex flex-col gap-y-12 md:gap-y-20">
-        <!--nav-->
-        <header
-            class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm flex flex-wrap items-center justify-between gap-y-3 px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5">
+        <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm px-5 sm:px-10 lg:px-14 py-3.5 sm:py-5">
             <nav aria-label="Primary Navigation"
-                class="flex flex-wrap items-center gap-5 sm:gap-9 lg:gap-14 text-base sm:text-lg lg:text-xl font-medium text-[#1c4b82]">
+                class="w-full flex flex-wrap items-center gap-5 sm:gap-9 lg:gap-14 text-base sm:text-lg lg:text-xl font-medium text-[#1c4b82]">
+                <h1
+                    class="mr-auto heading-condensed hero-title text-xl leading-[2.04] text-[#1c4b82] tracking-tight pointer-events-auto text-left">
+                    Phishing Detection With Limited Training Data
+                </h1>
                 <a href="home.html" class="hover:text-[#275df5] transition-colors" aria-current="page">Home</a>
                 <a href="about.html" class="hover:text-[#275df5] transition-colors">About us</a>
                 <a href="solution.html" class="hover:text-[#275df5] transition-colors">Solution</a>
@@ -37,8 +36,7 @@
             </nav>
         </header>
         <section
-            class="w-full max-w-[75rem] mx-auto my-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">
-            <div class="msg3d-card-grid">
+class="w-full max-w-[75rem] mx-auto mt-4 mb-12 p-8 rounded-3xl bg-white shadow-[0_10px_25px_rgba(15,23,42,0.08)] border-2 border-slate-900/[0.08] relative overflow-hidden">            <div class="msg3d-card-grid">
                 <div class="msg3d-welcome-content">
                     <span class="msg3d-welcome-tag"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
                             fill="currentColor" class="bi bi-envelope-paper-heart" viewBox="0 0 16 16">
@@ -65,7 +63,6 @@
                         </span>
                     </p>
                 </div>
-
                 <div id="msg3d-artwork">
                     <svg id="msg3d-svg" viewBox="0 0 540 460" xmlns="http://www.w3.org/2000/svg">
                         <defs>
@@ -127,7 +124,6 @@
                             </filter>
                         </defs>
 
-                        <!-- Back Curved 3D Ribbons -->
                         <g id="msg3d-ribbons-group" fill="none" stroke-linecap="round" stroke-linejoin="round"
                             filter="url(#msg3d-soft-shadow)">
                             <path id="msg3d-ribbon-pink" d="M 118 34 C 86 140, 122 228, 206 260"
@@ -140,7 +136,6 @@
                                 stroke="url(#msg3d-green-tube)" stroke-width="20" />
                         </g>
 
-                        <!-- Yellow Squiggles -->
                         <g id="msg3d-squiggles-group" fill="none" stroke="url(#msg3d-yellow-tube)" stroke-width="10"
                             stroke-linecap="round" stroke-linejoin="round" filter="url(#msg3d-soft-shadow)">
                             <path id="msg3d-squiggle-left" class="msg3d-float-item msg3d-float-up"
@@ -149,7 +144,6 @@
                                 d="M 404 202 L 428 218 L 402 236 L 430 254 L 412 272" />
                         </g>
 
-                        <!-- Pink 3D Hearts -->
                         <g id="msg3d-hearts-group" filter="url(#msg3d-soft-shadow)">
                             <g id="msg3d-heart-left" class="msg3d-float-item msg3d-float-up">
                                 <path
@@ -168,7 +162,6 @@
                             </g>
                         </g>
 
-                        <!-- Light Blue Hashtag (#) -->
                         <g id="msg3d-hashtag" class="msg3d-float-item msg3d-float-down"
                             filter="url(#msg3d-soft-shadow)">
                             <g transform="translate(362, 134) rotate(14)" stroke="#7cc2ff" stroke-width="11"
@@ -180,7 +173,6 @@
                             </g>
                         </g>
 
-                        <!-- Tilted Smartphone -->
                         <g id="msg3d-phone-assembly" filter="url(#msg3d-bubble-shadow)">
                             <g id="msg3d-phone-body" transform="translate(292, 230) rotate(18) translate(-90, -158)">
                                 <rect x="0" y="0" width="180" height="316" rx="26" fill="url(#msg3d-phone-body-grad)"
@@ -189,7 +181,6 @@
                                     fill="url(#msg3d-screen-grad)" />
                                 <rect x="68" y="22" width="44" height="8" rx="4" fill="#468ce6" />
 
-                                <!-- On-Screen Keyboard Panel -->
                                 <g id="msg3d-keyboard" transform="translate(10, 186)">
                                     <rect x="0" y="0" width="160" height="120" rx="15" fill="#6b7280" />
                                     <rect x="11" y="11" width="109" height="17" rx="8.5" fill="#f8fafc" />
@@ -223,7 +214,6 @@
                             </g>
                         </g>
 
-                        <!-- Floating Chat Bubble 1 (Upper Right) -->
                         <g id="msg3d-bubble-upper" class="msg3d-float-item msg3d-float-up"
                             filter="url(#msg3d-bubble-shadow)">
                             <g transform="translate(274, 88) rotate(16)">
@@ -237,7 +227,6 @@
                             </g>
                         </g>
 
-                        <!-- Floating Chat Bubble 2 (Lower Left) -->
                         <g id="msg3d-bubble-lower" class="msg3d-float-item msg3d-float-down"
                             filter="url(#msg3d-bubble-shadow)">
                             <g transform="translate(178, 190) rotate(14)">
@@ -255,21 +244,22 @@
             </div>
         </section>
         <section id="contact" class="max-w-xl mx-auto p-6 bg-white rounded-2xl shadow-md border border-slate-200">
-            <h2 class="text-2xl font-bold text-slate-900 mb-2">Contact the Research Team</h2>
+            <h2 class="text-2xl font-bold text-slate-900 mb-2">Contact Team</h2>
             <p class="text-sm text-slate-600 mb-6">
-                Have questions about our methodology, dataset, or live demo? Send us a message or email
+                Have any inquires about our research, collaburation oppurtunities, or further information? Send us a
+                message or email
                 <a href="mailto:info@yourdomain.me" class="text-blue-600 underline">info@yourdomain.me</a> directly.
             </p>
             <form id="contactForm" class="space-y-4">
                 <div>
                     <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
-                    <input type="text" id="name" name="name" required placeholder="Dr. Jane Smith"
+                    <input type="text" id="name" name="name" required placeholder="Alex"
                         class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
                 </div>
 
                 <div>
                     <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Your Email Address</label>
-                    <input type="email" id="email" name="email" required placeholder="evaluator@university.edu"
+                    <input type="email" id="email" name="email" required placeholder="alex@example.com"
                         class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
                 </div>
 
@@ -297,7 +287,7 @@
             </form>
         </section>
         <section id="linkedin" class="w-full max-w-xl mx-auto "
-            style="position: relative; overflow: hidden; max-width: 75rem; margin: 3rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
+            style="position: relative; overflow: hidden; max-width: 75rem; margin: 0.5rem auto; padding: 2rem; border-radius: 1.5rem; background: #ffffff; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 2px solid rgba(15, 23, 42, 0.08);">
             <h3
                 class="inline-flex items-center gap-2.5 heading-condensed text-xl sm:text-4xl font-medium leading-tight text-[#1c4b82] tracking-tight pointer-events-auto">
                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
@@ -358,18 +348,13 @@
                 </article>
 
         </section>
-        <!-- Footer -->
         <footer class="w-full bg-[#f0f4fd] text-[#1c4b82] py-12 px-5 sm:px-10 lg:px-14 border-t border-[#d8e2f3]">
             <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-
-                <!-- Brand & Tagline -->
                 <div class="text-center md:text-left">
                     <h3 class="text-[#1c4b82] font-bold text-lg tracking-tight">Phishing Detection With Limited Data
                         Training</h3>
                     <p class="text-sm text-[#3b638c] mt-1">Train Less. Catch More! Smart AI for Smarter Defense.</p>
                 </div>
-
-                <!-- Quick Navigation Links -->
                 <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium text-[#3b638c]">
                     <a href="home.html" class="hover:text-[#2563eb] transition-colors">Home</a>
                     <a href="about.html" class="hover:text-[#2563eb] transition-colors">About Us</a>
@@ -379,8 +364,7 @@
                     <a href="contact.html" class="hover:text-[#2563eb] transition-colors">Contact Us</a>
                 </nav>
             </div>
-            <!-- Copyright Bar -->
-            <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-xs text-[#64748b]">
+            <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-[#d8e2f3] text-center text-sm text-[#64748b]">
                 &copy; 2026 Taqwa Abdulla & Qunoot Abdulla - University Of Bahrain. All rights reserved.
             </div>
         </footer>
