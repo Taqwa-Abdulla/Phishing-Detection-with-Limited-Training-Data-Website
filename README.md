@@ -54,7 +54,7 @@ Phishing-URL-Detection-with-Limited-Data-Portfolio/
 │   ├── demo.css
 │   └──  contact.css
 ├── html/
-│   ├── home.html
+│   ├── index.html
 │   ├── about.html
 │   ├── solution.html
 │   ├── features.html
