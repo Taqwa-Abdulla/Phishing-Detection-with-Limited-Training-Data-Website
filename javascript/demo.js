@@ -46,56 +46,56 @@ function initPrototypeCarousel() {
   const slides = [
     {
       type: "image",
-      src: "../media/legitmate_2.png",
+      src: "media/legitmate_2.png",
       alt: "quick-scan legitmate",
       caption: "Quick Scan: Legitimate site result",
       duration: 5000
     },
     {
       type: "video",
-      src: "../media/demo2.mp4",
+      src: "media/demo2.mp4",
       alt: "Detailed-scan Demo",
       caption: "Detialed Scan walkthrough",
       duration: 15000
     },
     {
       type: "image",
-      src: "../media/legitmate.png",
+      src: "media/legitmate.png",
       alt: "detailed-scan legitmate",
       caption: "Detailed Scan: Legitimate",
       duration: 5000
     },
     {
       type: "image",
-      src: "../media/uncertain.png",
+      src: "media/uncertain.png",
       alt: "detailed-scan uncertain legitmate",
       caption: "Detailed Scan: Uncertain result leaning to legitimate",
       duration: 5000
     },
     {
       type: "image",
-      src: "../media/uncertain_2.png",
+      src: "media/uncertain_2.png",
       alt: "detailed-scan uncertain phishing",
       caption: "Detailed Scan: Uncertain result leaning to phishing",
       duration: 5000
     },
     {
       type: "image",
-      src: "../media/phishing.png",
+      src: "media/phishing.png",
       alt: "detailed-scan phishing",
       caption: "Detailed Scan: Phishing",
       duration: 5000
     },
     {
       type: "video",
-      src: "../media/demo1.mp4",
+      src: "media/demo1.mp4",
       alt: "modes",
       caption: "Two Modes",
       duration: 11000
     },
     {
       type: "video",
-      src: "../media/demo_3.mp4",
+      src: "media/demo_3.mp4",
       alt: "quick-scan mode",
       caption: "Quick Scan Demo",
       duration: 4000
