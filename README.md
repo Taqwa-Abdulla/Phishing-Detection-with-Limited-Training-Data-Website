@@ -4,10 +4,8 @@ A website showcasing an empirical senior project research titled "Phishing Detec
 ## Table of Contents
 - [Overview](#Phishing-URL-Detection-with-Limited-Data-Website)
 - [Copyright & Usage Restrictions](#copyright--usage-restrictions)
-- [System Architecture & Important Notes](#system-architecture--important-notes)
 - [Live Demo & Contributors](#live-demo--contributors)
 - [Tech Stack & Frameworks](#tech-stack--frameworks)
-- [Website Features](#website-features)
 - [Repository Structure](#repository-structure)
 
 ---
@@ -26,8 +24,9 @@ This repository is public for viewing purposes only. Unauthorized downloading, c
 ---
 
 ## Live Demo & Contributors
-- **Live Web-based AI tool Demo:** [Phishing Detection With Limited Training Data Tool v1.0.0]()
-- **Meet The Team:** [View the About Page]()
+- **Live Web-based Website:** [Phishing Detection With Limited Training Data](https://scantphish.dpdns.org/)
+- **Live Web-based AI tool Demo:** [Phishing Detection With Limited Training Data Tool v1.0.0](https://phishing-detection-with-limited-training.onrender.com)
+- **Meet The Team:** [View the About Page](https://scantphish.dpdns.org/about.html)
 
 ---
 
@@ -35,8 +34,10 @@ This repository is public for viewing purposes only. Unauthorized downloading, c
 
 ### Core Stack
 - **Frontend:** HTML, JavaScript
-- **Deployment:** Cloud hosting via Render (Docker, YAML Blueprint, Apache `.htaccess`)
-
+- **Deployment & Infrastructure**:
+* **Web Hosting:** Deployed via **GitHub Pages** (`https://scantphish.dpdns.org`), mapped with a repository `CNAME` file.
+* **DNS & SSL:** Managed through **Cloudflare DNS** (`scantphish.dpdns.org` delegated from **DigitalPlat** via external nameservers), with HTTPS enforced on GitHub Pages.
+* **Domain Email:** Incoming mail to `info@scantphish.dpdns.org` is forwarded via **Cloudflare Email Routing** to Gmail, with outgoing mail configured via Gmail ("Send mail as").
 ### Frameworks & Libraries Versions
 -**HTML:** HTML5
 - **CSS / UI:** Vanilla CSS & Tailwind CSS (v4.3.3) Compiled via CLI, Boostrap CSS (v5.3.9) & Bootstrap Icons (v1.11.3)
@@ -53,17 +54,22 @@ Phishing-URL-Detection-with-Limited-Data-Portfolio/
 │   ├── features.css
 │   ├── demo.css
 │   └──  contact.css
-├── html/
-│   ├── index.html
-│   ├── about.html
-│   ├── solution.html
-│   ├── features.html
-│   ├── demo.html
-│   └──  contact.html     
+│
+├── index.html
+├── about.html
+├── solution.html
+├── features.html
+├── demo.html
+├── contact.html 
+│    
 ├── javascript/
-│   ├── demo.js
-│   ├──  contact.js  
-│   └── home.js
+│   ├── home.js
+│   ├── about.js
+│   ├──  solution.js
+│   ├──  features.js 
+│   ├──  demo.js  
+│   └── contact.js
+│
 ├── media/
 │   ├──  demo1.mp4
 │   ├──  demo2.mp4
@@ -77,6 +83,7 @@ Phishing-URL-Detection-with-Limited-Data-Portfolio/
 │   ├──  uncertain_2.png 
 │   ├──  phishing.png
 │   └──  qunoot.jpg 
+│
 └── README.md
 ```
 ---

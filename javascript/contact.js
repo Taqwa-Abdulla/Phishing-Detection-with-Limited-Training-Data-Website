@@ -20,7 +20,7 @@ const contactForm = document.getElementById("contactForm");
   contactForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const recipient = "info@yourdomain.me";
+    const recipient = "info@scantphish.dpdns.org";
     const name = sanitizeField(document.getElementById("name").value, 100, false);
     const senderEmail = sanitizeField(document.getElementById("email").value, 150, false);
     const message = sanitizeField(document.getElementById("message").value, 2000, true);
@@ -38,3 +38,12 @@ const contactForm = document.getElementById("contactForm");
     window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
     formNote.textContent = `If your email app didn't open, send your message directly to ${recipient}.`;
   });
+  document.addEventListener("contextmenu", (e) => {
+  if (e.target.closest("img")) {
+    e.preventDefault();
+  }
+});
+
+document.querySelectorAll("img").forEach((img) => {
+  img.draggable = false;
+});

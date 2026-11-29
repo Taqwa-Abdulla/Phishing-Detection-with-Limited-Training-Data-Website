@@ -172,3 +172,12 @@ document.addEventListener("DOMContentLoaded", () => {
     "members"
   );
 });
+document.addEventListener("contextmenu", (e) => {
+  if (e.target.closest("img")) {
+    e.preventDefault();
+  }
+});
+
+document.querySelectorAll("img").forEach((img) => {
+  img.draggable = false;
+});
