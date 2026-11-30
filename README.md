@@ -1,8 +1,8 @@
-# Phishing-URL-Detection-with-Limited-Data-Website
+# Phishing-Detection-with-Limited-Training-Data-Website
 A website showcasing an empirical senior project research titled "Phishing Detection With Limited Training Data" -  University of Bahrain (UOB).
 
 ## Table of Contents
-- [Overview](#Phishing-URL-Detection-with-Limited-Data-Website)
+- [Overview](#Phishing-Detection-with-Limited-Training-Data-Website)
 - [Copyright & Usage Restrictions](#copyright--usage-restrictions)
 - [Live Demo & Contributors](#live-demo--contributors)
 - [Tech Stack & Frameworks](#tech-stack--frameworks)
@@ -20,6 +20,8 @@ This repository is public for viewing purposes only. Unauthorized downloading, c
 ## Important Notes
 
 *Note: This website is part of the senior project delirables, and it is promoting our work. Thus the code and information are for viewing only and not shared for contributions or any other use.*
+
+*Note: Please do not copy, modify, reuse, or reverse engineer this code without prior permission. Thank you for respecting our work.*
 
 ---
 
@@ -39,7 +41,7 @@ This repository is public for viewing purposes only. Unauthorized downloading, c
 * **DNS & SSL:** Managed through **Cloudflare DNS** (`scantphish.dpdns.org` delegated from **DigitalPlat** via external nameservers), with HTTPS enforced on GitHub Pages.
 * **Domain Email:** Incoming mail to `info@scantphish.dpdns.org` is forwarded via **Cloudflare Email Routing** to Gmail, with outgoing mail configured via Gmail ("Send mail as").
 ### Frameworks & Libraries Versions
--**HTML:** HTML5
+- **HTML:** HTML5
 - **CSS / UI:** Vanilla CSS & Tailwind CSS (v4.3.3) Compiled via CLI, Boostrap CSS (v5.3.9) & Bootstrap Icons (v1.11.3)
 - **JavaScript:** Vanilla JavaScript (ES6+)
 ---
