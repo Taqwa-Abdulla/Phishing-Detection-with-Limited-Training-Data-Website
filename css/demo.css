@@ -193,3 +193,57 @@ nav[aria-label="Primary Navigation"] a.active {
     textarea {
       font-family: "Newsreader", Georgia, serif !important;
     }
+.section-top-toggle .section-title-group {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.section-top-toggle .section-title-group > span,
+.banner-body p,
+.banner-body li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.demo-carousel-media {
+  max-height: min(55vh, 460px);
+}
+
+@media (max-width: 768px) {
+  main.page-container > section {
+    padding: 1.25rem !important;
+    margin-top: 1rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .banner-body {
+    padding-left: 0 !important;
+  }
+
+  .banner-body p.flex {
+    align-items: flex-start !important;
+  }
+
+  .banner-body p,
+  .banner-body li {
+    text-align: left !important;
+  }
+
+  .demo-carousel-prev {
+    left: 0.75rem !important;
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+  }
+
+  .demo-carousel-next {
+    right: 0.75rem !important;
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .demo-carousel-media {
+    max-height: 240px;
+  }
+}

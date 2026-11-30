@@ -403,3 +403,45 @@ nav[aria-label="Primary Navigation"] a.active {
     textarea {
       font-family: "Newsreader", Georgia, serif !important;
     }
+  .msg3d-card-grid,
+#msg3d-artwork,
+#linkedin article {
+  max-width: 100%;
+}
+
+.msg3d-welcome-content p,
+#linkedin article h3,
+#linkedin article p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  #linkedin .flex.items-center.gap-5 {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  #linkedin .cta-wrapper {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  main.page-container > section {
+    padding: 1.25rem !important;
+    margin-top: 1rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  #msg3d-artwork {
+    max-width: 270px;
+  }
+
+  #linkedin article {
+    padding: 1.15rem !important;
+  }
+
+  #linkedin .btn-learn {
+    padding: 11px 24px;
+  }
+}

@@ -1474,3 +1474,140 @@ nav[aria-label="Primary Navigation"] a.active {
     textarea {
       font-family: "Newsreader", Georgia, serif !important;
     }
+  .hero-canvas,
+.hero-banner {
+  overflow: hidden;
+}
+
+.text-area,
+.content-right {
+  max-width: 100%;
+}
+
+.divider {
+  max-width: 100%;
+}
+
+@media (max-width: 960px) {
+  .text-area {
+    width: 100%;
+    padding: 24px 12px 0;
+    align-items: center;
+    text-align: center;
+  }
+
+  .title-main {
+    font-size: clamp(2.5rem, 9vw, 4.25rem);
+  }
+
+  .title-top {
+    font-size: clamp(1.75rem, 6vw, 2.75rem);
+  }
+
+  .description {
+    margin-inline: auto;
+  }
+
+  .illustration-area {
+    width: 100%;
+    height: 460px;
+    overflow: hidden;
+  }
+
+  .illustration-area > *:not(.blob-top-right):not(.blob-left) {
+    transform-origin: top center;
+  }
+
+  .hero-banner {
+    padding-bottom: 56px;
+  }
+
+  .hero-banner .padlock-group {
+    z-index: 8;
+    right: 68px;
+    top: 165px;
+  }
+
+  .hero-banner .credit-card {
+    z-index: 6;
+    right: -12px;
+    bottom: 24px;
+  }
+
+  .hero-banner .illustration-stage {
+    height: 410px;
+    transform: scale(0.72);
+    transform-origin: top center;
+  }
+
+  .hero-banner .headline-thin {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+  }
+
+  .hero-banner .headline-bold {
+    font-size: clamp(2rem, 7vw, 3.25rem);
+  }
+
+  .hero-banner .slide-description {
+    max-width: 100%;
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .illustration-area {
+    height: 330px;
+  }
+
+  .illustration-area .laptop {
+    left: 50%;
+    transform: translateX(-50%) scale(0.68);
+    transform-origin: top center;
+  }
+
+  .illustration-area .laptop-shadow,
+  .illustration-area .fishing-line-left,
+  .illustration-area .hook-left-front,
+  .illustration-area .fishing-line-right,
+  .illustration-area .hook-right-front,
+  .illustration-area .credit-card-container,
+  .illustration-area .password-box,
+  .illustration-area .icon-at,
+  .illustration-area .icon-globe,
+  .illustration-area .icon-lock,
+  .illustration-area .icon-wifi,
+  .illustration-area .icon-envelope,
+  .illustration-area .circuit-box,
+  .illustration-area .deco-x,
+  .illustration-area .deco-dot {
+    transform: scale(0.66);
+    transform-origin: top center;
+  }
+
+  .hero-banner {
+    padding: 28px 14px 56px;
+  }
+
+  .hero-banner .illustration-stage {
+    height: 315px;
+    transform: scale(0.54);
+    transform-origin: top center;
+  }
+
+  .hero-banner .headline-bold {
+    font-size: clamp(1.75rem, 7.5vw, 2.35rem);
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 420px) {
+  .illustration-area {
+    height: 290px;
+  }
+
+  .hero-banner .illustration-stage {
+    height: 270px;
+    transform: scale(0.46);
+    transform-origin: top center;
+  }
+}

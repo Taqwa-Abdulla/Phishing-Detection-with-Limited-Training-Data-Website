@@ -926,3 +926,108 @@ nav[aria-label="Primary Navigation"] a.active {
     textarea {
       font-family: "Newsreader", Georgia, serif !important;
     }
+.hero-section-1,
+.hero-section-2 {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.illustration-stage-1,
+.scene-2 {
+  max-width: 100%;
+  overflow: visible;
+}
+
+.cascade-stage {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.cascade-canvas {
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10;
+}
+
+.section-top-toggle .section-title-group {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.section-top-toggle .section-title-group > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1080px) {
+  .hero-section-1,
+  .hero-section-2 {
+    min-height: auto;
+    padding: 36px 0;
+  }
+
+  .illustration-stage-1 {
+    height: 450px;
+    transform: scale(0.84);
+    transform-origin: top center;
+  }
+
+  .scene-2 {
+    height: 490px;
+    transform: scale(0.82);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-text h1 {
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+  }
+
+  .hero-text h2 {
+    font-size: clamp(1.35rem, 5.5vw, 1.9rem);
+    margin-bottom: 18px;
+  }
+
+  .hero-title-2 .mobile {
+    font-size: clamp(2.35rem, 11vw, 3.6rem);
+  }
+
+  .hero-title-2 .phishing {
+    font-size: clamp(1.9rem, 9vw, 2.9rem);
+  }
+
+  .hero-text p,
+  .hero-desc-2,
+  #prosConsBody li,
+  .qa-reply > div {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .illustration-stage-1 {
+    height: 360px;
+    transform: scale(0.68);
+    transform-origin: top center;
+  }
+
+  .scene-2 {
+    height: 375px;
+    transform: scale(0.64);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 420px) {
+  .illustration-stage-1 {
+    height: 310px;
+    transform: scale(0.58);
+    transform-origin: top center;
+  }
+
+  .scene-2 {
+    height: 320px;
+    transform: scale(0.54);
+    transform-origin: top center;
+  }
+}

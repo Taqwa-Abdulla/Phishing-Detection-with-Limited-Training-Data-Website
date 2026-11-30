@@ -1249,3 +1249,64 @@ nav[aria-label="Primary Navigation"] a.active {
     textarea {
       font-family: "Newsreader", Georgia, serif !important;
     }
+/* Keep sticky header clear of the hero title on smaller screens */
+@media (max-width: 1024px) {
+  .landing-card .hero-title {
+    font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  .landing-card h1.hero-title br {
+    display: none;
+  }
+
+  .landing-card h1.hero-title {
+    margin-top: 0.75rem;
+  }
+}
+
+/* Tablet: keep illustration stage to the right side so it doesn't overlap text */
+@media (max-width: 992px) and (min-width: 768px) {
+  .landing-card .text-left.max-w-xl {
+    max-width: 48%;
+    position: relative;
+    z-index: 20;
+  }
+
+  .stage-scaler {
+    transform: scale(0.72);
+    transform-origin: top right;
+  }
+}
+
+/* Phone: give stage room so elements aren't clipped at the bottom */
+@media (max-width: 767px) {
+  .stage-viewport {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 360px;
+    margin-top: auto;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .stage-scaler {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) scale(0.42);
+    transform-origin: top center;
+    margin-bottom: -380px;
+  }
+}
+
+@media (max-width: 420px) {
+  .stage-viewport {
+    min-height: 315px;
+  }
+
+  .stage-scaler {
+    transform: translateX(-50%) scale(0.36);
+    margin-bottom: -420px;
+  }
+}
