@@ -34,6 +34,8 @@ A website showcasing an empirical senior project research titled "Phishing Detec
 >*This website is part of the senior project delirables, and it is promoting our work. Thus the code and information are for viewing only and not shared for contributions or any other use.*
 >*Please do not copy, modify, reuse, or reverse engineer this code without prior permission. Thank you for respecting our work.*
 
+*Note: Please do not copy, modify, reuse, or reverse engineer this code without prior permission. Thank you for respecting our work.*
+
 ---
 
 ## Live Demo & Contributors
