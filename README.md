@@ -26,13 +26,12 @@ A website showcasing an empirical senior project research titled "Phishing Detec
 > [!CAUTION]
 >This repository is public for viewing purposes only. Unauthorized downloading, copying, modification, distribution, or commercial use of any code or content herein, via any medium, is strictly prohibited.
 
----
-
 ## Important Notes
 
 > [!NOTE]
->*This website is part of the senior project delirables, and it is promoting our work. Thus the code and information are for viewing only and not shared for contributions or any other use.*
+>*This website is part of the senior project deliverables, and it is promoting our work. Thus the code and information are for viewing only and not shared for contributions or any other use.*
 >*Please do not copy, modify, reuse, or reverse engineer this code without prior permission. Thank you for respecting our work.*
+> *Read License here:* [License](LICENSE)
 
 ---
 
